@@ -134,18 +134,10 @@ def settle_from_platform(match_ids: list) -> int:
     return settled
 
 
-def performance() -> dict:
-    """Mean Brier ours vs crowd on settled questions + estimated points."""
-    rows = [r for r in _read() if r.get("outcome") in ("0", "1")]
-    if not rows:
-        return {"n": 0}
+def _window_stats(rows: list) -> dict:
+    """Aggregate ours/crowd Brier + estimated points over a set of rows."""
     ours = [float(r["brier_ours"]) for r in rows if r["brier_ours"]]
     crowd = [float(r["brier_crowd"]) for r in rows if r["brier_crowd"]]
-    by_cat = {}
-    for r in rows:
-        if r["brier_ours"]:
-            by_cat.setdefault(r["category"], []).append(
-                float(r["brier_ours"]))
     est_points = sum(
         (float(r["brier_crowd"]) - float(r["brier_ours"])) * 100
         for r in rows if r["brier_ours"] and r["brier_crowd"])
@@ -154,9 +146,37 @@ def performance() -> dict:
         "ours": round(sum(ours) / len(ours), 4) if ours else None,
         "crowd": round(sum(crowd) / len(crowd), 4) if crowd else None,
         "est_points_vs_crowd": round(est_points, 1),
-        "by_category": {k: round(sum(v) / len(v), 4)
-                        for k, v in sorted(by_cat.items())},
     }
+
+
+RECENT_WINDOW_DAYS = 7
+
+
+def performance() -> dict:
+    """Mean Brier ours vs crowd on settled questions + estimated points.
+
+    Lifetime aggregate (back-compat keys) PLUS a `recent` window: the lifetime
+    figure is dominated by the Jun 11-14 cold start and hides current form, so
+    the recent slice is what tells you whether the system is winning today.
+    """
+    rows = [r for r in _read() if r.get("outcome") in ("0", "1")]
+    if not rows:
+        return {"n": 0}
+    by_cat = {}
+    for r in rows:
+        if r["brier_ours"]:
+            by_cat.setdefault(r["category"], []).append(
+                float(r["brier_ours"]))
+    out = _window_stats(rows)
+    out["by_category"] = {k: round(sum(v) / len(v), 4)
+                          for k, v in sorted(by_cat.items())}
+    # recent window: last RECENT_WINDOW_DAYS distinct dates present in the log
+    dates = sorted({r["date"] for r in rows})
+    if dates:
+        cutoff = dates[-RECENT_WINDOW_DAYS:][0]
+        out["recent"] = _window_stats([r for r in rows if r["date"] >= cutoff])
+        out["recent"]["since"] = cutoff
+    return out
 
 
 # ----------------------------------------------------------- auto-learning

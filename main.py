@@ -334,6 +334,12 @@ def run(force: bool = False, no_email: bool = False) -> int:
             log.info("performance: n=%d ours=%.4f crowd=%s est_points=%+.1f",
                      perf["n"], perf["ours"], perf["crowd"],
                      perf["est_points_vs_crowd"])
+            rec = perf.get("recent")
+            if rec and rec.get("n"):
+                log.info("performance (recent since %s): n=%d ours=%s "
+                         "crowd=%s est_points=%+.1f", rec.get("since"),
+                         rec["n"], rec["ours"], rec["crowd"],
+                         rec["est_points_vs_crowd"])
     except Exception:  # noqa: BLE001 — settlement must never block predictions
         log.exception("props settlement/tuning failed (non-fatal)")
 
