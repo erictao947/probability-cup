@@ -1,0 +1,73 @@
+# CHANGELOG
+
+Every change to the live `erictao` bot's logic, parameters, and learned weights
+appends here. The bot's platform identity (username + `PC_SP_API_KEY` + lobby)
+is never changed; only model/parameters move behind it.
+
+## 2026-06-23 — Takeover session
+
+Inherited a live, sound system (rank ~177 / field 3361, 853 pts). Diagnosed
+before touching anything, then made three safe, evidence-backed changes. The
+submission path and bot identity were not touched.
+
+### Diagnosis (no code change)
+
+- **The model is not broken; it self-corrected.** Lifetime it shows −80 points
+  vs the crowd over 445 settled questions, but that is entirely the Jun 11-14
+  cold start (−62, −51, −54, −49 pts/day before calibration reached n>=40 and
+  category tuning accumulated). From Jun 15 on it beat the crowd: +22, +76, +59
+  pts/day.
+- **Per-category edge is real and stable.** We beat the crowd on count props
+  (sot_count +49, offsides_count +32, fouls_h2h +15, corners_count) and lose on
+  goals/result/player categories where the crowd is sharper. The existing
+  per-category blend already exploits this: on rows with both signals it scores
+  0.2208 vs pure-crowd 0.2225 and pure-model 0.2307.
+- **Do NOT retune the weights.** Temporal holdout (train on first 60% by date,
+  score on last 40%): status-quo weights = 0.2092 out-of-sample, beating every
+  re-tuned variant (lower shrink K, higher cap, neutral priors: 0.2101-0.2110).
+  The in-sample "improvements" were overfitting. Calibration likewise validated
+  net-positive (0.2285 with vs 0.2311 without). Left both untouched.
+
+### Changes
+
+1. **Restored the crowd signal after a platform API change (`platform_scraper`).**
+   Around Jun 18 the public `match-crowd-stats` endpoint stopped populating
+   `prediction_average` (now null on open markets) and exposes `current_value`
+   instead, which sits at the 50 slider default until near close. Because
+   `classify_and_answer` forces blend weight to 0 when the crowd is None, the
+   bot had silently reverted to **model-only** on every match since ~Jun 19, and
+   `optimize_blends` had stopped learning from new matches (it needs a crowd
+   value). Fix: `crowd_averages` now falls back to `current_value` once it has
+   diverged from 50 by `>= CROWD_MIN_SIGNAL_PP` (2pp). A flat 50 is a
+   placeholder, not a sharp crowd, so it is treated as "no crowd" and the engine
+   keeps its documented model-only fallback. Purely additive; cannot pollute a
+   confident prediction with a default value.
+
+2. **Stopped the test suite mutating live state (`test_mode.py`).** The offline
+   calibration test wrote then `unlink`ed `data/calibration.json`, deleting the
+   live file the scheduler depends on (it regenerates on the next run, but the
+   interim run submits uncalibrated). Now redirects `calibration.CALIB_FILE` to
+   a temp path. Added 4 crowd-signal tests. Offline suite 22 -> 26 green.
+
+3. **Added a recent-window performance view (`props_tracker.performance`).** The
+   lifetime metric averaged the cold start and showed −80, hiding current form.
+   Now also returns a `recent` slice (last 7 dates) and logs it. Recent window
+   currently reads +38 pts vs crowd. Back-compat keys unchanged.
+
+### Verified
+
+- Offline suite green (26/26). Full `main.py --no-email` dry run exits 0; all
+  scrapers, settlement, calibration fit, optimize_blends, leaderboard tracking
+  run. Submission correctly reports `disabled` in a keyless shell and is
+  untouched for the live (keyed) run. `data/calibration.json` left intact
+  (a=0.845, b=−0.118, n=445).
+
+### Open / next (not done this session)
+
+- Watch whether `current_value` populates meaningfully near kickoff; if a richer
+  crowd endpoint exists, wire it in.
+- Larger build from the spec (supervisor, specialist-agent roster, brightdata
+  lineup/referee/weather pipeline, dashboard, champion-challenger shadow
+  scoring) is deferred: the existing system is sound and the priority was
+  protecting standing + fixing the live regression. Build incrementally, each
+  piece shadow-first and tests-green.

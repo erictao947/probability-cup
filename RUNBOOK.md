@@ -1,0 +1,78 @@
+# RUNBOOK
+
+Operating the live `erictao` Probability Cup bot. Read ARCHITECTURE.md for the
+data flow. The contest runs through 2026-07-19.
+
+## The one rule
+
+Never change the bot's platform identity or break the submission path:
+`PC_SP_API_KEY` (env only), username `erictao`, bot `erictao-engine`, lobby
+`8df8038c-...`. Do not re-register, rotate the key, or let a match close
+unanswered. If unsure whether an action touches identity or submission, don't.
+
+## How it runs
+
+- launchd: `~/Library/LaunchAgents/com.erictao.pcup.daily.plist` runs
+  `python3 main.py` (~every 30 min, daytime). `com.erictao.pcup.keepawake.plist`
+  keeps the Mac awake.
+- The job runs the **working-tree files**. Any edit is live next tick. Keep the
+  tree green and submission-safe at every commit.
+- Interpreter: `.venv/bin/python` (Python 3.14, `requests` + `beautifulsoup4`).
+
+## Required environment (set wherever launchd sources it; not in the repo)
+
+- `PC_SP_API_KEY` — bot API key. Without it, submission is disabled (the run
+  still scores and logs, it just does not post). This is the critical one.
+- `PC_GMAIL_ADDRESS`, `PC_GMAIL_APP_PASSWORD` — email; currently unused
+  (`config.EMAILS_ENABLED = False`).
+
+## Daily checks
+
+```
+tail -40 logs/daily.log                 # last runs
+grep "bot submission" logs/daily.log | tail   # n new / updated / failed
+grep "performance (recent" logs/daily.log | tail   # current edge vs crowd
+grep LEADERBOARD logs/daily.log | tail        # rank, score, top-50 gap
+```
+
+Healthy run ends with `run complete: N predictions, M banners` and a
+`bot submission: ... 0 failed` line. A nonzero `failed`, a `DISABLED` banner, or
+no recent log line means submission may be down — investigate immediately, a
+match closing unanswered is lost points.
+
+## Verifying after any change
+
+```
+.venv/bin/python -m py_compile *.py scrapers/*.py
+.venv/bin/python test_mode.py --offline          # must be all green
+.venv/bin/python main.py --no-email              # full dry run, must exit 0
+```
+
+Then confirm `data/calibration.json` still exists and the live run posts
+(`grep "bot submission" logs/daily.log | tail`). Commit; the branch makes any
+mistake revertible (`git revert` / `git checkout`).
+
+## Recovery
+
+- **Corrupt state file**: loaders fall back to defaults and log an error; atomic
+  `.tmp`/`.replace` writes mean a file is never half-written. Restore from git
+  if needed (`git checkout -- data/<file>`). Never reset settled history
+  (`props_log.csv`, `calibration.json`, `category_tuning.json`,
+  `tournament_state.json`) blindly; migrate additively.
+- **Submission failing**: check the key is present in the launchd environment,
+  then `logs/daily.log` for the API status code. 401 = key/token problem (the
+  identity must not be reissued; recover the existing key). 429 = rate limit,
+  the submitter backs off automatically.
+- **Crowd signal empty** (`crowd_avg` blank on new rows): expected when
+  `current_value` is still at 50; it should populate near close. If it never
+  does, the bot runs model-only (a valid proper-scoring fallback) and still
+  covers every question.
+- **Scraper down** (ESPN/Elo/odds): each degrades to cache or a documented
+  fallback with a banner; predictions still go out. The bot never blocks a
+  submission on a missing scrape.
+
+## Resuming a session
+
+`progress.json` and `data/` hold the durable state. Read ARCHITECTURE.md and
+CHANGELOG.md, then `git log --oneline`. The build work lives on branch
+`build/forecast-improvements`.
