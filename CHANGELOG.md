@@ -10,6 +10,28 @@ Inherited a live, sound system (rank ~177 / field 3361, 853 pts). Diagnosed
 before touching anything, then made three safe, evidence-backed changes. The
 submission path and bot identity were not touched.
 
+### CRITICAL: restored a broken scheduler path (submission was about to go dark)
+
+The launchd plists (`com.erictao.pcup.daily`, `...keepawake`) run
+`/Users/erict/probability_cup/main.py`, but that path no longer existed: the
+live code+data now lives at `/Users/erict/Documents/claude/probability_cup` (a
+real directory), and the `/Users/erict/probability_cup` symlink that bridged the
+two was gone. The last successful scheduled run was 15:13; the next (~17:13,
+StartInterval 7200s) would have failed and every run after it, so the bot would
+have stopped submitting with matches closing tonight.
+
+Fix: recreated the symlink `/Users/erict/probability_cup ->
+/Users/erict/Documents/claude/probability_cup`. launchd resolves the program
+path fresh each interval, so it self-heals at the next run with no reload. No
+plist edit, no key handling, no identity change; fully reversible (`rm` the
+symlink). Verified the plist's `main.py` and `.venv/bin/python` paths resolve to
+the directory carrying these fixes.
+
+Durability note: the plists still hard-code the legacy `~/probability_cup` path
+and depend on this symlink. Cleaner long-term is to repoint the plists at the
+real `~/Documents/claude/probability_cup` path and `launchctl unload/load` them
+(needs a permission I did not have this session). Left for Eric to decide.
+
 ### Diagnosis (no code change)
 
 - **The model is not broken; it self-corrected.** Lifetime it shows −80 points
