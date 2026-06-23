@@ -1,0 +1,421 @@
+{
+ "son heungmin": {
+  "id": "149945",
+  "name": "Son Heung-Min",
+  "citizenship": "South Korea",
+  "position": "Forward",
+  "g_pg": 1.0,
+  "a_pg": 0.222,
+  "sog_pg": 2.111,
+  "games": 9,
+  "fetched": 1781168897.307033
+ },
+ "patrik schick": {
+  "id": "212330",
+  "name": "Patrik Schick",
+  "citizenship": "Czechia",
+  "position": "Forward",
+  "g_pg": 0.923,
+  "a_pg": 0.115,
+  "sog_pg": 1.692,
+  "games": 26,
+  "fetched": 1781168901.802407
+ },
+ "edin dzeko": {
+  "id": "102337",
+  "name": "Edin Dzeko",
+  "citizenship": "Bosnia and Herzegovina",
+  "position": "Forward",
+  "g_pg": 1.0,
+  "a_pg": 0.5,
+  "sog_pg": 2.667,
+  "games": 6,
+  "fetched": 1781168906.558663
+ },
+ "folarin balogun": {
+  "id": "282643",
+  "name": "Folarin Balogun",
+  "citizenship": "USA",
+  "position": "Forward",
+  "g_pg": 0.5,
+  "a_pg": 0.154,
+  "sog_pg": 1.231,
+  "games": 26,
+  "fetched": 1781168910.9298549
+ },
+ "akram afif": {
+  "id": "219258",
+  "name": "Akram Afif",
+  "citizenship": "Qatar",
+  "position": "Forward",
+  "g_pg": 0.5,
+  "a_pg": 0.3,
+  "sog_pg": 1.0,
+  "games": 10,
+  "fetched": 1781168915.5705101
+ },
+ "granit xhaka": {
+  "id": "149981",
+  "name": "Granit Xhaka",
+  "citizenship": "Switzerland",
+  "position": "Midfielder",
+  "g_pg": 0.031,
+  "a_pg": 0.188,
+  "sog_pg": 0.156,
+  "games": 32,
+  "fetched": 1781168920.179549
+ },
+ "jonathan david": {
+  "id": "273499",
+  "name": "Jonathan David",
+  "citizenship": "Canada",
+  "position": "Forward",
+  "g_pg": 0.3,
+  "a_pg": 0.2,
+  "sog_pg": 0.8,
+  "games": 20,
+  "fetched": 1781168924.578408
+ },
+ "oswin appollis": {
+  "id": "288771",
+  "name": "Oswin Appollis",
+  "citizenship": "South Africa",
+  "position": "Forward",
+  "g_pg": 0.375,
+  "a_pg": 0.25,
+  "sog_pg": 1.292,
+  "games": 24,
+  "fetched": 1781168928.8888
+ },
+ "julio enciso": {
+  "id": "20975",
+  "name": "Julio Enciso",
+  "citizenship": "Paraguay",
+  "position": "Midfielder",
+  "g_pg": 0.136,
+  "a_pg": 0.273,
+  "sog_pg": 1.0,
+  "games": 22,
+  "fetched": 1781168933.593282
+ },
+ "herzegovina": {
+  "id": null,
+  "fetched": 1781168972.792174
+ },
+ "duckens nazon": {
+  "id": "210778",
+  "name": "Duckens Nazon",
+  "citizenship": "Haiti",
+  "position": "Forward",
+  "g_pg": null,
+  "a_pg": null,
+  "sog_pg": null,
+  "games": 0,
+  "fetched": 1781252207.537987
+ },
+ "scott mctominay": {
+  "id": "255850",
+  "name": "Scott McTominay",
+  "citizenship": "Scotland",
+  "position": "Midfielder",
+  "g_pg": 0.323,
+  "a_pg": 0.097,
+  "sog_pg": 1.097,
+  "games": 31,
+  "fetched": 1781252212.268575
+ },
+ "orkun kokcu": {
+  "id": "272700",
+  "name": "Orkun K\u00f6k\u00e7\u00fc",
+  "citizenship": "T\u00fcrkiye",
+  "position": "Midfielder",
+  "g_pg": 0.276,
+  "a_pg": 0.276,
+  "sog_pg": 1.103,
+  "games": 29,
+  "fetched": 1781295589.617134
+ },
+ "leandro bacuna": {
+  "id": "138664",
+  "name": "Leandro Bacuna",
+  "citizenship": "Cura\u00e7ao",
+  "position": "Midfielder",
+  "g_pg": 0.25,
+  "a_pg": 0.0,
+  "sog_pg": 0.0,
+  "games": 4,
+  "fetched": 1781316880.590593
+ },
+ "cody gakpo": {
+  "id": "249524",
+  "name": "Cody Gakpo",
+  "citizenship": "Netherlands",
+  "position": "Forward",
+  "g_pg": 0.435,
+  "a_pg": 0.174,
+  "sog_pg": 0.957,
+  "games": 23,
+  "fetched": 1781383872.494696
+ },
+ "takefusa kubo": {
+  "id": "256587",
+  "name": "Takefusa Kubo",
+  "citizenship": "Japan",
+  "position": "Forward",
+  "g_pg": 0.31,
+  "a_pg": 0.138,
+  "sog_pg": 1.0,
+  "games": 29,
+  "fetched": 1781383877.447552
+ },
+ "ibrahim sangare": {
+  "id": "251207",
+  "name": "Ibrahim Sangar\u00e9",
+  "citizenship": "France",
+  "position": "Midfielder",
+  "g_pg": null,
+  "a_pg": null,
+  "sog_pg": null,
+  "games": 0,
+  "fetched": 1781391110.618707
+ },
+ "jeremy sarmiento": {
+  "id": "328013",
+  "name": "Jeremy Sarmiento",
+  "citizenship": "Ecuador",
+  "position": "Midfielder",
+  "g_pg": 0.0,
+  "a_pg": 0.0,
+  "sog_pg": 0.6,
+  "games": 5,
+  "fetched": 1781391115.6927848
+ },
+ "viktor gyokeres": {
+  "id": "258906",
+  "name": "Viktor Gy\u00f6keres",
+  "citizenship": "Sweden",
+  "position": "Forward",
+  "g_pg": 0.538,
+  "a_pg": 0.038,
+  "sog_pg": 0.846,
+  "games": 26,
+  "fetched": 1781405695.3566332
+ },
+ "ellyes skhiri": {
+  "id": "209595",
+  "name": "Ellyes Skhiri",
+  "citizenship": "Tunisia",
+  "position": "Midfielder",
+  "g_pg": 0.083,
+  "a_pg": 0.083,
+  "sog_pg": 0.333,
+  "games": 24,
+  "fetched": 1781405700.463233
+ },
+ "dani olmo": {
+  "id": "227765",
+  "name": "Dani Olmo",
+  "citizenship": "Spain",
+  "position": "Midfielder",
+  "g_pg": 0.292,
+  "a_pg": 0.333,
+  "sog_pg": 0.875,
+  "games": 24,
+  "fetched": 1781412990.540921
+ },
+ "ryan mendes": {
+  "id": "135216",
+  "name": "Ryan Mendes",
+  "citizenship": "Cape Verde Islands",
+  "position": "Forward",
+  "g_pg": 0.235,
+  "a_pg": 0.0,
+  "sog_pg": 0.235,
+  "games": 17,
+  "fetched": 1781412995.334879
+ },
+ "youri tielemans": {
+  "id": "193297",
+  "name": "Youri Tielemans",
+  "citizenship": "Belgium",
+  "position": "Midfielder",
+  "g_pg": 0.086,
+  "a_pg": 0.2,
+  "sog_pg": 0.343,
+  "games": 35,
+  "fetched": 1781456480.980962
+ },
+ "mahmoud trezeguet": {
+  "id": null,
+  "fetched": 1781456482.570389
+ },
+ "salem aldawsari": {
+  "id": "163850",
+  "name": "Salem Al-Dawsari",
+  "citizenship": "Saudi Arabia",
+  "position": "Midfielder",
+  "g_pg": 0.469,
+  "a_pg": 0.469,
+  "sog_pg": 1.219,
+  "games": 32,
+  "fetched": 1781470978.322096
+ },
+ "darwin nunez": {
+  "id": "271788",
+  "name": "Darwin N\u00fa\u00f1ez",
+  "citizenship": "Uruguay",
+  "position": "Forward",
+  "g_pg": 0.429,
+  "a_pg": 0.286,
+  "sog_pg": 1.643,
+  "games": 14,
+  "fetched": 1781470983.237175
+ },
+ "mehdi taremi": {
+  "id": "219611",
+  "name": "Mehdi Taremi",
+  "citizenship": "Iran",
+  "position": "Forward",
+  "g_pg": 1.0,
+  "a_pg": 0.2,
+  "sog_pg": 1.7,
+  "games": 10,
+  "fetched": 1781478269.745549
+ },
+ "ben waine": {
+  "id": "277113",
+  "name": "Ben Waine",
+  "citizenship": "New Zealand",
+  "position": "Forward",
+  "g_pg": 0.214,
+  "a_pg": 0.071,
+  "sog_pg": 0.786,
+  "games": 14,
+  "fetched": 1781478274.661162
+ },
+ "sadio mane": {
+  "id": "169797",
+  "name": "Sadio Man\u00e9",
+  "citizenship": "Senegal",
+  "position": "Forward",
+  "g_pg": 0.438,
+  "a_pg": 0.344,
+  "sog_pg": 1.125,
+  "games": 32,
+  "fetched": 1781498130.986285
+ },
+ "mohanad ali": {
+  "id": "269478",
+  "name": "Mohanad Ali",
+  "citizenship": "Iraq",
+  "position": "Forward",
+  "g_pg": 0.167,
+  "a_pg": 0.0,
+  "sog_pg": 1.333,
+  "games": 6,
+  "fetched": 1781545982.6656032
+ },
+ "riyad mahrez": {
+  "id": "163940",
+  "name": "Riyad Mahrez",
+  "citizenship": "Algeria",
+  "position": "Forward",
+  "g_pg": 0.344,
+  "a_pg": 0.406,
+  "sog_pg": 1.062,
+  "games": 32,
+  "fetched": 1781553382.7938392
+ },
+ "marcel sabitzer": {
+  "id": "173907",
+  "name": "Marcel Sabitzer",
+  "citizenship": "Austria",
+  "position": "Midfielder",
+  "g_pg": 0.174,
+  "a_pg": 0.13,
+  "sog_pg": 0.696,
+  "games": 23,
+  "fetched": 1781567953.388285
+ },
+ "mousa altaamari": {
+  "id": null,
+  "fetched": 1781567955.02645
+ },
+ "goncalo ramos": {
+  "id": "354088",
+  "name": "Gon\u00e7alo Ramos",
+  "citizenship": "Portugal",
+  "position": "Defender",
+  "g_pg": null,
+  "a_pg": null,
+  "sog_pg": null,
+  "games": 0,
+  "fetched": 1781575253.404462
+ },
+ "cedric bakambu": {
+  "id": "147193",
+  "name": "C\u00e9dric Bakambu",
+  "citizenship": "Congo DR",
+  "position": "Forward",
+  "g_pg": 0.6,
+  "a_pg": 0.2,
+  "sog_pg": 1.8,
+  "games": 5,
+  "fetched": 1781575258.5017111
+ },
+ "harry kane": {
+  "id": "142200",
+  "name": "Harry Kane",
+  "citizenship": "England",
+  "position": "Forward",
+  "g_pg": 1.44,
+  "a_pg": 0.2,
+  "sog_pg": 2.68,
+  "games": 25,
+  "fetched": 1781638483.012038
+ },
+ "luka sucic": {
+  "id": "306263",
+  "name": "Luka Sucic",
+  "citizenship": "Croatia",
+  "position": "Midfielder",
+  "g_pg": 0.048,
+  "a_pg": 0.048,
+  "sog_pg": 0.524,
+  "games": 21,
+  "fetched": 1781638487.628491
+ },
+ "antoine semenyo": {
+  "id": "273292",
+  "name": "Antoine Semenyo",
+  "citizenship": "Ghana",
+  "position": "Forward",
+  "g_pg": 0.412,
+  "a_pg": 0.059,
+  "sog_pg": 0.824,
+  "games": 17,
+  "fetched": 1781652977.572853
+ },
+ "luis diaz": {
+  "id": "257390",
+  "name": "Luis D\u00edaz",
+  "citizenship": "Colombia",
+  "position": "Forward",
+  "g_pg": 0.556,
+  "a_pg": 0.519,
+  "sog_pg": 1.37,
+  "games": 27,
+  "fetched": 1781660238.614592
+ },
+ "eldor shomurodov": {
+  "id": "216937",
+  "name": "Eldor Shomurodov",
+  "citizenship": "Uzbekistan",
+  "position": "Forward",
+  "g_pg": 0.647,
+  "a_pg": 0.147,
+  "sog_pg": 1.412,
+  "games": 34,
+  "fetched": 1781660243.5403352
+ }
+}

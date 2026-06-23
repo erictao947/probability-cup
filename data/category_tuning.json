@@ -1,0 +1,145 @@
+{
+ "sot_count": {
+  "crowd_w": 0.18,
+  "n": 19,
+  "raw_opt_w": 0.0,
+  "brier_at_opt": 0.181,
+  "brier_model_only": 0.181
+ },
+ "offsides_count": {
+  "crowd_w": 0.18,
+  "n": 18,
+  "raw_opt_w": 0.0,
+  "brier_at_opt": 0.2399,
+  "brier_model_only": 0.2399
+ },
+ "cards_count": {
+  "crowd_w": 0.57,
+  "n": 6,
+  "raw_opt_w": 1.0,
+  "brier_at_opt": 0.2918,
+  "brier_model_only": 0.3604
+ },
+ "btts_total": {
+  "crowd_w": 0.56,
+  "n": 9,
+  "raw_opt_w": 1.0,
+  "brier_at_opt": 0.2041,
+  "brier_model_only": 0.2359
+ },
+ "fouls_h2h": {
+  "crowd_w": 0.73,
+  "n": 18,
+  "raw_opt_w": 1.0,
+  "brier_at_opt": 0.2779,
+  "brier_model_only": 0.2999
+ },
+ "team_goals": {
+  "crowd_w": 0.3,
+  "n": 4,
+  "note": "prior (insufficient n)"
+ },
+ "player_sot": {
+  "crowd_w": 0.76,
+  "n": 22,
+  "raw_opt_w": 0.9,
+  "brier_at_opt": 0.2,
+  "brier_model_only": 0.2286
+ },
+ "first_goal": {
+  "crowd_w": 0.3,
+  "n": 2,
+  "note": "prior (insufficient n)"
+ },
+ "goals_h2h": {
+  "crowd_w": 0.3,
+  "n": 2,
+  "note": "prior (insufficient n)"
+ },
+ "sot_h2h": {
+  "crowd_w": 0.73,
+  "n": 18,
+  "raw_opt_w": 1.0,
+  "brier_at_opt": 0.2125,
+  "brier_model_only": 0.2328
+ },
+ "cards_h2h": {
+  "crowd_w": 0.55,
+  "n": 5,
+  "raw_opt_w": 1.0,
+  "brier_at_opt": 0.2916,
+  "brier_model_only": 0.3227
+ },
+ "result": {
+  "crowd_w": 0.59,
+  "n": 16,
+  "raw_opt_w": 1.0,
+  "brier_at_opt": 0.3104,
+  "brier_model_only": 0.3288
+ },
+ "corners_count": {
+  "crowd_w": 0.4,
+  "n": 3,
+  "note": "prior (insufficient n)"
+ },
+ "ht_tied": {
+  "crowd_w": 0.3,
+  "n": 4,
+  "note": "prior (insufficient n)"
+ },
+ "corners_h2h": {
+  "crowd_w": 0.57,
+  "n": 9,
+  "raw_opt_w": 0.85,
+  "brier_at_opt": 0.1706,
+  "brier_model_only": 0.1862
+ },
+ "pen_or_red": {
+  "crowd_w": 0.25,
+  "n": 9,
+  "raw_opt_w": 0.0,
+  "brier_at_opt": 0.1947,
+  "brier_model_only": 0.1947
+ },
+ "total_goals": {
+  "crowd_w": 0.52,
+  "n": 12,
+  "raw_opt_w": 0.8,
+  "brier_at_opt": 0.2166,
+  "brier_model_only": 0.2326
+ },
+ "team_scores": {
+  "crowd_w": 0.18,
+  "n": 10,
+  "raw_opt_w": 0.0,
+  "brier_at_opt": 0.221,
+  "brier_model_only": 0.221
+ },
+ "player_ga": {
+  "crowd_w": 0.72,
+  "n": 9,
+  "raw_opt_w": 1.0,
+  "brier_at_opt": 0.1423,
+  "brier_model_only": 0.2358
+ },
+ "unclassified": {
+  "crowd_w": 0.8,
+  "n": 4,
+  "note": "prior (insufficient n)"
+ },
+ "combo": {
+  "crowd_w": 0.4,
+  "n": 2,
+  "note": "prior (insufficient n)"
+ },
+ "player_goal": {
+  "crowd_w": 0.55,
+  "n": 3,
+  "note": "prior (insufficient n)"
+ },
+ "penalty": {
+  "crowd_w": 0.4,
+  "n": 1,
+  "note": "prior (insufficient n)"
+ }
+}
