@@ -14,3 +14,15 @@ logs/*.log
 # Secrets must never be committed (we only read from env)
 .env
 *.key
+
+# Agent system outputs (regenerated every run from props_log; not source)
+signals/*.json
+model/*.json
+decisions/*.json
+perf/*.json
+status/*.json
+shadow/*.json
+research/*.json
+*.json.tmp
+*.html.tmp
+dashboard.html

@@ -165,6 +165,43 @@ def offline_tests():
     check("crowd: missing both fields -> None",
           _ps._crowd_signal({}) is None)
 
+    # --- specialist-agent roster (offline, deterministic) ---
+    from agents import conditions as _cond
+    check("conditions: altitude lifts goals, sea level neutral",
+          _cond._altitude_mult(2240) > 1.0 and _cond._altitude_mult(40) == 1.0)
+    check("conditions: heat suppresses, mild is neutral",
+          _cond._heat_mult(33, 80) < 1.0 and _cond._heat_mult(20, 50) == 1.0)
+    check("conditions: goals_mult clipped to [0.92,1.10]",
+          0.92 <= _cond.ConditionsAgent().run(
+              {"matches": [{"id": "m", "home": "Mexico", "away": "USA",
+                            "venue": "Mexico City", "utc_datetime": None}]}
+          )["data"]["m"]["goals_mult"] <= 1.10)
+
+    from agents.redteam import validate_answer as _va
+    check("redteam: valid answer passes", _va({"market_id": "m", "p": 0.6}) == [])
+    check("redteam: out-of-clip blocked (fail closed)",
+          _va({"market_id": "m", "p": 1.4}) != [])
+    check("redteam: missing market_id blocked",
+          any("market_id" in b for b in _va({"p": 0.5})))
+
+    from agents import postmortem as _pm
+    check("postmortem: category ownership maps to a modeler",
+          _pm.owner("sot_count") == "count_modeler"
+          and _pm.owner("total_goals") == "goals_modeler")
+    check("postmortem: trust > 1 when agent beats crowd",
+          _pm._trust({"n_vs_crowd": 100, "brier_ours": 0.20,
+                      "brier_crowd": 0.24}) > 1.0)
+    check("postmortem: trust < 1 when agent loses to crowd",
+          _pm._trust({"n_vs_crowd": 100, "brier_ours": 0.26,
+                      "brier_crowd": 0.22}) < 1.0)
+    check("postmortem: trust neutral with no paired data",
+          _pm._trust({"n_vs_crowd": 0}) == 1.0)
+
+    import champion_challenger as _cc
+    check("champion-challenger: noise is NOT promotable (n<30 or p>=.05)",
+          not _cc._paired_test([0.2] * 5, [0.2] * 5)["n"] >= _cc.N_MIN
+          or _cc._paired_test([0.2] * 5, [0.2] * 5)["p"] >= _cc.P_THRESHOLD)
+
 
 def live_tests():
     print("\n--- live source smoke tests (network) ---")

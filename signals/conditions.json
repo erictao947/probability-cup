@@ -1,16 +1,120 @@
 {
  "agent": "conditions",
- "generated_at": "2026-06-23T23:46:41.684683+00:00",
+ "generated_at": "2026-06-23T23:54:32.975042+00:00",
  "fallback": false,
  "fallback_reason": null,
  "data": {
-  "m1": {
-   "venue": "Estadio Azteca, Mexico City",
-   "altitude_m": 2240,
+  "760460": {
+   "venue": "BMO Field",
+   "altitude_m": 0,
    "temp_c": null,
    "humidity": null,
-   "goals_mult": 1.0416,
-   "confirmed": true
+   "goals_mult": 1.0,
+   "confirmed": false
+  },
+  "760459": {
+   "venue": "Estadio Akron",
+   "altitude_m": 0,
+   "temp_c": null,
+   "humidity": null,
+   "goals_mult": 1.0,
+   "confirmed": false
+  },
+  "760462": {
+   "venue": "Lumen Field",
+   "altitude_m": 0,
+   "temp_c": null,
+   "humidity": null,
+   "goals_mult": 1.0,
+   "confirmed": false
+  },
+  "760463": {
+   "venue": "BC Place",
+   "altitude_m": 0,
+   "temp_c": null,
+   "humidity": null,
+   "goals_mult": 1.0,
+   "confirmed": false
+  },
+  "760464": {
+   "venue": "Mercedes-Benz Stadium",
+   "altitude_m": 0,
+   "temp_c": null,
+   "humidity": null,
+   "goals_mult": 1.0,
+   "confirmed": false
+  },
+  "760465": {
+   "venue": "Hard Rock Stadium",
+   "altitude_m": 0,
+   "temp_c": null,
+   "humidity": null,
+   "goals_mult": 1.0,
+   "confirmed": false
+  },
+  "760467": {
+   "venue": "Estadio Banorte",
+   "altitude_m": 0,
+   "temp_c": null,
+   "humidity": null,
+   "goals_mult": 1.0,
+   "confirmed": false
+  },
+  "760466": {
+   "venue": "Estadio BBVA",
+   "altitude_m": 0,
+   "temp_c": null,
+   "humidity": null,
+   "goals_mult": 1.0,
+   "confirmed": false
+  },
+  "760473": {
+   "venue": "Lincoln Financial Field",
+   "altitude_m": 0,
+   "temp_c": null,
+   "humidity": null,
+   "goals_mult": 1.0,
+   "confirmed": false
+  },
+  "760468": {
+   "venue": "MetLife Stadium",
+   "altitude_m": 0,
+   "temp_c": null,
+   "humidity": null,
+   "goals_mult": 1.0,
+   "confirmed": false
+  },
+  "760471": {
+   "venue": "AT&T Stadium",
+   "altitude_m": 0,
+   "temp_c": null,
+   "humidity": null,
+   "goals_mult": 1.0,
+   "confirmed": false
+  },
+  "760472": {
+   "venue": "GEHA Field at Arrowhead Stadium",
+   "altitude_m": 0,
+   "temp_c": null,
+   "humidity": null,
+   "goals_mult": 1.0,
+   "confirmed": false
+  },
+  "760469": {
+   "venue": "Levi's Stadium",
+   "altitude_m": 0,
+   "temp_c": null,
+   "humidity": null,
+   "goals_mult": 1.0,
+   "confirmed": false
+  },
+  "760470": {
+   "venue": "SoFi Stadium",
+   "altitude_m": 0,
+   "temp_c": null,
+   "humidity": null,
+   "goals_mult": 1.0,
+   "confirmed": false
   }
  }
 }

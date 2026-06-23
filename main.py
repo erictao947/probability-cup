@@ -356,6 +356,20 @@ def run(force: bool = False, no_email: bool = False) -> int:
     except Exception:  # noqa: BLE001 — tracking never blocks the run
         log.exception("leaderboard tracking failed (non-fatal)")
 
+    # 4e. SHADOW agent orchestrator: runs the specialist roster (signals,
+    # per-agent Brier attribution, champion-challenger, coverage, red-team)
+    # alongside the live bot. It NEVER submits; the live path above is
+    # unchanged. Wrapped so it can never block or break submission.
+    try:
+        import orchestrator
+        all_answers = [a for blk in platform_blocks for a in blk["answers"]]
+        h = orchestrator.run_shadow(answers=all_answers)
+        if not h.get("ok", True):
+            banners.append("Shadow orchestrator flagged an issue — "
+                           "check status/health.json")
+    except Exception:  # noqa: BLE001 — shadow layer must never block the bot
+        log.exception("shadow orchestrator failed (non-fatal)")
+
     # 5. ONE daily email; changed numbers are highlighted inside it.
     # The only exception: a never-emailed question that CLOSES before the
     # next daily email would otherwise be missed entirely -> urgent
