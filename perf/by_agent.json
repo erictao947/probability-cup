@@ -1,0 +1,84 @@
+{
+ "generated_at": "2026-06-23T23:48:36.016984+00:00",
+ "agents": {
+  "blender": {
+   "n": 14,
+   "n_vs_crowd": 7,
+   "brier_ours": 0.2474,
+   "brier_crowd": 0.2499,
+   "brier_ours_all": 0.2461,
+   "edge_total_pts": 1.8,
+   "trust": 1.003,
+   "categories": [
+    "combo",
+    "unclassified"
+   ]
+  },
+  "count_modeler": {
+   "n": 231,
+   "n_vs_crowd": 123,
+   "brier_ours": 0.2203,
+   "brier_crowd": 0.2269,
+   "brier_ours_all": 0.2273,
+   "edge_total_pts": 80.6,
+   "trust": 1.025,
+   "categories": [
+    "cards_count",
+    "cards_h2h",
+    "corners_count",
+    "corners_h2h",
+    "fouls_h2h",
+    "offsides_count",
+    "pen_or_red",
+    "penalty",
+    "sot_count",
+    "sot_h2h"
+   ]
+  },
+  "goals_modeler": {
+   "n": 92,
+   "n_vs_crowd": 53,
+   "brier_ours": 0.2406,
+   "brier_crowd": 0.2251,
+   "brier_ours_all": 0.2197,
+   "edge_total_pts": -82.5,
+   "trust": 0.95,
+   "categories": [
+    "btts_total",
+    "first_goal",
+    "goals_h2h",
+    "ht_lead",
+    "ht_tied",
+    "team_goals",
+    "team_scores",
+    "total_goals"
+   ]
+  },
+  "player_modeler": {
+   "n": 68,
+   "n_vs_crowd": 40,
+   "brier_ours": 0.199,
+   "brier_crowd": 0.1847,
+   "brier_ours_all": 0.2275,
+   "edge_total_pts": -57.2,
+   "trust": 0.948,
+   "categories": [
+    "player_ga",
+    "player_goal",
+    "player_sot"
+   ]
+  },
+  "result_modeler": {
+   "n": 40,
+   "n_vs_crowd": 20,
+   "brier_ours": 0.3029,
+   "brier_crowd": 0.2912,
+   "brier_ours_all": 0.2511,
+   "edge_total_pts": -23.4,
+   "trust": 0.98,
+   "categories": [
+    "result"
+   ]
+  }
+ }
+}

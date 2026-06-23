@@ -1,0 +1,197 @@
+{
+ "generated_at": "2026-06-23T23:48:36.015228+00:00",
+ "categories": {
+  "btts_total": {
+   "n": 19,
+   "n_vs_crowd": 10,
+   "brier_ours": 0.2532,
+   "brier_crowd": 0.2209,
+   "brier_ours_all": 0.2118,
+   "edge_total_pts": -32.3
+  },
+  "cards_count": {
+   "n": 17,
+   "n_vs_crowd": 8,
+   "brier_ours": 0.301,
+   "brier_crowd": 0.2933,
+   "brier_ours_all": 0.2946,
+   "edge_total_pts": -6.2
+  },
+  "cards_h2h": {
+   "n": 11,
+   "n_vs_crowd": 6,
+   "brier_ours": 0.3034,
+   "brier_crowd": 0.2783,
+   "brier_ours_all": 0.2914,
+   "edge_total_pts": -15.1
+  },
+  "combo": {
+   "n": 6,
+   "n_vs_crowd": 3,
+   "brier_ours": 0.2499,
+   "brier_crowd": 0.2182,
+   "brier_ours_all": 0.2431,
+   "edge_total_pts": -9.5
+  },
+  "corners_count": {
+   "n": 10,
+   "n_vs_crowd": 4,
+   "brier_ours": 0.1017,
+   "brier_crowd": 0.1406,
+   "brier_ours_all": 0.1243,
+   "edge_total_pts": 15.6
+  },
+  "corners_h2h": {
+   "n": 19,
+   "n_vs_crowd": 12,
+   "brier_ours": 0.1673,
+   "brier_crowd": 0.1672,
+   "brier_ours_all": 0.2394,
+   "edge_total_pts": -0.1
+  },
+  "first_goal": {
+   "n": 2,
+   "n_vs_crowd": 2,
+   "brier_ours": 0.1345,
+   "brier_crowd": 0.109,
+   "brier_ours_all": 0.1345,
+   "edge_total_pts": -5.1
+  },
+  "fouls_h2h": {
+   "n": 35,
+   "n_vs_crowd": 20,
+   "brier_ours": 0.2654,
+   "brier_crowd": 0.2728,
+   "brier_ours_all": 0.2598,
+   "edge_total_pts": 14.7
+  },
+  "goals_h2h": {
+   "n": 5,
+   "n_vs_crowd": 2,
+   "brier_ours": 0.2456,
+   "brier_crowd": 0.2536,
+   "brier_ours_all": 0.2117,
+   "edge_total_pts": 1.6
+  },
+  "ht_lead": {
+   "n": 3,
+   "n_vs_crowd": 0,
+   "brier_ours": null,
+   "brier_crowd": null,
+   "brier_ours_all": 0.1945,
+   "edge_total_pts": 0
+  },
+  "ht_tied": {
+   "n": 9,
+   "n_vs_crowd": 6,
+   "brier_ours": 0.1916,
+   "brier_crowd": 0.2094,
+   "brier_ours_all": 0.1699,
+   "edge_total_pts": 10.7
+  },
+  "offsides_count": {
+   "n": 40,
+   "n_vs_crowd": 20,
+   "brier_ours": 0.2386,
+   "brier_crowd": 0.2547,
+   "brier_ours_all": 0.2493,
+   "edge_total_pts": 32.2
+  },
+  "pen_or_red": {
+   "n": 20,
+   "n_vs_crowd": 11,
+   "brier_ours": 0.2154,
+   "brier_crowd": 0.2143,
+   "brier_ours_all": 0.2105,
+   "edge_total_pts": -1.1
+  },
+  "penalty": {
+   "n": 4,
+   "n_vs_crowd": 2,
+   "brier_ours": 0.119,
+   "brier_crowd": 0.1124,
+   "brier_ours_all": 0.2184,
+   "edge_total_pts": -1.3
+  },
+  "player_ga": {
+   "n": 15,
+   "n_vs_crowd": 10,
+   "brier_ours": 0.1613,
+   "brier_crowd": 0.1383,
+   "brier_ours_all": 0.2105,
+   "edge_total_pts": -23.0
+  },
+  "player_goal": {
+   "n": 7,
+   "n_vs_crowd": 4,
+   "brier_ours": 0.1343,
+   "brier_crowd": 0.131,
+   "brier_ours_all": 0.0986,
+   "edge_total_pts": -1.3
+  },
+  "player_sot": {
+   "n": 46,
+   "n_vs_crowd": 26,
+   "brier_ours": 0.2235,
+   "brier_crowd": 0.2109,
+   "brier_ours_all": 0.2526,
+   "edge_total_pts": -32.9
+  },
+  "result": {
+   "n": 40,
+   "n_vs_crowd": 20,
+   "brier_ours": 0.3029,
+   "brier_crowd": 0.2912,
+   "brier_ours_all": 0.2511,
+   "edge_total_pts": -23.4
+  },
+  "sot_count": {
+   "n": 43,
+   "n_vs_crowd": 20,
+   "brier_ours": 0.1789,
+   "brier_crowd": 0.2033,
+   "brier_ours_all": 0.2074,
+   "edge_total_pts": 48.7
+  },
+  "sot_h2h": {
+   "n": 32,
+   "n_vs_crowd": 20,
+   "brier_ours": 0.2096,
+   "brier_crowd": 0.2062,
+   "brier_ours_all": 0.17,
+   "edge_total_pts": -6.8
+  },
+  "team_goals": {
+   "n": 5,
+   "n_vs_crowd": 4,
+   "brier_ours": 0.3059,
+   "brier_crowd": 0.3031,
+   "brier_ours_all": 0.2736,
+   "edge_total_pts": -1.1
+  },
+  "team_scores": {
+   "n": 25,
+   "n_vs_crowd": 14,
+   "brier_ours": 0.2384,
+   "brier_crowd": 0.2279,
+   "brier_ours_all": 0.2131,
+   "edge_total_pts": -14.8
+  },
+  "total_goals": {
+   "n": 24,
+   "n_vs_crowd": 15,
+   "brier_ours": 0.25,
+   "brier_crowd": 0.2223,
+   "brier_ours_all": 0.2521,
+   "edge_total_pts": -41.5
+  },
+  "unclassified": {
+   "n": 8,
+   "n_vs_crowd": 4,
+   "brier_ours": 0.2455,
+   "brier_crowd": 0.2737,
+   "brier_ours_all": 0.2484,
+   "edge_total_pts": 11.3
+  }
+ }
+}

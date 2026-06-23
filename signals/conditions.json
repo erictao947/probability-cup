@@ -1,0 +1,16 @@
+{
+ "agent": "conditions",
+ "generated_at": "2026-06-23T23:46:41.684683+00:00",
+ "fallback": false,
+ "fallback_reason": null,
+ "data": {
+  "m1": {
+   "venue": "Estadio Azteca, Mexico City",
+   "altitude_m": 2240,
+   "temp_c": null,
+   "humidity": null,
+   "goals_mult": 1.0416,
+   "confirmed": true
+  }
+ }
+}
