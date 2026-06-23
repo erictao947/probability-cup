@@ -112,6 +112,31 @@ def markets_for_match(match_id: str) -> list:
             for m in data if isinstance(m, dict) and m.get("question")]
 
 
+# Crowd-signal extraction. The platform stopped populating
+# `prediction_average` on the public match-crowd-stats endpoint around
+# 2026-06-18 (now null on open markets). It exposes a live `current_value`
+# instead, which sits at the 50 slider default until the crowd moves it
+# (typically near close). We prefer prediction_average when present, else
+# fall back to current_value ONLY once it has diverged from the 50 default by
+# >= CROWD_MIN_SIGNAL_PP. A flat 50 is a placeholder, not a sharp crowd;
+# blending toward it would erase our model edge, so we treat it as "no crowd"
+# and let the engine degrade to its documented model-only fallback.
+CROWD_DEFAULT_VALUE = 50.0
+CROWD_MIN_SIGNAL_PP = 2.0
+
+
+def _crowd_signal(market: dict) -> "float | None":
+    """A usable crowd value on a 0-100 scale from one market record, or None."""
+    avg = market.get("prediction_average")
+    if isinstance(avg, (int, float)):
+        return float(avg)
+    cur = market.get("current_value")
+    if isinstance(cur, (int, float)) and \
+            abs(float(cur) - CROWD_DEFAULT_VALUE) >= CROWD_MIN_SIGNAL_PP:
+        return float(cur)
+    return None
+
+
 def crowd_averages(match_id: str) -> dict:
     """{market_id: crowd_prediction_average_0_to_1}"""
     lobby = get_lobby_id()
@@ -122,9 +147,10 @@ def crowd_averages(match_id: str) -> dict:
     out = {}
     if isinstance(data, dict):
         for m in data.get("markets", []):
-            avg = m.get("prediction_average")
-            if isinstance(avg, (int, float)) and m.get("id"):
-                out[m["id"]] = max(0.0, min(1.0, float(avg) / 100.0))
+            mid = m.get("id")
+            val = _crowd_signal(m) if isinstance(m, dict) else None
+            if mid and val is not None:
+                out[mid] = max(0.0, min(1.0, val / 100.0))
     return out
 
 

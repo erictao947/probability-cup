@@ -132,15 +132,38 @@ def offline_tests():
     w_cons, _, _ = props_tracker._best_weight(cr, mp, out)
     check("blend optimizer trusts a perfect consensus (w>=0.8)", w_cons >= 0.8,
           f"w={w_cons}")
-    # calibration is identity below the evidence gate
+    # calibration is identity below the evidence gate.
+    # Redirect CALIB_FILE to a throwaway temp path so the test NEVER touches
+    # the live data/calibration.json (which the scheduler relies on).
     import json as _json
-    (config.DATA_DIR / "calibration.json").write_text(
-        _json.dumps({"a": 1.5, "b": 0.3, "n": 5}))
-    calibration._cache = None
-    check("calibration is identity below n=40",
-          abs(calibration.apply(0.7) - 0.7) < 1e-9)
-    (config.DATA_DIR / "calibration.json").unlink(missing_ok=True)
-    calibration._cache = None
+    import pathlib
+    import tempfile
+    _orig_calib_file = calibration.CALIB_FILE
+    try:
+        tf = pathlib.Path(tempfile.mkdtemp()) / "calibration.json"
+        tf.write_text(_json.dumps({"a": 1.5, "b": 0.3, "n": 5}))
+        calibration.CALIB_FILE = tf
+        calibration._cache = None
+        check("calibration is identity below n=40",
+              abs(calibration.apply(0.7) - 0.7) < 1e-9)
+    finally:
+        calibration.CALIB_FILE = _orig_calib_file
+        calibration._cache = None
+
+    # platform crowd-signal extraction (API changed 2026-06-18:
+    # prediction_average -> null, current_value at 50 default until close)
+    from scrapers import platform_scraper as _ps
+    check("crowd: prediction_average preferred when present",
+          _ps._crowd_signal({"prediction_average": 67, "current_value": 50})
+          == 67.0)
+    check("crowd: flat-50 current_value is NOT a signal (model-only)",
+          _ps._crowd_signal({"prediction_average": None,
+                             "current_value": 50}) is None)
+    check("crowd: diverged current_value IS used as crowd",
+          _ps._crowd_signal({"prediction_average": None,
+                             "current_value": 71}) == 71.0)
+    check("crowd: missing both fields -> None",
+          _ps._crowd_signal({}) is None)
 
 
 def live_tests():
