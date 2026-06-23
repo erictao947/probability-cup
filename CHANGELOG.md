@@ -1,5 +1,42 @@
 # CHANGELOG
 
+## 2026-06-23 — Specialist-agent system (shadow, additive)
+
+Built the agent roster, orchestrator, champion-challenger, and dashboard from
+the spec, with the discipline the spec demands: every agent degrades to a
+fallback and never blocks; the whole system runs in SHADOW alongside the live
+`main.py` and submits nothing; any change to what gets submitted must beat the
+live config on settled outcomes and clear a paired significance gate before
+promotion. Bot identity and submit path untouched.
+
+- `agents/base.py` — Agent framework: atomic envelope writes keyed by
+  match/market id, `run()` that always degrades to a fallback.
+- `agents/conditions.py` — REAL signal: factual host-stadium altitudes +
+  free open-meteo weather -> `goals_mult` clipped [0.92,1.10]. Neutral fallback.
+- `agents/postmortem.py` — per-agent + per-category realised Brier (ours vs
+  crowd, paired subset) -> `perf/*.json`, trust [0.5,1.5]. The honest scoreboard:
+  count_modeler +80pts (trust 1.025), goals -82 (0.95), player -57 (0.948),
+  result -23 (0.98). The edge is the count modeler; the rest is structure.
+- `champion_challenger.py` — replays weight challengers on settled history,
+  promotes only at n>=30, mean improvement >=0.002, paired p<0.05. The
+  `trust_weighted` challenger improves Brier by +0.0001 (p=0.42) -> NOT promoted.
+  The gate refuses noise, consistent with the holdout: the live config is
+  already near-optimal.
+- `agents/redteam.py` — fail-closed validation. `agents/coverage.py` — flags any
+  open question unanswered / closing soon. `orchestrator.py` — runs the roster
+  each tick in shadow, writes `status/health.json`, hooked into `main.py`
+  (wrapped, non-blocking). `supervisor.py` — staleness heartbeat.
+  `dashboard.py` -> `dashboard.html`.
+- `AGENTS.md` — roster, contracts, honest status. Tests 26 -> 37 green.
+
+Not built (honest): lineup and referee agents are framework slots only. Lineup
+needs a player-impact model and referee needs a real ref-stats source; neither
+is fabricated, and brightdata is not installed so signals use free public
+endpoints. The edge-research LLM agent is manual for now. These are the next
+real-edge additions, each shadow-first.
+
+
+
 Every change to the live `erictao` bot's logic, parameters, and learned weights
 appends here. The bot's platform identity (username + `PC_SP_API_KEY` + lobby)
 is never changed; only model/parameters move behind it.
