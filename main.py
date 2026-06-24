@@ -387,6 +387,29 @@ def run(force: bool = False, no_email: bool = False) -> int:
         log.exception("bot submission failed (non-fatal)")
         banners.append("Bot submission errored — check logs/daily.log")
 
+    # 4b-3. SECOND BOT (live A/B challenger). Dormant unless PC_SP_API_KEY_2 is
+    # set. Submits a challenger config under its OWN identity so we can compare
+    # real platform Brier and promote winners to the champion. Never touches
+    # bot 1's key/mirror/data; fully wrapped so it can never block bot 1.
+    try:
+        import second_bot
+        b2 = second_bot.run(all_answers)
+        if not b2.get("disabled"):
+            log.info("bot2 challenger: %d new, %d updated, %d failed "
+                     "(%d tilted)", b2.get("submitted", 0), b2.get("updated", 0),
+                     b2.get("failed", 0), b2.get("challenger_tilted", 0))
+            cmp = second_bot.compare()
+            if cmp.get("n"):
+                log.info("A/B: champion=%.4f challenger=%.4f winner=%s n=%d "
+                         "p=%s promote=%s", cmp["champion_brier"],
+                         cmp["challenger_brier"], cmp["winner"], cmp["n"],
+                         cmp["p"], cmp["promote_to_champion"])
+                if cmp.get("promote_to_champion"):
+                    banners.append("A/B: challenger BEATS champion with "
+                                   "significance — review for promotion")
+    except Exception:  # noqa: BLE001 — second bot must never block bot 1
+        log.exception("second bot failed (non-fatal)")
+
     # 4c. settle platform questions (authoritative /results endpoint,
     # lobby polling as backup) and LEARN: re-tune per-category crowd
     # weights from realized Brier vs the crowd

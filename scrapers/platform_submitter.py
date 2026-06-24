@@ -27,24 +27,26 @@ LOBBY_ID = "8df8038c-fd2c-4a5f-be4e-0e11d5966c05"
 SUBMITTED = config.DATA_DIR / "submitted.json"
 
 
-def _key() -> str:
-    return os.environ.get("PC_SP_API_KEY", "")
+def _key(api_key: "str | None" = None) -> str:
+    # api_key lets the second bot submit under its OWN identity (PC_SP_API_KEY_2)
+    # via the same proven path; default is the champion bot (PC_SP_API_KEY).
+    return api_key or os.environ.get("PC_SP_API_KEY", "")
 
 
-def _headers() -> dict:
-    return {"Authorization": f"Bearer {_key()}",
+def _headers(api_key: "str | None" = None) -> dict:
+    return {"Authorization": f"Bearer {_key(api_key)}",
             "Content-Type": "application/json",
             "User-Agent": config.USER_AGENT}
 
 
 def _request(method: str, path: str, body: "dict | None" = None,
-             retries: int = 3):
+             retries: int = 3, api_key: "str | None" = None):
     import requests
     url = f"{API}{path}"
     for attempt in range(retries):
         try:
             resp = requests.request(method, url, json=body,
-                                    headers=_headers(),
+                                    headers=_headers(api_key),
                                     timeout=config.REQUEST_TIMEOUT)
             if resp.status_code in (200, 201):
                 try:
@@ -72,24 +74,26 @@ def _to_int(p: float) -> int:
     return max(1, min(99, round(p * 100)))
 
 
-def _load_submitted() -> dict:
-    if SUBMITTED.exists():
+def _load_submitted(path=None) -> dict:
+    path = path or SUBMITTED
+    if path.exists():
         try:
-            return json.loads(SUBMITTED.read_text(encoding="utf-8"))
+            return json.loads(path.read_text(encoding="utf-8"))
         except (json.JSONDecodeError, OSError):
             pass
     return {}
 
 
-def _save_submitted(d: dict):
-    tmp = SUBMITTED.with_suffix(".tmp")
+def _save_submitted(d: dict, path=None):
+    path = path or SUBMITTED
+    tmp = path.with_suffix(".tmp")
     tmp.write_text(json.dumps(d, indent=1), encoding="utf-8")
-    tmp.replace(SUBMITTED)
+    tmp.replace(path)
 
 
-def my_predictions() -> dict:
+def my_predictions(api_key: "str | None" = None) -> dict:
     """{market_id: {id, probability}} currently on the platform."""
-    data = _request("GET", "/predictions")
+    data = _request("GET", "/predictions", api_key=api_key)
     out = {}
     items = data if isinstance(data, list) else \
         (data or {}).get("predictions", [])
@@ -101,17 +105,24 @@ def my_predictions() -> dict:
     return out
 
 
-def submit_all(answers: list) -> dict:
+def submit_all(answers: list, api_key: "str | None" = None,
+               mirror_path=None, label: str = "bot") -> dict:
     """answers: [{market_id, p, question}] -> {submitted, updated, failed,
-    skipped, disabled}."""
-    if not _key():
-        log.warning("PC_SP_API_KEY not set — auto-submission disabled")
+    skipped, disabled}.
+
+    api_key/mirror_path/label let a SECOND bot submit under its own identity
+    and its own mirror file via this same proven path. Defaults = champion bot.
+    """
+    key = _key(api_key)
+    if not key:
+        log.warning("no API key for %s — auto-submission disabled", label)
         return {"disabled": True}
+    mpath = mirror_path or SUBMITTED
 
-    _request("POST", f"/lobbies/{LOBBY_ID}/join")  # 409 = already joined, fine
+    _request("POST", f"/lobbies/{LOBBY_ID}/join", api_key=api_key)  # 409 ok
 
-    existing = my_predictions()
-    mirror = _load_submitted()
+    existing = my_predictions(api_key=api_key)
+    mirror = _load_submitted(mpath)
     to_create, to_update = [], []
     for a in answers:
         mid, target = a["market_id"], _to_int(a["p"])
@@ -130,7 +141,7 @@ def submit_all(answers: list) -> dict:
         body = {"predictions": [
             {"market_id": mid, "lobby_id": LOBBY_ID, "probability": pr}
             for mid, pr in chunk]}
-        res = _request("POST", "/predictions/batch", body)
+        res = _request("POST", "/predictions/batch", body, api_key=api_key)
         if res is not None and not res.get("_conflict"):
             submitted += len(chunk)
             for mid, pr in chunk:
@@ -140,7 +151,7 @@ def submit_all(answers: list) -> dict:
             for mid, pr in chunk:
                 one = _request("POST", "/predictions",
                                {"market_id": mid, "lobby_id": LOBBY_ID,
-                                "probability": pr})
+                                "probability": pr}, api_key=api_key)
                 if one is not None and not one.get("_conflict"):
                     submitted += 1
                     mirror[mid] = pr
@@ -151,7 +162,8 @@ def submit_all(answers: list) -> dict:
                 time.sleep(1.1)
 
     for pid, mid, pr in to_update:
-        res = _request("PATCH", f"/predictions/{pid}", {"probability": pr})
+        res = _request("PATCH", f"/predictions/{pid}", {"probability": pr},
+                       api_key=api_key)
         if res is not None:
             updated += 1
             mirror[mid] = pr
@@ -159,8 +171,8 @@ def submit_all(answers: list) -> dict:
             failed += 1
         time.sleep(1.1)
 
-    _save_submitted(mirror)
-    log.info("bot submission: %d new, %d updated, %d failed",
-             submitted, updated, failed)
+    _save_submitted(mirror, mpath)
+    log.info("%s submission: %d new, %d updated, %d failed",
+             label, submitted, updated, failed)
     return {"submitted": submitted, "updated": updated, "failed": failed,
             "skipped": len(answers) - len(to_create) - len(to_update)}
