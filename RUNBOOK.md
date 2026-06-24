@@ -62,6 +62,20 @@ Then confirm `data/calibration.json` still exists and the live run posts
 (`grep "bot submission" logs/daily.log | tail`). Commit; the branch makes any
 mistake revertible (`git revert` / `git checkout`).
 
+## Second bot (optional A/B challenger)
+
+A second bot cannot give bot 1 points; it is a live experiment whose winning
+config gets promoted to bot 1. Dormant unless `PC_SP_API_KEY_2` is set. To enable:
+1. SportsPredict -> Profile & History -> My Bots -> create a 2nd bot (e.g.
+   `erictao-challenger`) and copy its API key. Bot 1's key is never touched.
+2. Add inside the plist's `EnvironmentVariables` dict:
+   `<key>PC_SP_API_KEY_2</key><string>PASTE_KEY_HERE</string>`, `plutil -lint`,
+   then reload (bootout/bootstrap).
+3. Watch the head-to-head: `grep "A/B:" logs/daily.log | tail`.
+Promotion: when `promote=True` shows (challenger beats champion, n>=30, p<0.05),
+fold the challenger delta from `second_bot.py` (EDGE_CATS / LEAN) into the
+champion config. Stop the experiment by removing `PC_SP_API_KEY_2`.
+
 ## Schedulers (primary + fallback)
 
 - **Primary: launchd** (`com.erictao.pcup.daily`). If `logs/launchd.log` is not
