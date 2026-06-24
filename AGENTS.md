@@ -28,8 +28,8 @@ brightdata is an optional upgrade, not a live dependency (it is not installed).
 | agent | owns | status |
 |---|---|---|
 | conditions | venue altitude (factual host-stadium elevations) + open-meteo weather -> `goals_mult` clipped [0.92,1.10] | BUILT, real. Fallback: neutral. |
-| lineup | confirmed XI / absences at ~T-75m | not built. Hook: ESPN summary. Needs a player-impact model to produce edge; the framework slot exists. |
-| referee | assigned official + that ref's card/foul/pen rate | not built. Needs a real ref-stats source; fallback is WC base rates. Do not fabricate. |
+| lineup | confirmed XI / absences at ~T-75m (ESPN summary starter flags) | BUILT, live. A featured player confirmed OUT shades their prop x0.30. Fallback: no change. |
+| referee | assigned official (ESPN gameInfo) + that ref's cards/fouls learned from observed WC matches | BUILT, live. Shrunk n/(n+4), gated >=2 games, bounded [0.7,1.4]; tilts cards/fouls models. Near-neutral now, sharpens by knockouts. Fallback: 1.0. |
 | market | multi-book de-vig + line movement | exists in `scrapers/odds_scraper.py`; not yet wrapped as an agent. |
 | crowd | platform `prediction_average` / `current_value` + drift | exists in `scrapers/platform_scraper.py` (see CHANGELOG: API changed Jun 18). |
 | form | Elo level, 30d delta, motivation | exists in `scrapers/elo_scraper.py` + `prediction_engine.py`. |
