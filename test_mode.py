@@ -202,6 +202,37 @@ def offline_tests():
           not _cc._paired_test([0.2] * 5, [0.2] * 5)["n"] >= _cc.N_MIN
           or _cc._paired_test([0.2] * 5, [0.2] * 5)["p"] >= _cc.P_THRESHOLD)
 
+    # lineup edge: a confirmed-benched featured player gets shaded; a
+    # starter / unconfirmed lineup leaves the prop untouched.
+    from agents.lineup import name_matches as _nm
+    check("lineup: surname/diacritic name match",
+          _nm("Luis Díaz", "Luis Fernando Diaz Marulanda")
+          and not _nm("Messi", "Diogo Costa"))
+    import props_engine as _pe
+    check("lineup factor: benched -> 0.30",
+          _pe._lineup_factor("Star", {"lineup_check": lambda n: False})
+          == _pe.LINEUP_BENCH_FACTOR)
+    check("lineup factor: starting/unknown -> 1.0",
+          _pe._lineup_factor("Star", {"lineup_check": lambda n: True}) == 1.0
+          and _pe._lineup_factor("Star", {"lineup_check": lambda n: None}) == 1.0
+          and _pe._lineup_factor("Star", {}) == 1.0)
+    # end-to-end: same player prop is lower when confirmed benched
+    _ctx = {"home": "A", "away": "B", "p3": {"home": .4, "draw": .3, "away": .3},
+            "s": 0.5, "lams": (1.3, 1.2),
+            "p_home_advance": .5, "p_away_advance": .5,
+            "player_lookup": lambda n: {"name": n, "games": 30, "g_pg": 0.6,
+                                        "a_pg": 0.2, "sog_pg": 1.0,
+                                        "citizenship": "A"},
+            "question_raw": "Will Star score or assist a goal?"}
+    _p_start = _pe.classify_and_answer(
+        "Will Star score or assist a goal?",
+        {**_ctx, "lineup_check": lambda n: True})["p"]
+    _p_bench = _pe.classify_and_answer(
+        "Will Star score or assist a goal?",
+        {**_ctx, "lineup_check": lambda n: False})["p"]
+    check("lineup: benched featured player prop < starting", _p_bench < _p_start,
+          f"start={_p_start} bench={_p_bench}")
+
 
 def live_tests():
     print("\n--- live source smoke tests (network) ---")

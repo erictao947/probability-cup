@@ -140,6 +140,15 @@ def build_platform_answers(elo: dict, banners: list) -> list:
 
     espn = schedule_scraper.fetch_matches(_d.today() - _td(days=1),
                                           _d.today() + _td(days=5))
+    # refresh confirmed-lineup signal once (fresh, ~T-75m latency edge); a
+    # featured player confirmed OUT shades their prop downstream. Degrades to
+    # "no signal" so a scrape miss never changes an answer.
+    try:
+        from agents.lineup import LineupAgent, is_starting
+        lineup_sig = LineupAgent().run({"matches": espn})
+    except Exception:  # noqa: BLE001
+        log.exception("lineup signal failed (non-fatal)")
+        lineup_sig, is_starting = None, lambda *a, **k: None
     for pm in pms:
         em = next((m for m in espn
                    if same_team(m["home"], pm["home"])
@@ -170,7 +179,10 @@ def build_platform_answers(elo: dict, banners: list) -> list:
         ctx = {"home": pm["home"], "away": pm["away"], "p3": p3, "s": s,
                "lams": props_engine.fit_goal_lambdas(p3),
                "p_home_advance": adv_h, "p_away_advance": adv_a,
-               "player_lookup": player_scraper.lookup}
+               "player_lookup": player_scraper.lookup,
+               "lineup_check": ((lambda nm, eid=em.get("id"):
+                                 is_starting(lineup_sig, eid, nm))
+                                if em.get("id") else None)}
         try:
             markets = platform_scraper.markets_for_match(pm["id"])
             crowd = platform_scraper.crowd_averages(pm["id"])

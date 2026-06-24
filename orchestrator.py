@@ -20,6 +20,7 @@ import logging
 from agents.base import STATUS_DIR, atomic_write_json, now_iso, read_json
 from agents.conditions import ConditionsAgent
 from agents.coverage import CoverageAgent
+from agents.lineup import LineupAgent
 from agents.redteam import RedTeamAgent
 import champion_challenger
 from agents import postmortem
@@ -27,7 +28,7 @@ from agents import postmortem
 log = logging.getLogger("orchestrator")
 
 # Signal agents that run each tick. Add new agents here as they are built.
-SIGNAL_AGENTS = [ConditionsAgent]
+SIGNAL_AGENTS = [ConditionsAgent, LineupAgent]
 
 
 def _matches_ctx() -> dict:

@@ -190,6 +190,30 @@ def _clip(p: float) -> float:
     return max(PROP_FLOOR, min(PROP_CEIL, p))
 
 
+# A featured player confirmed OUT of the starting XI can still sub in, so we
+# shade their scoring/assist/SOT rate to a cameo fraction rather than zero. Only
+# fires when ctx provides a lineup check that returns False (confirmed benched);
+# unknown/unconfirmed (None) leaves the rate untouched. The crowd blend + clip
+# downstream are the guardrails. This is the lineup-latency edge: the casual
+# crowd is slow to mark down a benched star.
+LINEUP_BENCH_FACTOR = 0.30
+
+
+def _lineup_factor(name: str, ctx: dict) -> float:
+    fn = ctx.get("lineup_check")
+    if fn is None or not name:
+        return 1.0
+    try:
+        starting = fn(name)
+    except Exception:  # noqa: BLE001 — lineup must never break a prediction
+        return 1.0
+    if starting is False:
+        log.info("lineup: %s confirmed OUT — shading prop x%.2f",
+                 name.strip(), LINEUP_BENCH_FACTOR)
+        return LINEUP_BENCH_FACTOR
+    return 1.0
+
+
 # ------------------------------------------------------------- helpers
 
 def _team_side(name: str, ctx: dict) -> "str | None":
@@ -463,7 +487,8 @@ def _answer(q: str, ctx: dict) -> tuple:
                         else lam_a if pl["side"] == "away"
                         else (lam_h + lam_a) / 2)
             factor = max(0.4, min(2.0, lam_team / CLUB_GOALS_BASELINE))
-            rate = pl["g_pg"] * factor * hf * WC_INT_DAMPENING
+            rate = pl["g_pg"] * factor * hf * WC_INT_DAMPENING \
+                * _lineup_factor(name, ctx)
             return (1 - math.exp(-rate), "player_goal",
                     f"ESPN {pl['name']}: {pl['g_pg']:.2f} g/gm over "
                     f"{pl['games']} starts, x{factor:.2f} matchup", False)
@@ -482,7 +507,8 @@ def _answer(q: str, ctx: dict) -> tuple:
                             else lam_a if pl["side"] == "away"
                             else (lam_h + lam_a) / 2)
                 factor = max(0.4, min(2.0, lam_team / CLUB_GOALS_BASELINE))
-                rate = (pl["g_pg"] + pl["a_pg"]) * factor * WC_INT_DAMPENING
+                rate = (pl["g_pg"] + pl["a_pg"]) * factor * WC_INT_DAMPENING \
+                    * _lineup_factor(name, ctx)
                 return (1 - math.exp(-rate), "player_ga",
                         f"ESPN {pl['name']}: {pl['g_pg']:.2f}g+"
                         f"{pl['a_pg']:.2f}a /gm, x{factor:.2f} matchup", False)
@@ -552,7 +578,8 @@ def _answer(q: str, ctx: dict) -> tuple:
                                 else sl_a if pl["side"] == "away"
                                 else (sl_h + sl_a) / 2) / max(f, 1e-9)
                     factor = max(0.4, min(2.0, team_sot / CLUB_SOT_BASELINE))
-                    lam_p = pl["sog_pg"] * factor * f * WC_INT_DAMPENING
+                    lam_p = pl["sog_pg"] * factor * f * WC_INT_DAMPENING \
+                        * _lineup_factor(tname, ctx)
                     p = p_ge(lam_p, k) if direction == "more" else p_le(lam_p, k)
                     return (p, "player_sot",
                             f"ESPN {pl['name']}: {pl['sog_pg']:.2f} SOT/gm "
