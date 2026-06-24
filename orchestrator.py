@@ -79,6 +79,22 @@ def run_shadow(answers: "list | None" = None) -> dict:
                                                    "reason": str(e)[:120]}
         health["ok"] = False
 
+    # 3b. edge-research: mine settled props for systematic crowd biases.
+    # Report-only: a finding becomes actionable ONLY if its base-rate debias
+    # also improves Brier on a temporal holdout (most do not — they overfit).
+    try:
+        import edge_research
+        er = edge_research.mine()
+        bt = edge_research.backtest_debias()
+        health["agents"]["edge_research"] = {
+            "fallback": False,
+            "significant_biases": [f["category"] for f in er["significant"]],
+            "debias_oos_improvement": bt["oos_improvement"],
+            "debias_actionable": bt["oos_improvement"] > 0.002}
+    except Exception as e:  # noqa: BLE001
+        health["agents"]["edge_research"] = {"fallback": True,
+                                             "reason": str(e)[:120]}
+
     # 4. coverage: nothing closes unanswered
     cov = CoverageAgent().run(ctx)
     health["agents"]["coverage"] = {"fallback": cov["fallback"],

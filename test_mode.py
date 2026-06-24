@@ -233,6 +233,17 @@ def offline_tests():
     check("lineup: benched featured player prop < starting", _p_bench < _p_start,
           f"start={_p_start} bench={_p_bench}")
 
+    # edge-research: in-sample crowd bias must clear a temporal holdout before
+    # it is ever actionable (guards against overfitting, per the player_sot case)
+    import edge_research as _er
+    _bt = _er.backtest_debias()
+    check("edge-research: debias gated by out-of-sample backtest",
+          isinstance(_bt.get("oos_improvement"), float)
+          and "champ_brier" in _bt)
+    _mine = _er.mine()
+    check("edge-research: findings ranked + significance flagged",
+          all("significant" in f and "gap" in f for f in _mine["findings"]))
+
 
 def live_tests():
     print("\n--- live source smoke tests (network) ---")

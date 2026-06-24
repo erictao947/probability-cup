@@ -12,7 +12,8 @@ import csv
 import logging
 
 import config
-from agents.base import (PERF_DIR, SHADOW_DIR, STATUS_DIR, now_iso, read_json)
+from agents.base import (PERF_DIR, RESEARCH_DIR, SHADOW_DIR, STATUS_DIR,
+                         now_iso, read_json)
 
 log = logging.getLogger("dashboard")
 
@@ -57,6 +58,7 @@ def build() -> str:
     by_agent = (read_json(PERF_DIR / "by_agent.json", {}) or {}).get("agents", {})
     by_cat = (read_json(PERF_DIR / "by_category.json", {}) or {}).get("categories", {})
     cc = read_json(SHADOW_DIR / "challenger_scores.json", {}) or {}
+    bias = read_json(RESEARCH_DIR / "crowd_bias.json", {}) or {}
     cov = (read_json(STATUS_DIR / "coverage.json", {}) or {}).get("data", {}) \
         if (STATUS_DIR / "coverage.json").exists() else {}
     health = read_json(STATUS_DIR / "health.json", {}) or {}
@@ -130,6 +132,13 @@ def build() -> str:
 <h2>Champion-challenger (shadow, gated promotion)</h2>
 <table><tr><th>challenger</th><th>n</th><th>mean improve</th><th>p</th><th>promotable</th></tr>
 {rows_cc or '<tr><td class=muted colspan=5>no challengers scored</td></tr>'}</table>
+
+<h2>Crowd-bias research (report-only; gated by holdout)</h2>
+<table><tr><th>category</th><th>n</th><th>crowd</th><th>realised</th><th>gap</th><th>significant</th></tr>
+{"".join(f"<tr><td>{f['category']}</td><td>{f['n']}</td><td>{f['mean_crowd']}</td>"
+         f"<td>{f['realised_yes']}</td>{_cell(f['gap'])}"
+         f"<td>{'YES' if f['significant'] else 'no'}</td></tr>"
+         for f in (bias.get('findings') or [])) or '<tr><td class=muted colspan=6>none</td></tr>'}</table>
 
 <h2>Agent health (last run)</h2>
 <table><tr><th>agent</th><th>status</th><th>note</th></tr>
