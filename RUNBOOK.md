@@ -62,6 +62,25 @@ Then confirm `data/calibration.json` still exists and the live run posts
 (`grep "bot submission" logs/daily.log | tail`). Commit; the branch makes any
 mistake revertible (`git revert` / `git checkout`).
 
+## Schedulers (primary + fallback)
+
+- **Primary: launchd** (`com.erictao.pcup.daily`). If `logs/launchd.log` is not
+  fresh, it has stalled — restore with reboot/login or the `launchctl
+  bootout/bootstrap` pair above.
+- **Fallback: cron** (`crontab -l`). A `*/30` entry runs `run_keepalive.sh`,
+  which runs the bot ONLY when launchd has been silent >35 min (reads
+  `logs/launchd.log`, never writes it), so the two never double-submit. The key
+  is read from the plist at runtime. cron survives session close AND reboot, but
+  needs Full Disk Access (System Settings > Privacy > Full Disk Access > add
+  `/usr/sbin/cron`) or it is TCC-blocked from reading the plist / writing here.
+  Check it works: `tail logs/keepalive.log` shows a line every 30 min.
+- Remove the 1-minute `cron-heartbeat` test line once confirmed:
+  `crontab -l | grep -v cron-heartbeat | crontab -`.
+- Emergency manual run (key from plist, never stored):
+  `PC_SP_API_KEY=$(plutil -extract EnvironmentVariables.PC_SP_API_KEY raw -o -
+  ~/Library/LaunchAgents/com.erictao.pcup.daily.plist) .venv/bin/python
+  main.py --no-email`
+
 ## Recovery
 
 - **Corrupt state file**: loaders fall back to defaults and log an error; atomic
