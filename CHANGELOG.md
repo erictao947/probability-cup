@@ -1,5 +1,26 @@
 # CHANGELOG
 
+## 2026-06-23 — Lineup edge, edge-research, faster cadence
+
+- **Lineup agent + live edge** (`agents/lineup.py`, `props_engine`): confirmed
+  XIs from ESPN summary (starter flags, formation). A featured player CONFIRMED
+  out of the XI gets their goal/assist/SOT rate shaded x0.30, then crowd-blended
+  + clipped. Factual timing correction the casual crowd is slow on; targets the
+  player modeler (our worst, -57pts). Gated on confirmed lineups; degrades to no
+  change. End-to-end: a benched star's "score or assist" prop 0.32 -> 0.13.
+- **Edge-research** (`edge_research.py`): mines settled props for systematic
+  crowd biases. Found player_sot (crowd 49% vs realised 27%) but the temporal-
+  holdout backtest shows debiasing HURTS out of sample, so it is NOT applied.
+  Report-only; the holdout gates every finding.
+- **Cadence**: edited `~/Library/LaunchAgents/com.erictao.pcup.daily.plist`
+  `StartInterval` 7200 -> 1800 (2h -> 30 min) so the bot actually catches
+  confirmed lineups (~T-75m) and closing odds before markets close. Validated
+  with `plutil -lint`; key/paths intact; backup at `.bak.20260623`. Applies on
+  the next launchd load (login/reboot); the running job is unaffected until
+  then. To apply now: `launchctl bootout gui/$(id -u)/com.erictao.pcup.daily &&
+  launchctl bootstrap gui/$(id -u) <plist>` (only when you can watch it come
+  back up). Not done autonomously to avoid any chance of leaving it unloaded.
+
 ## 2026-06-23 — Specialist-agent system (shadow, additive)
 
 Built the agent roster, orchestrator, champion-challenger, and dashboard from

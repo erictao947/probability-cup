@@ -13,8 +13,18 @@ unanswered. If unsure whether an action touches identity or submission, don't.
 ## How it runs
 
 - launchd: `~/Library/LaunchAgents/com.erictao.pcup.daily.plist` runs
-  `python3 main.py` (~every 30 min, daytime). `com.erictao.pcup.keepawake.plist`
-  keeps the Mac awake.
+  `python3 main.py`. `StartInterval` was changed 7200 -> 1800 (30 min) so the
+  bot catches confirmed lineups (~T-75m) and closing odds before close; applies
+  on next launchd load. `com.erictao.pcup.keepawake.plist` keeps the Mac awake.
+- The plist runs `/Users/erict/probability_cup/main.py`, which is a SYMLINK to
+  the real `/Users/erict/Documents/claude/probability_cup`. If the bot stops
+  running, FIRST check that symlink exists (`ls -l /Users/erict/probability_cup`);
+  recreate with `ln -s /Users/erict/Documents/claude/probability_cup
+  /Users/erict/probability_cup` if missing.
+- To apply a plist change immediately (else it waits for next login):
+  `launchctl bootout gui/$(id -u)/com.erictao.pcup.daily && launchctl bootstrap
+  gui/$(id -u) ~/Library/LaunchAgents/com.erictao.pcup.daily.plist` — only when
+  you can watch it come back up (`grep "run complete" logs/daily.log | tail`).
 - The job runs the **working-tree files**. Any edit is live next tick. Keep the
   tree green and submission-safe at every commit.
 - Interpreter: `.venv/bin/python` (Python 3.14, `requests` + `beautifulsoup4`).
