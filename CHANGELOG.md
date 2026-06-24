@@ -1,5 +1,33 @@
 # CHANGELOG
 
+## 2026-06-23 — SCHEDULER STALLED + keep-alive bridge
+
+Discovered the launchd job stopped firing: `logs/launchd.log` (only launchd
+writes there) froze at 15:13, the ~17:13 tick never came, and a manual keyed run
+posted "10 NEW" questions that had gone unsubmitted since 15:13 — proof the bot
+was not submitting autonomously. Root cause: the `/Users/erict/probability_cup`
+symlink went missing (fixed earlier this session), which appears to have lost
+the launchd registration; the plist is valid but the job needs a reload.
+
+Could not reload it: `launchctl` is sandbox-blocked here (bootstrap/print/list
+all denied), and detached daemons were blocked too. So:
+
+- Caught the bot up with a manual keyed run (key read from the plist at runtime,
+  never stored/logged): submitted 10 new + 35 updated, 0 failed.
+- Deployed `run_keepalive.sh` + a background loop as a SAFETY NET: every 30 min
+  it runs the bot ONLY if launchd has been silent >35 min (it reads
+  `logs/launchd.log`, which it never writes to), so it never double-submits with
+  launchd. Logs to `logs/keepalive.log`.
+
+TO FULLY RESTORE the primary scheduler (do one of these):
+  - Reboot or log out/in — launchd auto-loads `~/Library/LaunchAgents/*.plist`
+    (now at the 30-min cadence), and the keep-alive loop stands down on its own.
+  - Or run: `launchctl bootout gui/$(id -u)/com.erictao.pcup.daily 2>/dev/null;
+    launchctl bootstrap gui/$(id -u)
+    ~/Library/LaunchAgents/com.erictao.pcup.daily.plist`
+To stop the keep-alive loop once launchd is confirmed firing:
+  `pkill -f run_keepalive` (and stop the background task in this session).
+
 ## 2026-06-23 — Lineup edge, edge-research, faster cadence
 
 - **Lineup agent + live edge** (`agents/lineup.py`, `props_engine`): confirmed

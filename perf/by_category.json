@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-06-24T00:15:52.612060+00:00",
+ "generated_at": "2026-06-24T00:23:24.841076+00:00",
  "categories": {
   "btts_total": {
    "n": 19,
@@ -50,11 +50,11 @@
    "edge_total_pts": -0.1
   },
   "first_goal": {
-   "n": 2,
+   "n": 3,
    "n_vs_crowd": 2,
    "brier_ours": 0.1345,
    "brier_crowd": 0.109,
-   "brier_ours_all": 0.1345,
+   "brier_ours_all": 0.1259,
    "edge_total_pts": -5.1
   },
   "fouls_h2h": {

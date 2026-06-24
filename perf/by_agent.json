@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-06-24T00:15:52.612410+00:00",
+ "generated_at": "2026-06-24T00:23:24.841487+00:00",
  "agents": {
   "blender": {
    "n": 14,
@@ -36,11 +36,11 @@
    ]
   },
   "goals_modeler": {
-   "n": 92,
+   "n": 93,
    "n_vs_crowd": 53,
    "brier_ours": 0.2406,
    "brier_crowd": 0.2251,
-   "brier_ours_all": 0.2197,
+   "brier_ours_all": 0.2185,
    "edge_total_pts": -82.5,
    "trust": 0.95,
    "categories": [
