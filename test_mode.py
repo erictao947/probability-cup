@@ -184,6 +184,26 @@ def offline_tests():
     check("redteam: missing market_id blocked",
           any("market_id" in b for b in _va({"p": 0.5})))
 
+    # referee edge: learned cards/fouls tendency, shrunk + gated + bounded
+    from agents import referee as _ref
+    _db = {"_league": {"cards_pm": 2.5, "fouls_pm": 22.0, "games": 40},
+           "HighCardRef": {"games": 4, "cards": 20.0, "fouls": 100.0},
+           "OneGameRef": {"games": 1, "cards": 6.0, "fouls": 30.0}}
+    _m, _g = _ref._mult("HighCardRef", _db, "cards")
+    check("referee: high-card ref -> multiplier > 1 (shrunk)",
+          1.0 < _m <= _ref.MULT_HI, f"mult={_m}")
+    check("referee: <2 games -> neutral (gated)",
+          _ref._mult("OneGameRef", _db, "cards")[0] == 1.0)
+    check("referee: ref_mult only applies when confirmed",
+          _ref.ref_mult({"data": {"x": {"confirmed": False,
+                                        "cards_mult": 1.3}}}, "x", "cards") == 1.0
+          and _ref.ref_mult({"data": {"x": {"confirmed": True,
+                                        "cards_mult": 1.3}}}, "x", "cards") == 1.3)
+    import props_engine as _pe2
+    check("referee: props _ref_factor only tilts cards/fouls",
+          _pe2._ref_factor("sot", {"ref_mult": lambda s: 1.3}) == 1.0
+          and _pe2._ref_factor("cards", {"ref_mult": lambda s: 1.3}) == 1.3)
+
     from agents import postmortem as _pm
     check("postmortem: category ownership maps to a modeler",
           _pm.owner("sot_count") == "count_modeler"

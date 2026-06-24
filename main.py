@@ -149,6 +149,14 @@ def build_platform_answers(elo: dict, banners: list) -> list:
     except Exception:  # noqa: BLE001
         log.exception("lineup signal failed (non-fatal)")
         lineup_sig, is_starting = None, lambda *a, **k: None
+    # refresh referee signal (learned per-ref cards/fouls tendency, shrunk +
+    # gated); a high/low-card ref tilts the cards/fouls models. Degrades to 1.0.
+    try:
+        from agents.referee import RefereeAgent, ref_mult
+        referee_sig = RefereeAgent().run({"matches": espn})
+    except Exception:  # noqa: BLE001
+        log.exception("referee signal failed (non-fatal)")
+        referee_sig, ref_mult = None, lambda *a, **k: 1.0
     for pm in pms:
         em = next((m for m in espn
                    if same_team(m["home"], pm["home"])
@@ -182,7 +190,10 @@ def build_platform_answers(elo: dict, banners: list) -> list:
                "player_lookup": player_scraper.lookup,
                "lineup_check": ((lambda nm, eid=em.get("id"):
                                  is_starting(lineup_sig, eid, nm))
-                                if em.get("id") else None)}
+                                if em.get("id") else None),
+               "ref_mult": ((lambda stat, eid=em.get("id"):
+                             ref_mult(referee_sig, eid, stat))
+                            if em.get("id") else None)}
         try:
             markets = platform_scraper.markets_for_match(pm["id"])
             crowd = platform_scraper.crowd_averages(pm["id"])

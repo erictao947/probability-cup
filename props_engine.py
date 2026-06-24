@@ -199,6 +199,19 @@ def _clip(p: float) -> float:
 LINEUP_BENCH_FACTOR = 0.30
 
 
+def _ref_factor(stat: str, ctx: dict) -> float:
+    """Referee discipline multiplier for cards/fouls (1.0 otherwise). The
+    referee agent supplies a shrunk, gated, bounded multiplier; applying it lets
+    the crowd's ref-blind cards/fouls numbers be beaten."""
+    fn = ctx.get("ref_mult")
+    if fn is None or stat not in ("cards", "fouls"):
+        return 1.0
+    try:
+        return fn(stat)
+    except Exception:  # noqa: BLE001 — referee must never break a prediction
+        return 1.0
+
+
 def _lineup_factor(name: str, ctx: dict) -> float:
     fn = ctx.get("lineup_check")
     if fn is None or not name:
@@ -530,7 +543,8 @@ def _answer(q: str, ctx: dict) -> tuple:
         f = _hf(stat, half)
         sl_h, sl_a = stat_lambdas(stat, s, ctx.get("home", ""),
                                   ctx.get("away", ""))
-        sl_h, sl_a = sl_h * f, sl_a * f
+        rf = _ref_factor(stat, ctx)   # referee discipline tilt (cards/fouls)
+        sl_h, sl_a = sl_h * f * rf, sl_a * f * rf
 
         m = _H2H_RE.search(q)
         if m:
