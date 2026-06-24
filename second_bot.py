@@ -81,6 +81,12 @@ def run(champion_answers: list) -> dict:
     """Submit the challenger's answers under bot 2 (dormant if no key)."""
     if not _key():
         return {"disabled": True}
+    # HARD SAFETY: never submit the challenger under bot 1's identity. If the
+    # two keys ever match, abort — submitting would corrupt the champion.
+    if _key() == os.environ.get("PC_SP_API_KEY", ""):
+        log.error("PC_SP_API_KEY_2 == PC_SP_API_KEY — refusing to run bot 2 "
+                  "(would overwrite the champion). Fix the 2nd bot key.")
+        return {"disabled": True, "error": "key collision with champion"}
     champ_by_id = {a["market_id"]: a["p"] for a in champion_answers}
     ans = challenger_answers(champion_answers)
     for a in ans:
@@ -119,7 +125,7 @@ def _results(api_key: "str | None") -> dict:
 def compare() -> dict:
     """Head-to-head: champion vs challenger mean Brier on shared settled
     markets, with a paired significance test. Lower Brier wins."""
-    if not _key():
+    if not _key() or _key() == os.environ.get("PC_SP_API_KEY", ""):
         return {"disabled": True}
     champ = _results(None)
     chall = _results(_key())
