@@ -194,12 +194,25 @@ def build_platform_answers(elo: dict, banners: list) -> list:
                "ref_mult": ((lambda stat, eid=em.get("id"):
                              ref_mult(referee_sig, eid, stat))
                             if em.get("id") else None)}
+        # markets are required to answer; crowd is optional (model-only if it
+        # fails). NEVER skip a match because the crowd fetch errored — that
+        # silently drops 10 answerable questions (lost leaderboard entries).
         try:
             markets = platform_scraper.markets_for_match(pm["id"])
+        except Exception:  # noqa: BLE001
+            log.exception("markets fetch failed for %s — retry next run",
+                          pm["name"])
+            markets = []
+        if not markets:
+            banners.append(f"no markets for {pm['name']} this run — will "
+                           "retry; coverage force-fill guards the deadline")
+            continue
+        try:
             crowd = platform_scraper.crowd_averages(pm["id"])
         except Exception:  # noqa: BLE001
-            log.exception("platform markets fetch failed for %s", pm["name"])
-            continue
+            log.exception("crowd fetch failed for %s — answering model-only",
+                          pm["name"])
+            crowd = {}
         prev = load_emailed_answers()
         answers = []
         # platform displays markets ordered by their priority field
@@ -315,6 +328,42 @@ def run(force: bool = False, no_email: bool = False) -> int:
 
     # 4b. answer EVERY open platform question (the actual contest entries)
     platform_blocks = build_platform_answers(elo, banners)
+
+    # 4b-1. COVERAGE FORCE-FILL: cross-check our answers against every open
+    # market on the platform; answer any we missed (whole-match scrape error,
+    # a market that appeared mid-run) with the crowd value, else 0.5. A
+    # submitted question scores relative to the crowd; an unsubmitted one is a
+    # lost entry. Coverage is priority one — never leave an open question blank.
+    try:
+        answered = {a["market_id"] for blk in platform_blocks
+                    for a in blk["answers"]}
+        forced = []
+        for pm in platform_scraper.lobby_matches():
+            try:
+                fcrowd = platform_scraper.crowd_averages(pm["id"])
+            except Exception:  # noqa: BLE001
+                fcrowd = {}
+            for mk in platform_scraper.markets_for_match(pm["id"]):
+                if mk.get("status") not in (None, "open"):
+                    continue
+                mid = mk.get("id")
+                if not mid or mid in answered:
+                    continue
+                c = fcrowd.get(mid)
+                forced.append({"market_id": mid, "question": mk.get("question", ""),
+                               "category": "forcefill", "p": c if c is not None
+                               else 0.5, "model_p": None, "crowd": c,
+                               "flag": True, "basis": "coverage force-fill"})
+                answered.add(mid)
+        if forced:
+            log.warning("coverage force-fill: %d open markets were unanswered "
+                        "— filled with crowd/0.5", len(forced))
+            props_tracker.log_answers("force-fill", forced)
+            platform_blocks.append({"name": "coverage force-fill", "home": "",
+                                    "away": "", "deadline": None,
+                                    "answers": forced})
+    except Exception:  # noqa: BLE001 — force-fill must never block submission
+        log.exception("coverage force-fill failed (non-fatal)")
 
     # 4b-2. AUTO-SUBMIT through the official bot API (bot: erictao-engine)
     try:

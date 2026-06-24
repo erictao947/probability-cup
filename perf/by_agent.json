@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-06-24T00:56:09.938143+00:00",
+ "generated_at": "2026-06-24T01:02:33.821046+00:00",
  "agents": {
   "blender": {
    "n": 14,
@@ -15,11 +15,11 @@
    ]
   },
   "count_modeler": {
-   "n": 231,
+   "n": 237,
    "n_vs_crowd": 123,
    "brier_ours": 0.2203,
    "brier_crowd": 0.2269,
-   "brier_ours_all": 0.2273,
+   "brier_ours_all": 0.2281,
    "edge_total_pts": 80.6,
    "trust": 1.025,
    "categories": [
@@ -36,11 +36,11 @@
    ]
   },
   "goals_modeler": {
-   "n": 93,
+   "n": 94,
    "n_vs_crowd": 53,
    "brier_ours": 0.2406,
    "brier_crowd": 0.2251,
-   "brier_ours_all": 0.2185,
+   "brier_ours_all": 0.2221,
    "edge_total_pts": -82.5,
    "trust": 0.95,
    "categories": [
@@ -55,11 +55,11 @@
    ]
   },
   "player_modeler": {
-   "n": 68,
+   "n": 70,
    "n_vs_crowd": 40,
    "brier_ours": 0.199,
    "brier_crowd": 0.1847,
-   "brier_ours_all": 0.2275,
+   "brier_ours_all": 0.2254,
    "edge_total_pts": -57.2,
    "trust": 0.948,
    "categories": [
