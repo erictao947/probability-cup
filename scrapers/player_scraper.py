@@ -128,6 +128,10 @@ def lookup(name: str) -> "dict | None":
             db[key] = prof
             _save(db)
             return prof
+        else:
+            # Profile 404 or unavailable — cache the miss so we don't retry for 30 days
+            db[key] = {"id": None, "fetched": time.time()}
+            _save(db)
     except Exception as e:  # noqa: BLE001 — props must never crash the run
         log.warning("player lookup failed for %r: %s", name, e)
     return rec if rec and rec.get("id") else None

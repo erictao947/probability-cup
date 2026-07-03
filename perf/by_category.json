@@ -1,196 +1,220 @@
 {
- "generated_at": "2026-06-24T01:14:03.565632+00:00",
+ "generated_at": "2026-07-03T02:44:46.351813+00:00",
  "categories": {
-  "btts_total": {
-   "n": 19,
-   "n_vs_crowd": 10,
-   "brier_ours": 0.2532,
-   "brier_crowd": 0.2209,
-   "brier_ours_all": 0.2118,
-   "edge_total_pts": -32.3
-  },
-  "cards_count": {
-   "n": 17,
-   "n_vs_crowd": 8,
-   "brier_ours": 0.301,
-   "brier_crowd": 0.2933,
-   "brier_ours_all": 0.2946,
-   "edge_total_pts": -6.2
-  },
-  "cards_h2h": {
-   "n": 12,
-   "n_vs_crowd": 6,
-   "brier_ours": 0.3034,
-   "brier_crowd": 0.2783,
-   "brier_ours_all": 0.2723,
-   "edge_total_pts": -15.1
-  },
-  "combo": {
-   "n": 6,
-   "n_vs_crowd": 3,
-   "brier_ours": 0.2499,
-   "brier_crowd": 0.2182,
-   "brier_ours_all": 0.2431,
-   "edge_total_pts": -9.5
-  },
-  "corners_count": {
-   "n": 11,
-   "n_vs_crowd": 4,
-   "brier_ours": 0.1017,
-   "brier_crowd": 0.1406,
-   "brier_ours_all": 0.1405,
-   "edge_total_pts": 15.6
-  },
-  "corners_h2h": {
-   "n": 19,
-   "n_vs_crowd": 12,
-   "brier_ours": 0.1673,
-   "brier_crowd": 0.1672,
-   "brier_ours_all": 0.2394,
-   "edge_total_pts": -0.1
-  },
-  "first_goal": {
-   "n": 3,
-   "n_vs_crowd": 2,
-   "brier_ours": 0.1345,
-   "brier_crowd": 0.109,
-   "brier_ours_all": 0.1259,
-   "edge_total_pts": -5.1
-  },
-  "fouls_h2h": {
-   "n": 36,
-   "n_vs_crowd": 20,
-   "brier_ours": 0.2654,
-   "brier_crowd": 0.2728,
-   "brier_ours_all": 0.2613,
-   "edge_total_pts": 14.7
-  },
-  "goals_h2h": {
-   "n": 5,
-   "n_vs_crowd": 2,
-   "brier_ours": 0.2456,
-   "brier_crowd": 0.2536,
-   "brier_ours_all": 0.2117,
-   "edge_total_pts": 1.6
-  },
-  "ht_lead": {
-   "n": 3,
+  "advance": {
+   "n": 2,
    "n_vs_crowd": 0,
    "brier_ours": null,
    "brier_crowd": null,
-   "brier_ours_all": 0.1945,
+   "brier_ours_all": 0.0723,
+   "edge_total_pts": 0
+  },
+  "btts": {
+   "n": 4,
+   "n_vs_crowd": 0,
+   "brier_ours": null,
+   "brier_crowd": null,
+   "brier_ours_all": 0.2303,
+   "edge_total_pts": 0
+  },
+  "btts_total": {
+   "n": 28,
+   "n_vs_crowd": 10,
+   "brier_ours": 0.2532,
+   "brier_crowd": 0.2209,
+   "brier_ours_all": 0.2414,
+   "edge_total_pts": -32.3
+  },
+  "cards_count": {
+   "n": 30,
+   "n_vs_crowd": 8,
+   "brier_ours": 0.301,
+   "brier_crowd": 0.2933,
+   "brier_ours_all": 0.2808,
+   "edge_total_pts": -6.2
+  },
+  "cards_h2h": {
+   "n": 20,
+   "n_vs_crowd": 6,
+   "brier_ours": 0.3034,
+   "brier_crowd": 0.2783,
+   "brier_ours_all": 0.2891,
+   "edge_total_pts": -15.1
+  },
+  "combo": {
+   "n": 9,
+   "n_vs_crowd": 3,
+   "brier_ours": 0.2499,
+   "brier_crowd": 0.2182,
+   "brier_ours_all": 0.1865,
+   "edge_total_pts": -9.5
+  },
+  "corners_count": {
+   "n": 25,
+   "n_vs_crowd": 4,
+   "brier_ours": 0.1017,
+   "brier_crowd": 0.1406,
+   "brier_ours_all": 0.232,
+   "edge_total_pts": 15.6
+  },
+  "corners_h2h": {
+   "n": 27,
+   "n_vs_crowd": 12,
+   "brier_ours": 0.1673,
+   "brier_crowd": 0.1672,
+   "brier_ours_all": 0.2249,
+   "edge_total_pts": -0.1
+  },
+  "first_goal": {
+   "n": 7,
+   "n_vs_crowd": 2,
+   "brier_ours": 0.1345,
+   "brier_crowd": 0.109,
+   "brier_ours_all": 0.2035,
+   "edge_total_pts": -5.1
+  },
+  "fouls_h2h": {
+   "n": 56,
+   "n_vs_crowd": 20,
+   "brier_ours": 0.2654,
+   "brier_crowd": 0.2728,
+   "brier_ours_all": 0.2609,
+   "edge_total_pts": 14.7
+  },
+  "goals_h2h": {
+   "n": 10,
+   "n_vs_crowd": 2,
+   "brier_ours": 0.2456,
+   "brier_crowd": 0.2536,
+   "brier_ours_all": 0.183,
+   "edge_total_pts": 1.6
+  },
+  "ht_lead": {
+   "n": 8,
+   "n_vs_crowd": 0,
+   "brier_ours": null,
+   "brier_crowd": null,
+   "brier_ours_all": 0.2004,
    "edge_total_pts": 0
   },
   "ht_tied": {
-   "n": 9,
+   "n": 13,
    "n_vs_crowd": 6,
    "brier_ours": 0.1916,
    "brier_crowd": 0.2094,
-   "brier_ours_all": 0.1699,
+   "brier_ours_all": 0.2082,
    "edge_total_pts": 10.7
   },
   "offsides_count": {
-   "n": 41,
-   "n_vs_crowd": 20,
-   "brier_ours": 0.2386,
-   "brier_crowd": 0.2547,
-   "brier_ours_all": 0.2482,
-   "edge_total_pts": 32.2
+   "n": 60,
+   "n_vs_crowd": 21,
+   "brier_ours": 0.2462,
+   "brier_crowd": 0.2531,
+   "brier_ours_all": 0.2456,
+   "edge_total_pts": 14.6
   },
   "pen_or_red": {
-   "n": 20,
+   "n": 32,
    "n_vs_crowd": 11,
    "brier_ours": 0.2154,
    "brier_crowd": 0.2143,
-   "brier_ours_all": 0.2105,
+   "brier_ours_all": 0.2068,
    "edge_total_pts": -1.1
   },
   "penalty": {
-   "n": 4,
+   "n": 9,
    "n_vs_crowd": 2,
    "brier_ours": 0.119,
    "brier_crowd": 0.1124,
-   "brier_ours_all": 0.2184,
+   "brier_ours_all": 0.1547,
    "edge_total_pts": -1.3
   },
   "player_ga": {
-   "n": 15,
+   "n": 25,
    "n_vs_crowd": 10,
    "brier_ours": 0.1613,
    "brier_crowd": 0.1383,
-   "brier_ours_all": 0.2105,
+   "brier_ours_all": 0.2318,
    "edge_total_pts": -23.0
   },
   "player_goal": {
-   "n": 7,
+   "n": 11,
    "n_vs_crowd": 4,
    "brier_ours": 0.1343,
    "brier_crowd": 0.131,
-   "brier_ours_all": 0.0986,
+   "brier_ours_all": 0.0859,
    "edge_total_pts": -1.3
   },
   "player_sot": {
-   "n": 48,
-   "n_vs_crowd": 26,
-   "brier_ours": 0.2235,
-   "brier_crowd": 0.2109,
-   "brier_ours_all": 0.2486,
-   "edge_total_pts": -32.9
+   "n": 81,
+   "n_vs_crowd": 27,
+   "brier_ours": 0.2221,
+   "brier_crowd": 0.2116,
+   "brier_ours_all": 0.2252,
+   "edge_total_pts": -28.3
+  },
+  "red_card": {
+   "n": 1,
+   "n_vs_crowd": 0,
+   "brier_ours": null,
+   "brier_crowd": null,
+   "brier_ours_all": 0.0049,
+   "edge_total_pts": 0
   },
   "result": {
-   "n": 40,
-   "n_vs_crowd": 20,
-   "brier_ours": 0.3029,
-   "brier_crowd": 0.2912,
-   "brier_ours_all": 0.2511,
-   "edge_total_pts": -23.4
+   "n": 57,
+   "n_vs_crowd": 21,
+   "brier_ours": 0.294,
+   "brier_crowd": 0.2883,
+   "brier_ours_all": 0.2373,
+   "edge_total_pts": -11.9
   },
   "sot_count": {
-   "n": 44,
+   "n": 67,
    "n_vs_crowd": 20,
    "brier_ours": 0.1789,
    "brier_crowd": 0.2033,
-   "brier_ours_all": 0.2158,
+   "brier_ours_all": 0.1983,
    "edge_total_pts": 48.7
   },
   "sot_h2h": {
-   "n": 33,
+   "n": 53,
    "n_vs_crowd": 20,
    "brier_ours": 0.2096,
    "brier_crowd": 0.2062,
-   "brier_ours_all": 0.1676,
+   "brier_ours_all": 0.188,
    "edge_total_pts": -6.8
   },
   "team_goals": {
-   "n": 6,
+   "n": 16,
    "n_vs_crowd": 4,
    "brier_ours": 0.3059,
    "brier_crowd": 0.3031,
-   "brier_ours_all": 0.3217,
+   "brier_ours_all": 0.2866,
    "edge_total_pts": -1.1
   },
   "team_scores": {
-   "n": 25,
+   "n": 37,
    "n_vs_crowd": 14,
    "brier_ours": 0.2384,
    "brier_crowd": 0.2279,
-   "brier_ours_all": 0.2131,
+   "brier_ours_all": 0.2049,
    "edge_total_pts": -14.8
   },
   "total_goals": {
-   "n": 24,
+   "n": 41,
    "n_vs_crowd": 15,
    "brier_ours": 0.25,
    "brier_crowd": 0.2223,
-   "brier_ours_all": 0.2521,
+   "brier_ours_all": 0.2402,
    "edge_total_pts": -41.5
   },
   "unclassified": {
-   "n": 8,
+   "n": 43,
    "n_vs_crowd": 4,
    "brier_ours": 0.2455,
    "brier_crowd": 0.2737,
-   "brier_ours_all": 0.2484,
+   "brier_ours_all": 0.2424,
    "edge_total_pts": 11.3
   }
  }

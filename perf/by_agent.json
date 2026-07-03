@@ -1,12 +1,12 @@
 {
- "generated_at": "2026-06-24T01:14:03.566020+00:00",
+ "generated_at": "2026-07-03T02:44:46.354602+00:00",
  "agents": {
   "blender": {
-   "n": 14,
+   "n": 52,
    "n_vs_crowd": 7,
    "brier_ours": 0.2474,
    "brier_crowd": 0.2499,
-   "brier_ours_all": 0.2461,
+   "brier_ours_all": 0.2327,
    "edge_total_pts": 1.8,
    "trust": 1.003,
    "categories": [
@@ -15,13 +15,13 @@
    ]
   },
   "count_modeler": {
-   "n": 237,
-   "n_vs_crowd": 123,
-   "brier_ours": 0.2203,
-   "brier_crowd": 0.2269,
+   "n": 380,
+   "n_vs_crowd": 124,
+   "brier_ours": 0.2218,
+   "brier_crowd": 0.2268,
    "brier_ours_all": 0.2281,
-   "edge_total_pts": 80.6,
-   "trust": 1.025,
+   "edge_total_pts": 63.0,
+   "trust": 1.019,
    "categories": [
     "cards_count",
     "cards_h2h",
@@ -31,19 +31,21 @@
     "offsides_count",
     "pen_or_red",
     "penalty",
+    "red_card",
     "sot_count",
     "sot_h2h"
    ]
   },
   "goals_modeler": {
-   "n": 94,
+   "n": 164,
    "n_vs_crowd": 53,
    "brier_ours": 0.2406,
    "brier_crowd": 0.2251,
-   "brier_ours_all": 0.2221,
+   "brier_ours_all": 0.2272,
    "edge_total_pts": -82.5,
    "trust": 0.95,
    "categories": [
+    "btts",
     "btts_total",
     "first_goal",
     "goals_h2h",
@@ -55,13 +57,13 @@
    ]
   },
   "player_modeler": {
-   "n": 70,
-   "n_vs_crowd": 40,
-   "brier_ours": 0.199,
-   "brier_crowd": 0.1847,
-   "brier_ours_all": 0.2254,
-   "edge_total_pts": -57.2,
-   "trust": 0.948,
+   "n": 117,
+   "n_vs_crowd": 41,
+   "brier_ours": 0.1987,
+   "brier_crowd": 0.1859,
+   "brier_ours_all": 0.2135,
+   "edge_total_pts": -52.7,
+   "trust": 0.954,
    "categories": [
     "player_ga",
     "player_goal",
@@ -69,14 +71,15 @@
    ]
   },
   "result_modeler": {
-   "n": 40,
-   "n_vs_crowd": 20,
-   "brier_ours": 0.3029,
-   "brier_crowd": 0.2912,
-   "brier_ours_all": 0.2511,
-   "edge_total_pts": -23.4,
-   "trust": 0.98,
+   "n": 59,
+   "n_vs_crowd": 21,
+   "brier_ours": 0.294,
+   "brier_crowd": 0.2883,
+   "brier_ours_all": 0.2317,
+   "edge_total_pts": -11.9,
+   "trust": 0.99,
    "categories": [
+    "advance",
     "result"
    ]
   }

@@ -418,6 +418,18 @@ def _answer(q: str, ctx: dict) -> tuple:
             if key and key in ctx:
                 return ctx[key], "advance", "win + draw*shootout model", False
 
+    # ---- knockout extra time / penalty shootout ----------------------------
+    # "Will the match go to extra time?" = P(draw at 90 min)
+    if re.search(r"(go to extra time|extra time|overtime)", q) \
+            and not re.search(r"(goal|score|shot|corner|card|foul)", q):
+        return p3["draw"], "et_extra_time", "P(draw at 90min) from blend", False
+    # "Will the match be decided by penalties?" or "penalty shootout"
+    if re.search(r"(penalty shootout|decided by penalt|go to penalt"
+                 r"|settled on penalt)", q):
+        # ~45% of knockout ET games go to penalties (WC historical)
+        return round(p3["draw"] * 0.45, 3), "et_penalties", \
+            "P(draw FT) * 0.45 ET->pens rate", False
+
     # ---- penalty / red card -----------------------------------------------
     if "penalty" in q and "red card" in q:
         return (1 - math.exp(-PEN_RATE - RED_RATE), "pen_or_red",

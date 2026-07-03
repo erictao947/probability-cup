@@ -270,6 +270,27 @@ def offline_tests():
     check("lineup: benched featured player prop < starting", _p_bench < _p_start,
           f"start={_p_start} bench={_p_bench}")
 
+    # knockout question types (extra time / penalty shootout)
+    _ko_ctx = {"home": "Brazil", "away": "Argentina",
+               "p3": {"home": 0.45, "draw": 0.28, "away": 0.27},
+               "s": 0.55, "lams": (1.4, 1.2),
+               "p_home_advance": 0.59, "p_away_advance": 0.41,
+               "player_lookup": None, "lineup_check": None,
+               "ref_mult": None, "crowd": None, "question_raw": ""}
+    _et = _pe.classify_and_answer("Will the match go to extra time?", _ko_ctx)
+    check("knockout: extra-time question maps to draw prob",
+          _et["category"] == "et_extra_time"
+          and abs(_et["p"] - 0.28) < 0.05, f"p={_et['p']} cat={_et['category']}")
+    _pen = _pe.classify_and_answer(
+        "Will the match be decided by a penalty shootout?", _ko_ctx)
+    check("knockout: penalty-shootout question < draw prob",
+          _pen["category"] == "et_penalties"
+          and _pen["p"] < _et["p"], f"p={_pen['p']} cat={_pen['category']}")
+    _adv = _pe.classify_and_answer("Will Brazil advance to the Round of 16?", _ko_ctx)
+    check("knockout: advance question uses p_home_advance",
+          _adv["category"] == "advance"
+          and abs(_adv["p"] - 0.59) < 0.05, f"p={_adv['p']} cat={_adv['category']}")
+
     # edge-research: in-sample crowd bias must clear a temporal holdout before
     # it is ever actionable (guards against overfitting, per the player_sot case)
     import edge_research as _er

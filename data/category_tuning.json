@@ -8,10 +8,10 @@
  },
  "offsides_count": {
   "crowd_w": 0.18,
-  "n": 18,
+  "n": 19,
   "raw_opt_w": 0.0,
-  "brier_at_opt": 0.2399,
-  "brier_model_only": 0.2399
+  "brier_at_opt": 0.2495,
+  "brier_model_only": 0.2495
  },
  "cards_count": {
   "crowd_w": 0.57,
@@ -40,11 +40,11 @@
   "note": "prior (insufficient n)"
  },
  "player_sot": {
-  "crowd_w": 0.76,
-  "n": 22,
-  "raw_opt_w": 0.9,
-  "brier_at_opt": 0.2,
-  "brier_model_only": 0.2286
+  "crowd_w": 0.73,
+  "n": 23,
+  "raw_opt_w": 0.85,
+  "brier_at_opt": 0.2009,
+  "brier_model_only": 0.2256
  },
  "first_goal": {
   "crowd_w": 0.3,
@@ -71,11 +71,11 @@
   "brier_model_only": 0.3227
  },
  "result": {
-  "crowd_w": 0.59,
-  "n": 16,
-  "raw_opt_w": 1.0,
-  "brier_at_opt": 0.3104,
-  "brier_model_only": 0.3288
+  "crowd_w": 0.5,
+  "n": 17,
+  "raw_opt_w": 0.8,
+  "brier_at_opt": 0.3054,
+  "brier_model_only": 0.3111
  },
  "corners_count": {
   "crowd_w": 0.4,
