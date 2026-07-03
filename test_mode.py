@@ -222,19 +222,18 @@ def offline_tests():
           not _cc._paired_test([0.2] * 5, [0.2] * 5)["n"] >= _cc.N_MIN
           or _cc._paired_test([0.2] * 5, [0.2] * 5)["p"] >= _cc.P_THRESHOLD)
 
-    # second bot: challenger leans proven-edge categories toward our model;
-    # leaves other categories alone; dormant without a 2nd key.
+    # second bot v2: challenger leans the LOSING categories toward the crowd;
+    # leaves proven-edge (count) categories alone; dormant without a 2nd key.
     import second_bot as _b2
-    _champ = [{"market_id": "1", "category": "sot_count", "p": 0.50,
-               "model_p": 0.30},
-              {"market_id": "2", "category": "result", "p": 0.60,
-               "model_p": 0.80}]
+    _champ = [{"market_id": "1", "category": "result", "p": 0.60,
+               "crowd": 0.50},
+              {"market_id": "2", "category": "sot_count", "p": 0.50,
+               "crowd": 0.30}]
     _ch = {a["market_id"]: a["p"] for a in _b2.challenger_answers(_champ)}
-    check("second bot: tilts proven-edge category toward model",
-          _ch["1"] < 0.50 and abs(_ch["1"] - 0.40) < 1e-9,
-          f"sot_count 0.50->{_ch['1']}")
-    check("second bot: leaves non-edge category untouched",
-          _ch["2"] == 0.60)
+    check("second bot: leans losing category toward crowd",
+          abs(_ch["1"] - 0.55) < 1e-9, f"result 0.60->{_ch['1']}")
+    check("second bot: leaves proven-edge (count) category untouched",
+          _ch["2"] == 0.50)
     check("second bot: dormant without PC_SP_API_KEY_2",
           _b2.run(_champ).get("disabled") is True
           and _b2.compare().get("disabled") is True)

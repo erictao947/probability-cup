@@ -1,56 +1,16 @@
 {
  "agent": "conditions",
- "generated_at": "2026-07-03T02:44:46.307446+00:00",
+ "generated_at": "2026-07-03T02:55:49.289720+00:00",
  "fallback": false,
  "fallback_reason": null,
  "data": {
-  "760498": {
-   "venue": "BC Place",
-   "altitude_m": 0,
+  "m": {
+   "venue": "Mexico City",
+   "altitude_m": 2240,
    "temp_c": null,
    "humidity": null,
-   "goals_mult": 1.0,
-   "confirmed": false
-  },
-  "760499": {
-   "venue": "AT&T Stadium",
-   "altitude_m": 0,
-   "temp_c": null,
-   "humidity": null,
-   "goals_mult": 1.0,
-   "confirmed": false
-  },
-  "760500": {
-   "venue": "Hard Rock Stadium",
-   "altitude_m": 0,
-   "temp_c": null,
-   "humidity": null,
-   "goals_mult": 1.0,
-   "confirmed": false
-  },
-  "760501": {
-   "venue": "GEHA Field at Arrowhead Stadium",
-   "altitude_m": 0,
-   "temp_c": null,
-   "humidity": null,
-   "goals_mult": 1.0,
-   "confirmed": false
-  },
-  "760502": {
-   "venue": "NRG Stadium",
-   "altitude_m": 0,
-   "temp_c": null,
-   "humidity": null,
-   "goals_mult": 1.0,
-   "confirmed": false
-  },
-  "760503": {
-   "venue": "Lincoln Financial Field",
-   "altitude_m": 0,
-   "temp_c": null,
-   "humidity": null,
-   "goals_mult": 1.0,
-   "confirmed": false
+   "goals_mult": 1.0416,
+   "confirmed": true
   }
  }
 }

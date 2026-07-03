@@ -34,9 +34,15 @@ LOG_B = config.DATA_DIR / "props_log_b.csv"
 
 # Categories where the champion already beats the crowd (proven edge). Leaning
 # the answer from the crowd-blend toward our raw model tests "trust it more".
-EDGE_CATS = {"sot_count", "offsides_count", "corners_count", "fouls_h2h",
-             "sot_h2h", "cards_count", "cards_h2h", "corners_h2h"}
-LEAN = 0.5                  # 0=champion, 1=raw model
+# Challenger v2 (Jul 2): v1 ("lean into count props") LOST the live A/B (p=0.44),
+# retired. New hypothesis from the group-stage data: the champion LOSES to the
+# crowd on goals-family / player / result, so lean those categories further
+# toward the crowd (our model there is net-negative). Count props (our proven
+# edge) stay on the champion. Real knockout A/B results judge it.
+LOSE_CATS = {"total_goals", "btts", "btts_total", "team_goals", "team_scores",
+             "goals_h2h", "ht_tied", "player_goal", "player_ga", "player_sot",
+             "result"}
+LEAN = 0.5                  # 0=champion, 1=full crowd on LOSE_CATS
 CLIP_LO, CLIP_HI = 0.03, 0.97
 
 
@@ -45,13 +51,14 @@ def _key() -> str:
 
 
 def challenger_answers(champion_answers: list) -> list:
-    """Transform champion answers into the challenger's, leaving market_ids."""
+    """Transform champion answers into the challenger's, leaving market_ids.
+    Leans the categories we lose on toward the crowd."""
     out = []
     for a in champion_answers:
         p = a["p"]
-        mp = a.get("model_p")
-        if a.get("category") in EDGE_CATS and mp is not None:
-            p = max(CLIP_LO, min(CLIP_HI, p + LEAN * (mp - p)))
+        crowd = a.get("crowd")
+        if a.get("category") in LOSE_CATS and crowd is not None:
+            p = max(CLIP_LO, min(CLIP_HI, p + LEAN * (crowd - p)))
         out.append({**a, "p": round(p, 2)})
     return out
 
@@ -100,7 +107,7 @@ def run(champion_answers: list) -> dict:
                                         mirror_path=MIRROR,
                                         label="bot2-challenger")
     n_diff = sum(1 for a in ans
-                 if a.get("category") in EDGE_CATS and a.get("model_p")
+                 if a.get("category") in LOSE_CATS and a.get("crowd")
                  is not None)
     res["challenger_tilted"] = n_diff
     return res
