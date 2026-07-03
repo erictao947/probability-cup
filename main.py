@@ -365,9 +365,13 @@ def run(force: bool = False, no_email: bool = False) -> int:
     except Exception:  # noqa: BLE001 — force-fill must never block submission
         log.exception("coverage force-fill failed (non-fatal)")
 
-    # 4b-2. AUTO-SUBMIT through the official bot API (bot: erictao-engine)
+    # 4b-2. AUTO-SUBMIT through the official bot API (bot: erictao-engine).
+    # Submit SOONEST-CLOSING matches first: PATCHes are spaced 1.1s apart, so a
+    # slow run (e.g. after aggressive mode changes every value) can otherwise let
+    # imminent markets close mid-run. Deadline-order protects knockout coverage.
     try:
         from scrapers import platform_submitter
+        platform_blocks.sort(key=lambda b: b.get("deadline") or "9999")
         all_answers = [a for blk in platform_blocks for a in blk["answers"]]
         sub = platform_submitter.submit_all(all_answers)
         if sub.get("disabled"):
