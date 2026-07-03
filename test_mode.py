@@ -222,20 +222,22 @@ def offline_tests():
           not _cc._paired_test([0.2] * 5, [0.2] * 5)["n"] >= _cc.N_MIN
           or _cc._paired_test([0.2] * 5, [0.2] * 5)["p"] >= _cc.P_THRESHOLD)
 
-    # second bot v2: challenger leans the LOSING categories toward the crowd;
-    # leaves proven-edge (count) categories alone; dormant without a 2nd key.
+    # AGGRESSIVE mode: sharpens confident answers toward the extremes.
+    _p_conf = 0.5 + config.SHARPEN_K * (0.75 - 0.5)
+    check("aggressive: sharpen pushes confident answers outward",
+          config.AGGRESSIVE and _p_conf > 0.75, f"0.75->{_p_conf:.3f}")
+    check("aggressive: 50/50 stays 50/50 under sharpen",
+          abs((0.5 + config.SHARPEN_K * (0.5 - 0.5)) - 0.5) < 1e-9)
+
+    # second bot = disciplined HEDGE: inverts bot 1's sharpening (floor).
     import second_bot as _b2
-    _champ = [{"market_id": "1", "category": "result", "p": 0.60,
-               "crowd": 0.50},
-              {"market_id": "2", "category": "sot_count", "p": 0.50,
-               "crowd": 0.30}]
-    _ch = {a["market_id"]: a["p"] for a in _b2.challenger_answers(_champ)}
-    check("second bot: leans losing category toward crowd",
-          abs(_ch["1"] - 0.55) < 1e-9, f"result 0.60->{_ch['1']}")
-    check("second bot: leaves proven-edge (count) category untouched",
-          _ch["2"] == 0.50)
+    _agg = round(_p_conf, 2)
+    _ch = {a["market_id"]: a["p"] for a in _b2.challenger_answers(
+        [{"market_id": "1", "category": "result", "p": _agg}])}
+    check("second bot: un-sharpens bot 1 back toward calibrated (hedge)",
+          _ch["1"] < _agg, f"agg {_agg}->disc {_ch['1']}")
     check("second bot: dormant without PC_SP_API_KEY_2",
-          _b2.run(_champ).get("disabled") is True
+          _b2.run([]).get("disabled") is True
           and _b2.compare().get("disabled") is True)
 
     # lineup edge: a confirmed-benched featured player gets shaded; a
@@ -276,19 +278,23 @@ def offline_tests():
                "p_home_advance": 0.59, "p_away_advance": 0.41,
                "player_lookup": None, "lineup_check": None,
                "ref_mult": None, "crowd": None, "question_raw": ""}
+    # check model_p (raw logic), which AGGRESSIVE sharpening leaves untouched
     _et = _pe.classify_and_answer("Will the match go to extra time?", _ko_ctx)
     check("knockout: extra-time question maps to draw prob",
           _et["category"] == "et_extra_time"
-          and abs(_et["p"] - 0.28) < 0.05, f"p={_et['p']} cat={_et['category']}")
+          and abs(_et["model_p"] - 0.28) < 0.05,
+          f"model_p={_et['model_p']} cat={_et['category']}")
     _pen = _pe.classify_and_answer(
         "Will the match be decided by a penalty shootout?", _ko_ctx)
     check("knockout: penalty-shootout question < draw prob",
           _pen["category"] == "et_penalties"
-          and _pen["p"] < _et["p"], f"p={_pen['p']} cat={_pen['category']}")
+          and _pen["model_p"] < _et["model_p"],
+          f"model_p={_pen['model_p']} cat={_pen['category']}")
     _adv = _pe.classify_and_answer("Will Brazil advance to the Round of 16?", _ko_ctx)
     check("knockout: advance question uses p_home_advance",
           _adv["category"] == "advance"
-          and abs(_adv["p"] - 0.59) < 0.05, f"p={_adv['p']} cat={_adv['category']}")
+          and abs(_adv["model_p"] - 0.59) < 0.05,
+          f"model_p={_adv['model_p']} cat={_adv['category']}")
 
     # edge-research: in-sample crowd bias must clear a temporal holdout before
     # it is ever actionable (guards against overfitting, per the player_sot case)

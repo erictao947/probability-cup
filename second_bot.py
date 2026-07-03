@@ -34,15 +34,11 @@ LOG_B = config.DATA_DIR / "props_log_b.csv"
 
 # Categories where the champion already beats the crowd (proven edge). Leaning
 # the answer from the crowd-blend toward our raw model tests "trust it more".
-# Challenger v2 (Jul 2): v1 ("lean into count props") LOST the live A/B (p=0.44),
-# retired. New hypothesis from the group-stage data: the champion LOSES to the
-# crowd on goals-family / player / result, so lean those categories further
-# toward the crowd (our model there is net-negative). Count props (our proven
-# edge) stay on the champion. Real knockout A/B results judge it.
-LOSE_CATS = {"total_goals", "btts", "btts_total", "team_goals", "team_scores",
-             "goals_h2h", "ht_tied", "player_goal", "player_ga", "player_sot",
-             "result"}
-LEAN = 0.5                  # 0=champion, 1=full crowd on LOSE_CATS
+# HEDGE ROLE (Jul 2): bot 1 runs config.AGGRESSIVE (sharpened, high-variance, the
+# top-50 moon-shot). Bot 2 is the DISCIPLINED FLOOR: it un-sharpens bot 1's
+# answers back to the calibrated values, so if the aggressive bet goes against
+# us, bot 2 preserves a steadier, crowd-tracking entry. When AGGRESSIVE is off,
+# bot 2 just mirrors the champion.
 CLIP_LO, CLIP_HI = 0.03, 0.97
 
 
@@ -51,14 +47,17 @@ def _key() -> str:
 
 
 def challenger_answers(champion_answers: list) -> list:
-    """Transform champion answers into the challenger's, leaving market_ids.
-    Leans the categories we lose on toward the crowd."""
+    """Bot 2 (disciplined floor): invert bot 1's aggressive sharpening to recover
+    the calibrated probability. Identity when aggressive mode is off."""
+    import config
+    k = getattr(config, "SHARPEN_K", 1.0) if getattr(config, "AGGRESSIVE", False) \
+        else 1.0
     out = []
     for a in champion_answers:
         p = a["p"]
-        crowd = a.get("crowd")
-        if a.get("category") in LOSE_CATS and crowd is not None:
-            p = max(CLIP_LO, min(CLIP_HI, p + LEAN * (crowd - p)))
+        if k != 1.0:
+            p = 0.5 + (p - 0.5) / k       # inverse of the aggressive sharpen
+            p = max(CLIP_LO, min(CLIP_HI, p))
         out.append({**a, "p": round(p, 2)})
     return out
 
@@ -106,9 +105,8 @@ def run(champion_answers: list) -> dict:
     res = platform_submitter.submit_all(ans, api_key=_key(),
                                         mirror_path=MIRROR,
                                         label="bot2-challenger")
-    n_diff = sum(1 for a in ans
-                 if a.get("category") in LOSE_CATS and a.get("crowd")
-                 is not None)
+    n_diff = sum(1 for a, c in zip(ans, champion_answers)
+                 if abs(a["p"] - c["p"]) >= 0.01)
     res["challenger_tilted"] = n_diff
     return res
 

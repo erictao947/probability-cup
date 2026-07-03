@@ -50,6 +50,19 @@ WEIGHTS = {
     "form": 0.10,
 }
 
+# ---------------------------------------------------------------- AGGRESSIVE
+# Variance-seeking mode (Jul 2, authorized): to have any shot at top-50 from
+# rank ~184, a calibrated crowd-tracker is hopeless — it finishes mid-pack with
+# near-certainty. Aggressive mode sharpens confident answers toward the extremes
+# (higher variance, small expected-Brier cost) so the tail outcome (top-50)
+# becomes possible. This DELIBERATELY breaks the "honest probabilities" invariant
+# for RANK, at Eric's explicit direction. Bot 1 runs aggressive (the moon-shot);
+# bot 2 un-sharpens back to disciplined (the floor/hedge).
+#   p -> 0.5 + SHARPEN_K * (p - 0.5), then clip. Calibration (which shrinks) is
+#   bypassed in aggressive mode so it can't neutralize the sharpening.
+AGGRESSIVE = True
+SHARPEN_K = 1.6                 # >1 = more confident/volatile; 1.0 = disciplined
+
 ELO_HOME_ADVANTAGE = 100        # hosts playing in their own country
 HOST_COUNTRIES = {"United States", "Mexico", "Canada"}
 

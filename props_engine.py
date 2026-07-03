@@ -17,6 +17,7 @@ import logging
 import math
 import re
 
+import config
 from scrapers.team_names import same_team
 
 log = logging.getLogger("props")
@@ -330,15 +331,21 @@ def classify_and_answer(question: str, ctx: dict) -> dict:
     if w:
         p = (1 - w) * model_p + w * crowd
         basis += f" | blended {int(w*100)}% toward consensus {crowd:.0%}"
-    # global calibration correction (identity until enough settled data)
-    try:
-        import calibration
-        cal = calibration.apply(p)
-        if abs(cal - p) > 1e-6:
-            basis += f" | calibrated {p:.0%}->{cal:.0%}"
-        p = cal
-    except Exception:  # noqa: BLE001 — calibration must never break a prediction
-        pass
+    if getattr(config, "AGGRESSIVE", False):
+        # Variance-seeking: sharpen toward the extremes, bypass calibration
+        # (which shrinks) so it cannot neutralize the sharpening.
+        p = 0.5 + config.SHARPEN_K * (p - 0.5)
+        basis += f" | AGGRESSIVE sharpen x{config.SHARPEN_K}"
+    else:
+        # global calibration correction (identity until enough settled data)
+        try:
+            import calibration
+            cal = calibration.apply(p)
+            if abs(cal - p) > 1e-6:
+                basis += f" | calibrated {p:.0%}->{cal:.0%}"
+            p = cal
+        except Exception:  # noqa: BLE001 — calibration must never break
+            pass
     return {"p": round(_clip(p), 2), "model_p": round(_clip(model_p), 2),
             "category": cat, "basis": basis, "flag": flag}
 
