@@ -1,16 +1,56 @@
 {
  "agent": "conditions",
- "generated_at": "2026-07-03T03:08:37.057029+00:00",
+ "generated_at": "2026-07-04T19:30:34.926227+00:00",
  "fallback": false,
  "fallback_reason": null,
  "data": {
-  "m": {
-   "venue": "Mexico City",
-   "altitude_m": 2240,
+  "760502": {
+   "venue": "NRG Stadium",
+   "altitude_m": 0,
    "temp_c": null,
    "humidity": null,
-   "goals_mult": 1.0416,
-   "confirmed": true
+   "goals_mult": 1.0,
+   "confirmed": false
+  },
+  "760503": {
+   "venue": "Lincoln Financial Field",
+   "altitude_m": 0,
+   "temp_c": null,
+   "humidity": null,
+   "goals_mult": 1.0,
+   "confirmed": false
+  },
+  "760504": {
+   "venue": "MetLife Stadium",
+   "altitude_m": 0,
+   "temp_c": null,
+   "humidity": null,
+   "goals_mult": 1.0,
+   "confirmed": false
+  },
+  "760505": {
+   "venue": "Estadio Banorte",
+   "altitude_m": 0,
+   "temp_c": null,
+   "humidity": null,
+   "goals_mult": 1.0,
+   "confirmed": false
+  },
+  "760506": {
+   "venue": "AT&T Stadium",
+   "altitude_m": 0,
+   "temp_c": null,
+   "humidity": null,
+   "goals_mult": 1.0,
+   "confirmed": false
+  },
+  "760507": {
+   "venue": "Lumen Field",
+   "altitude_m": 0,
+   "temp_c": null,
+   "humidity": null,
+   "goals_mult": 1.0,
+   "confirmed": false
   }
  }
 }

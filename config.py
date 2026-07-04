@@ -60,7 +60,11 @@ WEIGHTS = {
 # bot 2 un-sharpens back to disciplined (the floor/hedge).
 #   p -> 0.5 + SHARPEN_K * (p - 0.5), then clip. Calibration (which shrinks) is
 #   bypassed in aggressive mode so it can't neutralize the sharpening.
-AGGRESSIVE = True
+# REVERTED Jul 4: aggressive mode scored WORSE on live settled data (bot1 0.2289
+# vs disciplined bot2 0.2252) with 13 confident-and-wrong penalties, while rank
+# fell 184->282. The variance gamble failed. Back to disciplined (calibrated),
+# the config that kept pace with the top-50 cutoff.
+AGGRESSIVE = False
 SHARPEN_K = 1.6                 # >1 = more confident/volatile; 1.0 = disciplined
 
 ELO_HOME_ADVANTAGE = 100        # hosts playing in their own country

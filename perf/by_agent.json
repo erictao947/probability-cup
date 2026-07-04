@@ -1,12 +1,12 @@
 {
- "generated_at": "2026-07-03T03:01:35.719783+00:00",
+ "generated_at": "2026-07-04T19:30:35.004318+00:00",
  "agents": {
   "blender": {
-   "n": 52,
+   "n": 57,
    "n_vs_crowd": 7,
    "brier_ours": 0.2474,
    "brier_crowd": 0.2499,
-   "brier_ours_all": 0.2327,
+   "brier_ours_all": 0.2342,
    "edge_total_pts": 1.8,
    "trust": 1.003,
    "categories": [
@@ -15,18 +15,19 @@
    ]
   },
   "count_modeler": {
-   "n": 380,
-   "n_vs_crowd": 124,
-   "brier_ours": 0.2218,
-   "brier_crowd": 0.2268,
-   "brier_ours_all": 0.2281,
-   "edge_total_pts": 63.0,
-   "trust": 1.019,
+   "n": 401,
+   "n_vs_crowd": 128,
+   "brier_ours": 0.2233,
+   "brier_crowd": 0.2252,
+   "brier_ours_all": 0.2336,
+   "edge_total_pts": 23.9,
+   "trust": 1.007,
    "categories": [
     "cards_count",
     "cards_h2h",
     "corners_count",
     "corners_h2h",
+    "et_penalties",
     "fouls_h2h",
     "offsides_count",
     "pen_or_red",
@@ -37,16 +38,17 @@
    ]
   },
   "goals_modeler": {
-   "n": 164,
-   "n_vs_crowd": 53,
-   "brier_ours": 0.2406,
-   "brier_crowd": 0.2251,
-   "brier_ours_all": 0.2272,
-   "edge_total_pts": -82.5,
-   "trust": 0.95,
+   "n": 180,
+   "n_vs_crowd": 55,
+   "brier_ours": 0.2408,
+   "brier_crowd": 0.227,
+   "brier_ours_all": 0.2242,
+   "edge_total_pts": -76.3,
+   "trust": 0.955,
    "categories": [
     "btts",
     "btts_total",
+    "clean_sheet",
     "first_goal",
     "goals_h2h",
     "ht_lead",
@@ -57,13 +59,13 @@
    ]
   },
   "player_modeler": {
-   "n": 117,
-   "n_vs_crowd": 41,
-   "brier_ours": 0.1987,
-   "brier_crowd": 0.1859,
-   "brier_ours_all": 0.2135,
-   "edge_total_pts": -52.7,
-   "trust": 0.954,
+   "n": 127,
+   "n_vs_crowd": 44,
+   "brier_ours": 0.2071,
+   "brier_crowd": 0.192,
+   "brier_ours_all": 0.2125,
+   "edge_total_pts": -66.7,
+   "trust": 0.946,
    "categories": [
     "player_ga",
     "player_goal",
@@ -71,13 +73,13 @@
    ]
   },
   "result_modeler": {
-   "n": 59,
-   "n_vs_crowd": 21,
-   "brier_ours": 0.294,
-   "brier_crowd": 0.2883,
-   "brier_ours_all": 0.2317,
-   "edge_total_pts": -11.9,
-   "trust": 0.99,
+   "n": 62,
+   "n_vs_crowd": 22,
+   "brier_ours": 0.2842,
+   "brier_crowd": 0.2793,
+   "brier_ours_all": 0.2225,
+   "edge_total_pts": -10.8,
+   "trust": 0.991,
    "categories": [
     "advance",
     "result"

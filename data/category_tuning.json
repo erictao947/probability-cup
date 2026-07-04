@@ -1,10 +1,10 @@
 {
  "sot_count": {
-  "crowd_w": 0.18,
-  "n": 19,
+  "crowd_w": 0.17,
+  "n": 20,
   "raw_opt_w": 0.0,
-  "brier_at_opt": 0.181,
-  "brier_model_only": 0.181
+  "brier_at_opt": 0.1918,
+  "brier_model_only": 0.1918
  },
  "offsides_count": {
   "crowd_w": 0.18,
@@ -14,11 +14,11 @@
   "brier_model_only": 0.2495
  },
  "cards_count": {
-  "crowd_w": 0.57,
-  "n": 6,
+  "crowd_w": 0.59,
+  "n": 7,
   "raw_opt_w": 1.0,
-  "brier_at_opt": 0.2918,
-  "brier_model_only": 0.3604
+  "brier_at_opt": 0.2982,
+  "brier_model_only": 0.3981
  },
  "btts_total": {
   "crowd_w": 0.56,
@@ -40,11 +40,11 @@
   "note": "prior (insufficient n)"
  },
  "player_sot": {
-  "crowd_w": 0.73,
-  "n": 23,
-  "raw_opt_w": 0.85,
-  "brier_at_opt": 0.2009,
-  "brier_model_only": 0.2256
+  "crowd_w": 0.71,
+  "n": 25,
+  "raw_opt_w": 0.8,
+  "brier_at_opt": 0.2011,
+  "brier_model_only": 0.2223
  },
  "first_goal": {
   "crowd_w": 0.3,
@@ -83,9 +83,11 @@
   "note": "prior (insufficient n)"
  },
  "ht_tied": {
-  "crowd_w": 0.3,
-  "n": 4,
-  "note": "prior (insufficient n)"
+  "crowd_w": 0.22,
+  "n": 5,
+  "raw_opt_w": 0.0,
+  "brier_at_opt": 0.2009,
+  "brier_model_only": 0.2009
  },
  "corners_h2h": {
   "crowd_w": 0.57,
@@ -95,11 +97,11 @@
   "brier_model_only": 0.1862
  },
  "pen_or_red": {
-  "crowd_w": 0.25,
-  "n": 9,
+  "crowd_w": 0.24,
+  "n": 10,
   "raw_opt_w": 0.0,
-  "brier_at_opt": 0.1947,
-  "brier_model_only": 0.1947
+  "brier_at_opt": 0.1889,
+  "brier_model_only": 0.1889
  },
  "total_goals": {
   "crowd_w": 0.52,
@@ -116,11 +118,11 @@
   "brier_model_only": 0.221
  },
  "player_ga": {
-  "crowd_w": 0.72,
-  "n": 9,
+  "crowd_w": 0.73,
+  "n": 10,
   "raw_opt_w": 1.0,
-  "brier_at_opt": 0.1423,
-  "brier_model_only": 0.2358
+  "brier_at_opt": 0.169,
+  "brier_model_only": 0.27
  },
  "unclassified": {
   "crowd_w": 0.8,
@@ -139,6 +141,21 @@
  },
  "penalty": {
   "crowd_w": 0.4,
+  "n": 1,
+  "note": "prior (insufficient n)"
+ },
+ "advance": {
+  "crowd_w": 0.15,
+  "n": 1,
+  "note": "prior (insufficient n)"
+ },
+ "et_penalties": {
+  "crowd_w": 0.4,
+  "n": 1,
+  "note": "prior (insufficient n)"
+ },
+ "btts": {
+  "crowd_w": 0.3,
   "n": 1,
   "note": "prior (insufficient n)"
  }
