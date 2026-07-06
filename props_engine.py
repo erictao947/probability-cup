@@ -232,6 +232,7 @@ def _lineup_factor(name: str, ctx: dict) -> float:
 
 def _team_side(name: str, ctx: dict) -> "str | None":
     name = name.strip().strip("?,. ")
+    name = re.sub(r"^the\s+", "", name)   # "the United States" -> "United States"
     if same_team(name, ctx["home"]):
         return "home"
     if same_team(name, ctx["away"]):
@@ -322,8 +323,27 @@ def _tuned_crowd_weight(cat: str, basis: str) -> float:
     return min(CROWD_W_MAX, max(CROWD_W_MIN, w)) if w > 0 else 0.0
 
 
+# Knockout questions added noise that breaks the classifiers: "(excluding own
+# goals)", "in regulation (90 minutes + stoppage time)", jersey "(#10)", and a
+# player's team in parens "(United States)". Strip it so the existing regexes
+# match; the scope is our default 90-min anyway and ESPN resolves the player.
+_NOISE_RE = [
+    re.compile(r"\s*\(excluding own goals\)"),
+    re.compile(r"\s+in regulation \(90 minutes \+ stoppage time\)"),
+    re.compile(r"\s+in regulation(?: time)?"),
+    re.compile(r"\s*\(#\d+\)"),
+    re.compile(r"\s*\([A-Z][A-Za-z. ]+(?:,\s*#?\d+)?\)"),  # (Country[, #10])
+]
+
+
+def _strip_noise(q: str) -> str:
+    for rx in _NOISE_RE:
+        q = rx.sub("", q)
+    return re.sub(r"\s+", " ", q).strip()
+
+
 def classify_and_answer(question: str, ctx: dict) -> dict:
-    res = _answer(question.lower().strip(), ctx)
+    res = _answer(_strip_noise(question).lower().strip(), ctx)
     crowd = ctx.get("crowd")
     model_p, cat, basis, flag = res            # raw model probability
     p = model_p
@@ -396,8 +416,9 @@ def _answer(q: str, ctx: dict) -> tuple:
                 return p, "combo", f"{c1}({p1:.0%}) AND {c2}({p2:.0%})", True
 
     # ---- match result -----------------------------------------------------
-    m = re.search(r"will (.+?) (?:win the match|win the game|defeat|beat)", q)
-    if m and not _stat_in(q):
+    m = re.search(r"will (.+?) (?:win the match|win the game|defeat|beat|win)"
+                  r"\b", q)
+    if m and not _stat_in(q) and "both halves" not in q and "each half" not in q:
         side = _team_side(m.group(1), ctx)
         if side:
             return p3[side], "result", "blended W/D/L model", False
@@ -620,6 +641,48 @@ def _answer(q: str, ctx: dict) -> tuple:
                 lam_p = PLAYER_SOT_SHARE * (sl_h + sl_a) / 2 * WC_INT_DAMPENING
                 p = p_ge(lam_p, k) if direction == "more" else p_le(lam_p, k)
                 return p, "player_sot", f"Poisson λ={lam_p:.2f} (prior)", True
+
+    # ---- knockout question types (Poisson-derived from goal/card lambdas) ----
+    lam_t = lam_h + lam_a
+    gh1, gh2 = lam_t * (1 - H2_SHARE["goals"]), lam_t * H2_SHARE["goals"]
+    if "each half" in q and "goal" in q:
+        p = (1 - math.exp(-gh1)) * (1 - math.exp(-gh2))
+        return p, "goals_each_half", "Poisson: score in both halves", False
+    if "each half" in q and "card" in q:
+        slh, sla = stat_lambdas("cards", s, ctx.get("home", ""), ctx.get("away", ""))
+        tot = slh + sla
+        c1, c2 = tot * (1 - H2_SHARE["cards"]), tot * H2_SHARE["cards"]
+        p = (1 - math.exp(-c1)) * (1 - math.exp(-c2))
+        return p, "cards_each_half", "Poisson: card in both halves", False
+    if "odd number" in q and "goal" in q:
+        return (sum(_pmf(k, lam_t) for k in range(1, MAXK, 2)),
+                "goals_parity", f"P(odd total) λ={lam_t:.2f}", False)
+    if "even number" in q and "goal" in q:
+        return (sum(_pmf(k, lam_t) for k in range(0, MAXK, 2)),
+                "goals_parity", f"P(even total) λ={lam_t:.2f}", False)
+    if "decided by exactly one goal" in q:
+        p = sum(_pmf(i, lam_h) * _pmf(j, lam_a)
+                for i in range(MAXK) for j in range(MAXK) if abs(i - j) == 1)
+        return p, "margin_one", "P(|margin|=1)", False
+    if "first goal" in q and "second half" in q:
+        return (math.exp(-gh1) * (1 - math.exp(-gh2)),
+                "first_goal_h2", "P(no H1 goal)*P(H2 goal)", False)
+    if "second half" in q and "more goals than the first" in q:
+        return (p_a_gt_b(gh2, gh1), "h2_gt_h1", "P(H2>H1 goals)", False)
+    if "both halves" in q and "same number of goals" in q:
+        return (p_tie(gh1, gh2), "halves_equal", "P(H1==H2 goals)", False)
+    if "play the entire match" in q or "play the full" in q:
+        # starter usually plays ~full; ride the crowd heavily (flag True)
+        return 0.62, "player_plays", "starter plays-90 prior", True
+    if "any player" in q and re.search(r"2 or more goals|score twice|brace", q):
+        pa = 1 - math.exp(-lam_h) - lam_h * math.exp(-lam_h)   # P(home>=2)
+        pb = 1 - math.exp(-lam_a) - lam_a * math.exp(-lam_a)
+        p = 1 - (1 - 0.4 * pa) * (1 - 0.4 * pb)  # ~40% of a team's 2+ is one man
+        return p, "any_brace", "P(a player braces) proxy", True
+    if re.search(r"(\d+) or more total shots", q):  # on AND off target
+        k = int(re.search(r"(\d+) or more total shots", q).group(1))
+        base = (_league_avg("shots") or 12.5) * 2.0   # both teams
+        return p_ge(base, k), "shots_count", f"Poisson total shots λ={base:.1f}", False
 
     return 0.5, "unclassified", "UNCLASSIFIED", True
 

@@ -114,15 +114,14 @@ def markets_for_match(match_id: str) -> list:
 
 # Crowd-signal extraction. The platform stopped populating
 # `prediction_average` on the public match-crowd-stats endpoint around
-# 2026-06-18 (now null on open markets). It exposes a live `current_value`
-# instead, which sits at the 50 slider default until the crowd moves it
-# (typically near close). We prefer prediction_average when present, else
-# fall back to current_value ONLY once it has diverged from the 50 default by
-# >= CROWD_MIN_SIGNAL_PP. A flat 50 is a placeholder, not a sharp crowd;
-# blending toward it would erase our model edge, so we treat it as "no crowd"
-# and let the engine degrade to its documented model-only fallback.
+# 2026-06-18; it exposes a live `current_value` instead. Early in a market the
+# crowd sits NEAR 50 (e.g. 49, 51, 53) — that IS the live consensus, and since
+# we are scored against it, blending toward it is correct. We use current_value
+# whenever it is present and not the untouched exact-50 placeholder. (The old
+# >=2pp gate was too strict and silently dropped the crowd on knockout markets,
+# forcing worse model-only answers.)
 CROWD_DEFAULT_VALUE = 50.0
-CROWD_MIN_SIGNAL_PP = 2.0
+CROWD_MIN_SIGNAL_PP = 0.5   # only exclude the exact-50 placeholder
 
 
 def _crowd_signal(market: dict) -> "float | None":

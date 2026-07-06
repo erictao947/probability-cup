@@ -222,23 +222,40 @@ def offline_tests():
           not _cc._paired_test([0.2] * 5, [0.2] * 5)["n"] >= _cc.N_MIN
           or _cc._paired_test([0.2] * 5, [0.2] * 5)["p"] >= _cc.P_THRESHOLD)
 
-    # AGGRESSIVE mode: sharpens confident answers toward the extremes.
+    # sharpen math (flag-agnostic; AGGRESSIVE currently reverted to False)
     _p_conf = 0.5 + config.SHARPEN_K * (0.75 - 0.5)
-    check("aggressive: sharpen pushes confident answers outward",
-          config.AGGRESSIVE and _p_conf > 0.75, f"0.75->{_p_conf:.3f}")
-    check("aggressive: 50/50 stays 50/50 under sharpen",
+    check("sharpen math: K>1 pushes confident answers outward", _p_conf > 0.75)
+    check("sharpen: 50/50 stays 50/50",
           abs((0.5 + config.SHARPEN_K * (0.5 - 0.5)) - 0.5) < 1e-9)
 
-    # second bot = disciplined HEDGE: inverts bot 1's sharpening (floor).
+    # second bot: hedge is never MORE extreme than bot 1 (identity when
+    # AGGRESSIVE is off, un-sharpened toward calibrated when on).
     import second_bot as _b2
-    _agg = round(_p_conf, 2)
     _ch = {a["market_id"]: a["p"] for a in _b2.challenger_answers(
-        [{"market_id": "1", "category": "result", "p": _agg}])}
-    check("second bot: un-sharpens bot 1 back toward calibrated (hedge)",
-          _ch["1"] < _agg, f"agg {_agg}->disc {_ch['1']}")
+        [{"market_id": "1", "category": "result", "p": 0.90}])}
+    check("second bot: hedge never more extreme than bot 1",
+          abs(_ch["1"] - 0.5) <= 0.40 + 1e-9, f"{_ch['1']}")
     check("second bot: dormant without PC_SP_API_KEY_2",
           _b2.run([]).get("disabled") is True
           and _b2.compare().get("disabled") is True)
+
+    # knockout handlers: new question types classify (not unclassified)
+    import props_engine as _pe0
+    _koctx = {"home": "Brazil", "away": "France",
+              "p3": {"home": .4, "draw": .3, "away": .3}, "s": 0.52,
+              "lams": (1.5, 1.2), "p_home_advance": .5, "p_away_advance": .5,
+              "player_lookup": None, "lineup_check": None, "ref_mult": None,
+              "crowd": None, "question_raw": ""}
+    for _q, _want in [
+            ("Will at least one goal be scored in each half in regulation "
+             "(90 minutes + stoppage time)?", "goals_each_half"),
+            ("Will Brazil win in regulation (90 minutes + stoppage time)?",
+             "result"),
+            ("Will the total number of goals be an odd number?", "goals_parity"),
+            ("Will the match be decided by exactly one goal?", "margin_one")]:
+        _r = _pe0.classify_and_answer(_q, _koctx)
+        check(f"knockout classifies: {_want}", _r["category"] == _want,
+              f"got {_r['category']}")
 
     # lineup edge: a confirmed-benched featured player gets shaded; a
     # starter / unconfirmed lineup leaves the prop untouched.

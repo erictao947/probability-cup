@@ -577,5 +577,223 @@
  "any portugal player": {
   "id": null,
   "fetched": 1783183519.54735
+ },
+ "omar marmoush egypt": {
+  "id": null,
+  "fetched": 1783357207.277924
+ },
+ "jhon arias colombia": {
+  "id": null,
+  "fetched": 1783357208.646316
+ },
+ "breel embolo switzerland": {
+  "id": null,
+  "fetched": 1783357210.3043132
+ },
+ "a substitute": {
+  "id": null,
+  "fetched": 1783357211.821368
+ },
+ "harry kane england": {
+  "id": null,
+  "fetched": 1783364414.868609
+ },
+ "christian pulisic": {
+  "id": "225607",
+  "name": "Christian Pulisic",
+  "citizenship": "USA",
+  "position": "Midfielder",
+  "g_pg": 0.375,
+  "a_pg": 0.25,
+  "sog_pg": 0.969,
+  "games": 32,
+  "fetched": 1783376374.52425
+ },
+ "kevin de bruyne": {
+  "id": "134947",
+  "name": "Kevin De Bruyne",
+  "citizenship": "Belgium",
+  "position": "Midfielder",
+  "g_pg": 0.385,
+  "a_pg": 0.154,
+  "sog_pg": 0.846,
+  "games": 13,
+  "fetched": 1783376379.049
+ },
+ "malik tillman": {
+  "id": "301416",
+  "name": "Malik Tillman",
+  "citizenship": "USA",
+  "position": "Midfielder",
+  "g_pg": 0.333,
+  "a_pg": 0.0,
+  "sog_pg": 0.722,
+  "games": 18,
+  "fetched": 1783376383.743841
+ },
+ "leandro trossard": {
+  "id": "174980",
+  "name": "Leandro Trossard",
+  "citizenship": "Belgium",
+  "position": "Forward",
+  "g_pg": 0.667,
+  "a_pg": 0.056,
+  "sog_pg": 1.167,
+  "games": 18,
+  "fetched": 1783376388.0516968
+ },
+ "romelu lukaku": {
+  "id": "139437",
+  "name": "Romelu Lukaku",
+  "citizenship": "Belgium",
+  "position": "Forward",
+  "g_pg": 0.4,
+  "a_pg": 0.286,
+  "sog_pg": 0.6,
+  "games": 35,
+  "fetched": 1783376392.562994
+ },
+ "lionel messi": {
+  "id": "45843",
+  "name": "Lionel Messi",
+  "citizenship": "Argentina",
+  "position": "Forward",
+  "g_pg": 1.115,
+  "a_pg": 0.769,
+  "sog_pg": 2.731,
+  "games": 26,
+  "fetched": 1783376397.377353
+ },
+ "mohamed salah": {
+  "id": "173896",
+  "name": "Mohamed Salah",
+  "citizenship": "Egypt",
+  "position": "Forward",
+  "g_pg": 0.941,
+  "a_pg": 0.294,
+  "sog_pg": 1.971,
+  "games": 34,
+  "fetched": 1783376401.751807
+ },
+ "omar marmoush": {
+  "id": "303745",
+  "name": "Omar Marmoush",
+  "citizenship": "Egypt",
+  "position": "Forward",
+  "g_pg": 0.5,
+  "a_pg": 0.0,
+  "sog_pg": 1.0,
+  "games": 14,
+  "fetched": 1783376406.286827
+ },
+ "julian alvarez": {
+  "id": "277206",
+  "name": "Juli\u00e1n \u00c1lvarez",
+  "citizenship": "Argentina",
+  "position": "Forward",
+  "g_pg": 0.567,
+  "a_pg": 0.133,
+  "sog_pg": 1.3,
+  "games": 30,
+  "fetched": 1783376410.815905
+ },
+ "jhon arias": {
+  "id": "239566",
+  "name": "Jhon Arias",
+  "citizenship": "Colombia",
+  "position": "Midfielder",
+  "g_pg": 0.25,
+  "a_pg": 0.0,
+  "sog_pg": 0.75,
+  "games": 12,
+  "fetched": 1783376415.342931
+ },
+ "breel embolo": {
+  "id": "202099",
+  "name": "Breel Embolo",
+  "citizenship": "Switzerland",
+  "position": "Forward",
+  "g_pg": 0.4,
+  "a_pg": 0.15,
+  "sog_pg": 0.85,
+  "games": 20,
+  "fetched": 1783376419.838953
+ },
+ "dan ndoye": {
+  "id": "275842",
+  "name": "Dan Ndoye",
+  "citizenship": "Switzerland",
+  "position": "Forward",
+  "g_pg": 0.071,
+  "a_pg": 0.071,
+  "sog_pg": 0.286,
+  "games": 14,
+  "fetched": 1783376424.233919
+ },
+ "kylian mbappe": {
+  "id": "231388",
+  "name": "Kylian Mbapp\u00e9",
+  "citizenship": "France",
+  "position": "Forward",
+  "g_pg": 0.912,
+  "a_pg": 0.088,
+  "sog_pg": 2.382,
+  "games": 34,
+  "fetched": 1783376428.8003042
+ },
+ "achraf hakimi": {
+  "id": "240233",
+  "name": "Achraf Hakimi",
+  "citizenship": "Morocco",
+  "position": "Defender",
+  "g_pg": 0.167,
+  "a_pg": 0.25,
+  "sog_pg": 0.5,
+  "games": 24,
+  "fetched": 1783376433.353982
+ },
+ "brahim diaz": {
+  "id": "246532",
+  "name": "Brahim D\u00edaz",
+  "citizenship": "Morocco",
+  "position": "Midfielder",
+  "g_pg": 0.444,
+  "a_pg": 0.333,
+  "sog_pg": 0.889,
+  "games": 18,
+  "fetched": 1783376437.801447
+ },
+ "ousmane dembele": {
+  "id": "229744",
+  "name": "Ousmane Demb\u00e9l\u00e9",
+  "citizenship": "France",
+  "position": "Forward",
+  "g_pg": 1.05,
+  "a_pg": 0.3,
+  "sog_pg": 2.45,
+  "games": 20,
+  "fetched": 1783376442.311446
+ },
+ "erling haaland": {
+  "id": "253989",
+  "name": "Erling Haaland",
+  "citizenship": "Norway",
+  "position": "Forward",
+  "g_pg": 1.091,
+  "a_pg": 0.242,
+  "sog_pg": 1.818,
+  "games": 33,
+  "fetched": 1783376446.832544
+ },
+ "jude bellingham": {
+  "id": "291281",
+  "name": "Jude Bellingham",
+  "citizenship": "England",
+  "position": "Midfielder",
+  "g_pg": 0.704,
+  "a_pg": 0.259,
+  "sog_pg": 1.259,
+  "games": 27,
+  "fetched": 1783376451.4238029
  }
 }
