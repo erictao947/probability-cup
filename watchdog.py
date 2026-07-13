@@ -12,7 +12,16 @@ import time
 from email.mime.text import MIMEText
 from pathlib import Path
 
-D = Path("/Users/erict/Documents/probability_cup")
+# Self-locating: the project folder has moved several times; find it so the
+# watchdog never checks a stale path (which would false-alarm forever).
+_CANDIDATES = [
+    Path("/Users/erict/Documents/claude/probability_cup"),
+    Path("/Users/erict/Documents/probability_cup"),
+    Path("/Users/erict/probability_cup"),
+    Path(__file__).resolve().parent,
+]
+D = next((c for c in _CANDIDATES if (c / "data" / "submitted.json").exists()),
+         Path(__file__).resolve().parent)
 PLIST = Path.home() / "Library/LaunchAgents/com.erictao.pcup.daily.plist"
 STALE_MIN = 70
 MARKER = D / "logs/.watchdog_alerted"
