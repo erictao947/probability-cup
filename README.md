@@ -1,14 +1,36 @@
 # ⚽ Probability Cup Prediction System
 
-Autonomous daily prediction engine for the **Jump Trading Probability Cup**
-(2026 World Cup, sportspredict.com). Every day it scrapes Elo ratings and
-betting odds (public sources, no API keys), blends them into calibrated
-probabilities — including Monte Carlo handling of the 2026 best-third-place
-group endgames — emails you a deadline table to enter on the platform, then
-tracks results, Brier scores and weight suggestions for the rest of the
-tournament. Built to run unattended 24/7 on a plugged-in laptop.
+Autonomous forecasting engine for the **Jump Trading Probability Cup** (2026
+World Cup, sportspredict.com). It scrapes Elo ratings and betting odds from
+public sources, blends them into calibrated probabilities — including Monte
+Carlo handling of the 2026 best-third-place group endgames — answers every
+open question on the contest platform, submits through the sanctioned bot API,
+and re-fits its own weights against settled outcomes. It ran unattended on a
+laptop for the full six weeks of the tournament.
 
-> Strategy details: [STRATEGY.md](STRATEGY.md) · Research: [RESEARCH.md](RESEARCH.md) · Review: [REVIEW.md](REVIEW.md)
+## Results
+
+| | |
+|---|---|
+| Final rank | **216 of 4,013** entrants |
+| Peak rank | **103**, at the end of the group stage |
+| Forecasts settled | **1,089** across 40 question types and 97 matches |
+| Mean Brier | **0.2274** vs crowd **0.2335** (from 2026-06-15, n=943) |
+| Platform metric | +1.9 RBP vs crowd; calibration verdict "your confidence matches outcomes" |
+
+Lifetime Brier including the 2026-06-11 to 06-14 cold start is 0.2299 vs a
+crowd 0.2328. Every number above is reproducible from `data/props_log.csv` and
+`data/leaderboard_history.csv`, both committed here.
+
+> Design: [ARCHITECTURE.md](ARCHITECTURE.md) — the current system, including
+> auto-submission and the learning loop.
+> Model spec: [STRATEGY.md](STRATEGY.md) · Research: [RESEARCH.md](RESEARCH.md)
+> · Adversarial review: [REVIEW.md](REVIEW.md) · Ops: [RUNBOOK.md](RUNBOOK.md)
+
+The operating instructions below describe the original email-based workflow
+from the first week. It was later replaced by direct submission through the
+platform's bot API (`scrapers/platform_submitter.py`); email is disabled in
+`config.py`. The setup steps are otherwise still accurate.
 
 ---
 
