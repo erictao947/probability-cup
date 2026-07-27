@@ -907,21 +907,21 @@ date,market_id,match,question,category,p_submitted,model_p,crowd_avg,status,outc
 2026-07-05,39100db1-d00e-49e5-9c54-ebe1c9be599a,MEX vs ENG,Will both teams score in regulation (90 minutes + stoppage time)?,btts,0.38,0.39,,settled,1,0.3844,
 2026-07-05,f670e9bd-46f1-47f8-86b7-85336ade66be,MEX vs ENG,Will there be more total cards than total goals in regulation (90 minutes + stoppage time)?,unclassified,0.47,0.50,,settled,1,0.2809,
 2026-07-05,7ecfcda3-a188-4e95-9899-e32b503bcff2,MEX vs ENG,Will there be 18 or more total shots (on and off target) in regulation (90 minutes + stoppage time)?,unclassified,0.47,0.50,,settled,1,0.2809,
-2026-07-06,5c35569d-a6bc-4604-8e28-06164e0a9bfe,USA vs BEL,Will Christian Pulisic (United States) score a goal (excluding own goals) in regulation (90 minutes + stoppage time)?,player_goal,0.35,0.16,0.48,open,,,
-2026-07-06,c032a8fa-a337-4864-93d8-f6b268e1aeff,USA vs BEL,Will Kevin De Bruyne (Belgium) score or assist a goal (excluding own goals) in regulation (90 minutes + stoppage time)?,player_ga,0.42,0.22,0.51,open,,,
-2026-07-06,e9ecfc72-acae-42a6-ad60-656df495fcaa,USA vs BEL,Will Belgium advance to the quarterfinals?,advance,0.47,0.50,0.49,open,,,
-2026-07-06,cf63423f-6bcf-44d6-b53d-4e07855e3602,USA vs BEL,Will Malik Tillman (United States) have 1 or more shots on target in regulation (90 minutes + stoppage time)?,player_sot,0.42,0.29,0.49,open,,,
-2026-07-06,4aa5327d-0cfc-4c6d-ad30-68b79753ce5b,USA vs BEL,Will Leandro Trossard (Belgium) score a goal (excluding own goals) in regulation (90 minutes + stoppage time)?,player_goal,0.39,0.26,0.49,open,,,
-2026-07-06,b0f78fad-8dd3-4539-9d9f-fd103d0731dc,USA vs BEL,Will Romelu Lukaku (Belgium) score a goal (excluding own goals) in regulation (90 minutes + stoppage time)?,player_goal,0.37,0.17,0.51,open,,,
-2026-07-06,52eaa8ab-053e-471b-b667-503430927b63,USA vs BEL,Will both teams score in regulation (90 minutes + stoppage time)?,btts,0.47,0.49,0.51,open,,,
-2026-07-06,51be7bf2-8f6a-47b8-9336-893db70f0377,USA vs BEL,Will the match be tied at halftime?,ht_tied,0.44,0.45,0.51,open,,,
-2026-07-06,04e74383-27bc-43b5-9e07-c44e592d9bd8,USA vs BEL,Will there be 4 or more total cards shown in regulation (90 minutes + stoppage time)?,cards_count,0.40,0.28,0.49,open,,,
-2026-07-06,40e7b533-a68c-4f25-83cb-8db9fd5b8983,USA vs BEL,Will the United States have more shots on target than Belgium in regulation (90 minutes + stoppage time)?,sot_h2h,0.44,0.31,0.51,open,,,
-2026-07-06,0907b785-3cea-4d5f-9144-1e77543f4702,USA vs BEL,Will Christian Pulisic (United States) play the entire match in regulation (90 minutes + stoppage time)?,player_plays,0.51,0.62,0.51,open,,,
-2026-07-06,91f05697-8635-4b7f-8ffd-ae69b5904a71,USA vs BEL,Will at least one goal be scored in each half in regulation (90 minutes + stoppage time)?,goals_each_half,0.47,0.48,0.51,open,,,
-2026-07-06,462fdf00-f7ab-48eb-aa8f-f401bc0645f1,USA vs BEL,Will the match have 3 or more total goals in regulation (90 minutes + stoppage time)?,total_goals,0.44,0.43,0.49,open,,,
-2026-07-06,7d0fcc36-a5db-4504-a5a0-0f0aec77ea0d,USA vs BEL,Will there be 10 or more total corner kicks in regulation (90 minutes + stoppage time)?,corners_count,0.41,0.37,0.49,open,,,
-2026-07-06,98dbdae7-7374-45b3-b068-9703af8eb8ad,USA vs BEL,Will there be 4 or more offside calls in regulation (90 minutes + stoppage time)?,offsides_count,0.49,0.53,0.51,open,,,
+2026-07-06,5c35569d-a6bc-4604-8e28-06164e0a9bfe,USA vs BEL,Will Christian Pulisic (United States) score a goal (excluding own goals) in regulation (90 minutes + stoppage time)?,player_goal,0.20,0.14,,settled,0,0.0400,
+2026-07-06,c032a8fa-a337-4864-93d8-f6b268e1aeff,USA vs BEL,Will Kevin De Bruyne (Belgium) score or assist a goal (excluding own goals) in regulation (90 minutes + stoppage time)?,player_ga,0.12,0.07,,settled,0,0.0144,
+2026-07-06,e9ecfc72-acae-42a6-ad60-656df495fcaa,USA vs BEL,Will Belgium advance to the quarterfinals?,advance,0.47,0.50,,settled,1,0.2809,
+2026-07-06,cf63423f-6bcf-44d6-b53d-4e07855e3602,USA vs BEL,Will Malik Tillman (United States) have 1 or more shots on target in regulation (90 minutes + stoppage time)?,player_sot,0.32,0.29,,settled,1,0.4624,
+2026-07-06,4aa5327d-0cfc-4c6d-ad30-68b79753ce5b,USA vs BEL,Will Leandro Trossard (Belgium) score a goal (excluding own goals) in regulation (90 minutes + stoppage time)?,player_goal,0.28,0.24,,settled,0,0.0784,
+2026-07-06,b0f78fad-8dd3-4539-9d9f-fd103d0731dc,USA vs BEL,Will Romelu Lukaku (Belgium) score a goal (excluding own goals) in regulation (90 minutes + stoppage time)?,player_goal,0.10,0.05,,settled,1,0.8100,
+2026-07-06,52eaa8ab-053e-471b-b667-503430927b63,USA vs BEL,Will both teams score in regulation (90 minutes + stoppage time)?,btts,0.43,0.45,,settled,1,0.3249,
+2026-07-06,51be7bf2-8f6a-47b8-9336-893db70f0377,USA vs BEL,Will the match be tied at halftime?,ht_tied,0.45,0.47,,settled,0,0.2025,
+2026-07-06,04e74383-27bc-43b5-9e07-c44e592d9bd8,USA vs BEL,Will there be 4 or more total cards shown in regulation (90 minutes + stoppage time)?,cards_count,0.31,0.28,,settled,0,0.0961,
+2026-07-06,40e7b533-a68c-4f25-83cb-8db9fd5b8983,USA vs BEL,Will the United States have more shots on target than Belgium in regulation (90 minutes + stoppage time)?,sot_h2h,0.34,0.31,,settled,0,0.1156,
+2026-07-06,0907b785-3cea-4d5f-9144-1e77543f4702,USA vs BEL,Will Christian Pulisic (United States) play the entire match in regulation (90 minutes + stoppage time)?,player_plays,0.56,0.62,,settled,0,0.3136,
+2026-07-06,91f05697-8635-4b7f-8ffd-ae69b5904a71,USA vs BEL,Will at least one goal be scored in each half in regulation (90 minutes + stoppage time)?,goals_each_half,0.43,0.44,,settled,1,0.3249,
+2026-07-06,462fdf00-f7ab-48eb-aa8f-f401bc0645f1,USA vs BEL,Will the match have 3 or more total goals in regulation (90 minutes + stoppage time)?,total_goals,0.38,0.38,,settled,1,0.3844,
+2026-07-06,7d0fcc36-a5db-4504-a5a0-0f0aec77ea0d,USA vs BEL,Will there be 10 or more total corner kicks in regulation (90 minutes + stoppage time)?,corners_count,0.38,0.37,,settled,0,0.1444,
+2026-07-06,98dbdae7-7374-45b3-b068-9703af8eb8ad,USA vs BEL,Will there be 4 or more offside calls in regulation (90 minutes + stoppage time)?,offsides_count,0.49,0.53,,settled,0,0.2401,
 2026-07-06,9107b92e-b81e-408b-8f0e-e6f4bf900204,POR vs ESP,Will Cristiano Ronaldo (Portugal) score a goal (excluding own goals) in regulation (90 minutes + stoppage time)?,unclassified,0.47,0.50,,settled,0,0.2209,
 2026-07-06,d11c9a69-4c96-4821-9d3f-ba855a4b1f65,POR vs ESP,Will Lamine Yamal (Spain) score or assist a goal (excluding own goals) in regulation (90 minutes + stoppage time)?,player_ga,0.34,0.32,,settled,0,0.1156,
 2026-07-06,393e9169-f67e-42a5-a9cf-4c44e836b615,POR vs ESP,Will Bruno Fernandes (Portugal) have 1 or more shots on target in regulation (90 minutes + stoppage time)?,player_sot,0.41,0.41,,settled,0,0.1681,
@@ -937,63 +937,158 @@ date,market_id,match,question,category,p_submitted,model_p,crowd_avg,status,outc
 2026-07-06,9e08e2a6-85fc-4046-8da0-505d1450b5f9,POR vs ESP,Will the match go to extra time?,et_extra_time,0.26,0.22,,settled,0,0.0676,
 2026-07-06,114c9f1a-6511-4344-9a98-7481f760519b,POR vs ESP,Will any Portugal player have 2 or more shots on target in regulation (90 minutes + stoppage time)?,player_sot,0.15,0.10,,settled,1,0.7225,
 2026-07-06,c2a28b26-bc17-41ae-bad1-b12fe0d4d3ce,POR vs ESP,Will Spain advance to the quarterfinals?,advance,0.61,0.69,,settled,1,0.1521,
-2026-07-06,8654f9ff-ae1c-44e6-ade5-50e1fcbe1b1e,ARG vs EGY,"Will Lionel Messi (Argentina, #10) score a goal (excluding own goals) in regulation (90 minutes + stoppage time)?",player_goal,0.58,0.65,,open,,,
-2026-07-06,3179e82a-8ed9-4eb8-bc0d-374b17920cc5,ARG vs EGY,"Will Mohamed Salah (Egypt, #10) score a goal (excluding own goals) in regulation (90 minutes + stoppage time)?",player_goal,0.25,0.21,,open,,,
-2026-07-06,8d30312f-30fc-4a7f-8f83-9f20c3f51a09,ARG vs EGY,Will Argentina win in regulation (90 minutes + stoppage time)?,result,0.68,0.77,,open,,,
-2026-07-06,0dd8a375-9ce9-418d-9bde-5ff6c98a2d0a,ARG vs EGY,"Will Omar Marmoush (Egypt, #22) have 1 or more shots on target in regulation (90 minutes + stoppage time)?",player_sot,0.40,0.40,,open,,,
-2026-07-06,a515135d-dfbe-4ed0-ab38-ac3a08389f50,ARG vs EGY,"Will Julián Álvarez (Argentina, #9) score or assist a goal (excluding own goals) in regulation (90 minutes + stoppage time)?",player_ga,0.45,0.48,,open,,,
-2026-07-06,7f439545-904c-4b86-bf7b-aa35626e1ece,ARG vs EGY,Will the match have 3 or more total goals in regulation (90 minutes + stoppage time)?,total_goals,0.54,0.60,,open,,,
-2026-07-06,04df1436-d8ea-4111-a573-8f40a4ffa5e8,ARG vs EGY,Will the match be tied at halftime?,ht_tied,0.36,0.34,,open,,,
-2026-07-06,563617a7-4ee9-4506-8e16-19dbff345a3c,ARG vs EGY,Will there be 4 or more total cards shown in regulation (90 minutes + stoppage time)?,cards_count,0.31,0.28,,open,,,
-2026-07-06,3bd83287-099c-4c61-bec2-cf500f2b0cc9,ARG vs EGY,Will the first goal of the match be scored by a player other than Lionel Messi and Mohamed Salah?,unclassified,0.47,0.50,,open,,,
-2026-07-06,93cc1f4a-973b-450c-a506-894bd4062a2b,ARG vs EGY,Will both teams score in regulation (90 minutes + stoppage time)?,btts,0.43,0.44,,open,,,
-2026-07-06,596c353e-d7b0-4998-9ec6-4bb676ad523b,ARG vs EGY,Will the total number of goals in regulation (90 minutes + stoppage time) be an odd number?,goals_parity,0.47,0.50,,open,,,
-2026-07-06,b5c26cf6-8a84-4d82-b94e-620da2fda89a,ARG vs EGY,Will any player score 2 or more goals (excluding own goals) in regulation (90 minutes + stoppage time)?,any_brace,0.34,0.32,,open,,,
-2026-07-06,b6906261-0220-427c-8947-a7e08ebbd2ed,ARG vs EGY,Will Argentina have 5 or more shots on target in regulation (90 minutes + stoppage time)?,sot_count,0.36,0.35,,open,,,
-2026-07-06,ac44cb0d-cd49-4431-9286-45216bd5d730,ARG vs EGY,Will Argentina have 6 or more corner kicks in regulation (90 minutes + stoppage time)?,corners_count,0.24,0.19,,open,,,
-2026-07-06,9cdbc9a0-1298-40f1-8239-93c56f74668d,ARG vs EGY,Will a goal be scored in the first half after the first hydration break?,unclassified,0.47,0.50,,open,,,
-2026-07-06,30a7c18d-a774-4dfa-91e9-8d3ecb5a96b0,SUI vs COL,"Will Luis Díaz (Colombia, #7) score a goal (excluding own goals) in regulation (90 minutes + stoppage time)?",player_goal,0.29,0.25,,open,,,
-2026-07-06,18250163-6af7-44a9-a314-ec744a43a1d1,SUI vs COL,"Will Jhon Arias (Colombia, #11) score or assist a goal (excluding own goals) in regulation (90 minutes + stoppage time)?",player_ga,0.18,0.12,,open,,,
-2026-07-06,d38c6501-0d82-475a-a6bb-134c0ff92d84,SUI vs COL,Will Colombia advance to the quarterfinals?,advance,0.54,0.59,,open,,,
-2026-07-06,3b0cd391-4336-4692-b760-ad6d654543ca,SUI vs COL,"Will Breel Embolo (Switzerland, #7) have 1 or more shots on target in regulation (90 minutes + stoppage time)?",player_sot,0.39,0.39,,open,,,
-2026-07-06,d89c9015-a11d-4087-90fd-feafa06c2424,SUI vs COL,"Will Dan Ndoye (Switzerland, #11) score a goal (excluding own goals) in regulation (90 minutes + stoppage time)?",player_goal,0.07,0.03,,open,,,
-2026-07-06,97fa3254-9732-4843-8441-6c5792ebe837,SUI vs COL,Will Switzerland keep a clean sheet in regulation (90 minutes + stoppage time)?,clean_sheet,0.29,0.26,,open,,,
-2026-07-06,e35f4923-266f-4cc0-868b-ef43557138fe,SUI vs COL,Will the match be tied at halftime?,ht_tied,0.43,0.45,,open,,,
-2026-07-06,b10a67ee-be1a-4ab5-8e49-f1b3b6051856,SUI vs COL,Will there be 4 or more total cards shown in regulation (90 minutes + stoppage time)?,cards_count,0.26,0.22,,open,,,
-2026-07-06,43cfef4f-bc3f-40e4-beaa-3e524a97289c,SUI vs COL,Will Colombia have 5 or more corner kicks in regulation (90 minutes + stoppage time)?,corners_count,0.37,0.36,,open,,,
-2026-07-06,6471581d-fede-4ab0-af63-9a8b32ceda12,SUI vs COL,Will Switzerland have 4 or more shots on target in regulation (90 minutes + stoppage time)?,sot_count,0.58,0.65,,open,,,
-2026-07-06,a9b6b0d4-9720-4992-a432-351cc22c5a56,SUI vs COL,Will a substitute score or assist a goal (excluding own goals) in regulation (90 minutes + stoppage time)?,player_ga,0.29,0.26,,open,,,
-2026-07-06,2555a3aa-bdb2-4839-8a78-be233d778a53,SUI vs COL,Will the first goal of the match be scored in the second half of regulation (90 minutes + stoppage time)?,first_goal_h2,0.29,0.26,,open,,,
-2026-07-06,ceb3d6b2-40a3-46c8-99ed-c316e0d4f6ca,SUI vs COL,Will either team win both halves in regulation (90 minutes + stoppage time)?,unclassified,0.47,0.50,,open,,,
-2026-07-06,9a4d6ade-82ca-4198-96e0-d0533a11a11b,SUI vs COL,Will the match be decided by exactly one goal in regulation (90 minutes + stoppage time)?,margin_one,0.41,0.41,,open,,,
-2026-07-06,80a98291-a2b3-4cb4-b8e8-c7e7001679e5,SUI vs COL,Will at least one card be shown in each half of regulation (90 minutes + stoppage time)?,cards_each_half,0.44,0.46,,open,,,
-2026-07-06,85b4b0c3-68f7-4e41-a644-3f9e083564e8,FRA vs MAR,"Will Kylian Mbappé (France, #10) score a goal (excluding own goals) in regulation (90 minutes + stoppage time)?",player_goal,0.52,0.57,,open,,,
-2026-07-06,68f5d37b-92d3-4f48-a6fa-194adffe9416,FRA vs MAR,"Will Achraf Hakimi (Morocco, #2) have 1 or more shots on target in regulation (90 minutes + stoppage time)?",player_sot,0.26,0.22,,open,,,
-2026-07-06,6ffb0145-da40-482a-bf6f-9ae903f82bae,FRA vs MAR,Will France win in regulation (90 minutes + stoppage time)?,result,0.58,0.65,,open,,,
-2026-07-06,b75b77e0-adba-48fc-894e-e5a1d3e95d66,FRA vs MAR,"Will Brahim Díaz (Morocco, #10) have 1 or more shots on target in regulation (90 minutes + stoppage time)?",player_sot,0.37,0.36,,open,,,
-2026-07-06,4088fdf1-57fe-4638-b0dc-c9c35887c6ff,FRA vs MAR,"Will Ousmane Dembélé (France, #7) have 2 or more shots on target in regulation (90 minutes + stoppage time)?",player_sot,0.42,0.43,,open,,,
-2026-07-06,1a199de3-0db7-4c21-96b8-899ab3174573,FRA vs MAR,Will Morocco have 3 or more shots on target in regulation (90 minutes + stoppage time)?,sot_count,0.65,0.74,,open,,,
-2026-07-06,6c7dc83b-2812-4e55-acb7-16554367120e,FRA vs MAR,Will the match have 2 or fewer total goals in regulation (90 minutes + stoppage time)?,total_goals,0.32,0.29,,open,,,
-2026-07-06,33dab4b3-ecca-4fc4-a076-29e6187408e1,FRA vs MAR,Will there be 5 or more total cards shown in regulation (90 minutes + stoppage time)?,cards_count,0.13,0.07,,open,,,
-2026-07-06,45ee4a20-154f-49d2-8206-4c535a0c0f00,FRA vs MAR,Will the match be tied at halftime?,ht_tied,0.35,0.33,,open,,,
-2026-07-06,1e5e4ac5-175e-4ce5-bf34-82cbd820a115,FRA vs MAR,Will both halves have the same number of goals in regulation (90 minutes + stoppage time)?,halves_equal,0.26,0.21,,open,,,
-2026-07-06,ff248a95-911e-47ff-b365-57fbc303feee,FRA vs MAR,Will a penalty kick be awarded OR a red card be shown in regulation (90 minutes + stoppage time)?,pen_or_red,0.38,0.37,,open,,,
-2026-07-06,0cfec169-91a7-46e1-a9b4-32e4811e2176,FRA vs MAR,Will a substitute score or assist a goal (excluding own goals) in regulation (90 minutes + stoppage time)?,player_ga,0.37,0.36,,open,,,
-2026-07-06,155a86a0-f74c-4618-a367-cdcaa771cf1b,FRA vs MAR,Will France have 5 or more corner kicks in regulation (90 minutes + stoppage time)?,corners_count,0.48,0.51,,open,,,
-2026-07-06,41d3cdd6-4dcf-46e1-ac3f-3b5de84bd77b,FRA vs MAR,Will a goal be scored after the second hydration break in regulation (90 minutes + stoppage time)?,unclassified,0.47,0.50,,open,,,
-2026-07-06,4da34a0c-37ec-4b08-8776-9d2ec5ac4e06,FRA vs MAR,Will a card be shown during first- or second-half stoppage time in regulation?,unclassified,0.47,0.50,,open,,,
-2026-07-06,22aafdae-57b1-41f8-a278-18901aed0460,NOR vs ENG,"Will Erling Haaland (Norway, #9) score a goal (excluding own goals) in regulation (90 minutes + stoppage time)?",player_goal,0.39,0.39,,open,,,
-2026-07-06,23d4a4a6-66d9-465e-a1de-75b5ebf7212c,NOR vs ENG,"Will Harry Kane (England, #9) have 2 or more shots on target in regulation (90 minutes + stoppage time)?",player_sot,0.44,0.46,,open,,,
-2026-07-06,fe6d89f4-eb39-4d4a-945a-3a1d2638c075,NOR vs ENG,Will England win in regulation (90 minutes + stoppage time)?,result,0.48,0.52,,open,,,
-2026-07-06,d1ca444f-aec1-4132-bb31-8c7636878361,NOR vs ENG,"Will Jude Bellingham (England, #10) have 2 or more shots on target in regulation (90 minutes + stoppage time)?",player_sot,0.22,0.17,,open,,,
-2026-07-06,b3d5e9ea-8467-4b3d-ac9f-65eaa4c86359,NOR vs ENG,Will the match have 3 or more total goals in regulation (90 minutes + stoppage time)?,total_goals,0.53,0.58,,open,,,
-2026-07-06,5398817e-81c6-47f8-9c46-52f8d0552fed,NOR vs ENG,Will the match be tied at halftime?,ht_tied,0.39,0.39,,open,,,
-2026-07-06,1c591c57-d961-4f5f-bbb0-c821e1fb4906,NOR vs ENG,Will both teams score in regulation (90 minutes + stoppage time)?,btts,0.53,0.58,,open,,,
-2026-07-06,bd04d7a7-4b2c-4fc0-9ed0-139647ad1ab2,NOR vs ENG,Will England have 6 or more corner kicks in regulation (90 minutes + stoppage time)?,corners_count,0.39,0.38,,open,,,
-2026-07-06,8af63054-57ad-4c54-b587-31a0c4cddc52,NOR vs ENG,Will Norway have 4 or more corner kicks in regulation (90 minutes + stoppage time)?,corners_count,0.64,0.73,,open,,,
-2026-07-06,0c5e7d07-c407-4760-8e24-4c3b81b1c996,NOR vs ENG,Will a substitute score or assist a goal (excluding own goals) in regulation (90 minutes + stoppage time)?,player_ga,0.33,0.31,,open,,,
-2026-07-06,0d00bdb2-cc0c-4bea-a333-cd09f4566173,NOR vs ENG,Will a penalty kick be awarded OR a red card be shown in regulation (90 minutes + stoppage time)?,pen_or_red,0.38,0.37,,open,,,
-2026-07-06,697c57e1-c430-4840-9275-62e3e24659aa,NOR vs ENG,Will at least one card be shown in each half of regulation (90 minutes + stoppage time)?,cards_each_half,0.42,0.43,,open,,,
-2026-07-06,c5de9cb6-90e1-47b3-b86e-7662fb0a9cfe,NOR vs ENG,Will there be 24 or more total shots (on and off target) in regulation (90 minutes + stoppage time)?,shots_count,0.55,0.61,,open,,,
-2026-07-06,19ddf7eb-ae72-43d6-80ea-90c124d5a2b9,NOR vs ENG,Will the second half produce more goals than the first half in regulation (90 minutes + stoppage time)?,h2_gt_h1,0.44,0.46,,open,,,
-2026-07-06,ff923dde-c7d4-4d58-b783-02eb30a7138e,NOR vs ENG,Will England have more corner kicks AND more total shots than Norway in regulation (90 minutes + stoppage time)?,corners_h2h,0.43,0.44,,open,,,
+2026-07-07,8654f9ff-ae1c-44e6-ade5-50e1fcbe1b1e,ARG vs EGY,"Will Lionel Messi (Argentina, #10) score a goal (excluding own goals) in regulation (90 minutes + stoppage time)?",player_goal,0.52,0.65,0.52,settled,1,0.2304,0.2304
+2026-07-07,3179e82a-8ed9-4eb8-bc0d-374b17920cc5,ARG vs EGY,"Will Mohamed Salah (Egypt, #10) score a goal (excluding own goals) in regulation (90 minutes + stoppage time)?",player_goal,0.24,0.19,,settled,0,0.0576,
+2026-07-07,8d30312f-30fc-4a7f-8f83-9f20c3f51a09,ARG vs EGY,Will Argentina win in regulation (90 minutes + stoppage time)?,result,0.58,0.78,0.52,settled,1,0.1764,0.2304
+2026-07-07,0dd8a375-9ce9-418d-9bde-5ff6c98a2d0a,ARG vs EGY,"Will Omar Marmoush (Egypt, #22) have 1 or more shots on target in regulation (90 minutes + stoppage time)?",player_sot,0.20,0.14,,settled,0,0.0400,
+2026-07-07,a515135d-dfbe-4ed0-ab38-ac3a08389f50,ARG vs EGY,"Will Julián Álvarez (Argentina, #9) score or assist a goal (excluding own goals) in regulation (90 minutes + stoppage time)?",player_ga,0.46,0.48,,settled,0,0.2116,
+2026-07-07,7f439545-904c-4b86-bf7b-aa35626e1ece,ARG vs EGY,Will the match have 3 or more total goals in regulation (90 minutes + stoppage time)?,total_goals,0.53,0.59,,settled,1,0.2209,
+2026-07-07,04df1436-d8ea-4111-a573-8f40a4ffa5e8,ARG vs EGY,Will the match be tied at halftime?,ht_tied,0.36,0.34,,settled,0,0.1296,
+2026-07-07,563617a7-4ee9-4506-8e16-19dbff345a3c,ARG vs EGY,Will there be 4 or more total cards shown in regulation (90 minutes + stoppage time)?,cards_count,0.31,0.28,,settled,0,0.0961,
+2026-07-07,3bd83287-099c-4c61-bec2-cf500f2b0cc9,ARG vs EGY,Will the first goal of the match be scored by a player other than Lionel Messi and Mohamed Salah?,unclassified,0.48,0.50,0.52,settled,1,0.2704,0.2304
+2026-07-07,93cc1f4a-973b-450c-a506-894bd4062a2b,ARG vs EGY,Will both teams score in regulation (90 minutes + stoppage time)?,btts,0.41,0.41,,settled,1,0.3481,
+2026-07-07,596c353e-d7b0-4998-9ec6-4bb676ad523b,ARG vs EGY,Will the total number of goals in regulation (90 minutes + stoppage time) be an odd number?,goals_parity,0.48,0.50,0.52,settled,1,0.2704,0.2304
+2026-07-07,b5c26cf6-8a84-4d82-b94e-620da2fda89a,ARG vs EGY,Will any player score 2 or more goals (excluding own goals) in regulation (90 minutes + stoppage time)?,any_brace,0.39,0.32,0.48,settled,0,0.1521,0.2304
+2026-07-07,b6906261-0220-427c-8947-a7e08ebbd2ed,ARG vs EGY,Will Argentina have 5 or more shots on target in regulation (90 minutes + stoppage time)?,sot_count,0.38,0.35,0.52,settled,1,0.3844,0.2304
+2026-07-07,ac44cb0d-cd49-4431-9286-45216bd5d730,ARG vs EGY,Will Argentina have 6 or more corner kicks in regulation (90 minutes + stoppage time)?,corners_count,0.35,0.19,0.52,settled,1,0.4225,0.2304
+2026-07-07,9cdbc9a0-1298-40f1-8239-93c56f74668d,ARG vs EGY,Will a goal be scored in the first half after the first hydration break?,unclassified,0.46,0.50,0.48,settled,0,0.2116,0.2304
+2026-07-07,30a7c18d-a774-4dfa-91e9-8d3ecb5a96b0,SUI vs COL,"Will Luis Díaz (Colombia, #7) score a goal (excluding own goals) in regulation (90 minutes + stoppage time)?",player_goal,0.28,0.24,,settled,0,0.0784,
+2026-07-07,18250163-6af7-44a9-a314-ec744a43a1d1,SUI vs COL,"Will Jhon Arias (Colombia, #11) score or assist a goal (excluding own goals) in regulation (90 minutes + stoppage time)?",player_ga,0.39,0.12,0.48,settled,0,0.1521,0.2304
+2026-07-07,d38c6501-0d82-475a-a6bb-134c0ff92d84,SUI vs COL,Will Colombia advance to the quarterfinals?,advance,0.54,0.60,0.52,settled,0,0.2916,0.2704
+2026-07-07,3b0cd391-4336-4692-b760-ad6d654543ca,SUI vs COL,"Will Breel Embolo (Switzerland, #7) have 1 or more shots on target in regulation (90 minutes + stoppage time)?",player_sot,0.46,0.39,0.52,settled,0,0.2116,0.2704
+2026-07-07,d89c9015-a11d-4087-90fd-feafa06c2424,SUI vs COL,"Will Dan Ndoye (Switzerland, #11) score a goal (excluding own goals) in regulation (90 minutes + stoppage time)?",player_goal,0.31,0.03,0.48,settled,0,0.0961,0.2304
+2026-07-07,97fa3254-9732-4843-8441-6c5792ebe837,SUI vs COL,Will Switzerland keep a clean sheet in regulation (90 minutes + stoppage time)?,clean_sheet,0.35,0.27,0.48,settled,1,0.4225,0.2704
+2026-07-07,e35f4923-266f-4cc0-868b-ef43557138fe,SUI vs COL,Will the match be tied at halftime?,ht_tied,0.45,0.46,,settled,1,0.3025,
+2026-07-07,b10a67ee-be1a-4ab5-8e49-f1b3b6051856,SUI vs COL,Will there be 4 or more total cards shown in regulation (90 minutes + stoppage time)?,cards_count,0.27,0.22,,settled,0,0.0729,
+2026-07-07,43cfef4f-bc3f-40e4-beaa-3e524a97289c,SUI vs COL,Will Colombia have 5 or more corner kicks in regulation (90 minutes + stoppage time)?,corners_count,0.42,0.36,0.52,settled,0,0.1764,0.2704
+2026-07-07,6471581d-fede-4ab0-af63-9a8b32ceda12,SUI vs COL,Will Switzerland have 4 or more shots on target in regulation (90 minutes + stoppage time)?,sot_count,0.55,0.65,0.52,settled,0,0.3025,0.2704
+2026-07-07,a9b6b0d4-9720-4992-a432-351cc22c5a56,SUI vs COL,Will a substitute score or assist a goal (excluding own goals) in regulation (90 minutes + stoppage time)?,player_ga,0.43,0.25,0.52,settled,0,0.1849,0.2704
+2026-07-07,2555a3aa-bdb2-4839-8a78-be233d778a53,SUI vs COL,Will the first goal of the match be scored in the second half of regulation (90 minutes + stoppage time)?,first_goal_h2,0.30,0.26,,settled,0,0.0900,
+2026-07-07,ceb3d6b2-40a3-46c8-99ed-c316e0d4f6ca,SUI vs COL,Will either team win both halves in regulation (90 minutes + stoppage time)?,unclassified,0.47,0.50,,settled,0,0.2209,
+2026-07-07,9a4d6ade-82ca-4198-96e0-d0533a11a11b,SUI vs COL,Will the match be decided by exactly one goal in regulation (90 minutes + stoppage time)?,margin_one,0.41,0.42,,settled,0,0.1681,
+2026-07-07,80a98291-a2b3-4cb4-b8e8-c7e7001679e5,SUI vs COL,Will at least one card be shown in each half of regulation (90 minutes + stoppage time)?,cards_each_half,0.45,0.46,,settled,0,0.2025,
+2026-07-09,85b4b0c3-68f7-4e41-a644-3f9e083564e8,FRA vs MAR,"Will Kylian Mbappé (France, #10) score a goal (excluding own goals) in regulation (90 minutes + stoppage time)?",player_goal,0.52,0.57,,settled,1,0.2304,
+2026-07-09,68f5d37b-92d3-4f48-a6fa-194adffe9416,FRA vs MAR,"Will Achraf Hakimi (Morocco, #2) have 1 or more shots on target in regulation (90 minutes + stoppage time)?",player_sot,0.26,0.22,,settled,0,0.0676,
+2026-07-09,6ffb0145-da40-482a-bf6f-9ae903f82bae,FRA vs MAR,Will France win in regulation (90 minutes + stoppage time)?,result,0.58,0.65,,settled,1,0.1764,
+2026-07-09,b75b77e0-adba-48fc-894e-e5a1d3e95d66,FRA vs MAR,"Will Brahim Díaz (Morocco, #10) have 1 or more shots on target in regulation (90 minutes + stoppage time)?",player_sot,0.37,0.36,,settled,0,0.1369,
+2026-07-09,4088fdf1-57fe-4638-b0dc-c9c35887c6ff,FRA vs MAR,"Will Ousmane Dembélé (France, #7) have 2 or more shots on target in regulation (90 minutes + stoppage time)?",player_sot,0.42,0.43,,settled,0,0.1764,
+2026-07-09,1a199de3-0db7-4c21-96b8-899ab3174573,FRA vs MAR,Will Morocco have 3 or more shots on target in regulation (90 minutes + stoppage time)?,sot_count,0.65,0.74,,settled,0,0.4225,
+2026-07-09,6c7dc83b-2812-4e55-acb7-16554367120e,FRA vs MAR,Will the match have 2 or fewer total goals in regulation (90 minutes + stoppage time)?,total_goals,0.32,0.29,,settled,1,0.4624,
+2026-07-09,33dab4b3-ecca-4fc4-a076-29e6187408e1,FRA vs MAR,Will there be 5 or more total cards shown in regulation (90 minutes + stoppage time)?,cards_count,0.13,0.08,,settled,0,0.0169,
+2026-07-09,45ee4a20-154f-49d2-8206-4c535a0c0f00,FRA vs MAR,Will the match be tied at halftime?,ht_tied,0.35,0.33,,settled,1,0.4225,
+2026-07-09,1e5e4ac5-175e-4ce5-bf34-82cbd820a115,FRA vs MAR,Will both halves have the same number of goals in regulation (90 minutes + stoppage time)?,halves_equal,0.26,0.21,,settled,0,0.0676,
+2026-07-09,ff248a95-911e-47ff-b365-57fbc303feee,FRA vs MAR,Will a penalty kick be awarded OR a red card be shown in regulation (90 minutes + stoppage time)?,pen_or_red,0.37,0.37,,settled,1,0.3969,
+2026-07-09,0cfec169-91a7-46e1-a9b4-32e4811e2176,FRA vs MAR,Will a substitute score or assist a goal (excluding own goals) in regulation (90 minutes + stoppage time)?,player_ga,0.37,0.36,,settled,0,0.1369,
+2026-07-09,155a86a0-f74c-4618-a367-cdcaa771cf1b,FRA vs MAR,Will France have 5 or more corner kicks in regulation (90 minutes + stoppage time)?,corners_count,0.48,0.51,,settled,1,0.2704,
+2026-07-09,41d3cdd6-4dcf-46e1-ac3f-3b5de84bd77b,FRA vs MAR,Will a goal be scored after the second hydration break in regulation (90 minutes + stoppage time)?,unclassified,0.47,0.50,,settled,0,0.2209,
+2026-07-09,4da34a0c-37ec-4b08-8776-9d2ec5ac4e06,FRA vs MAR,Will a card be shown during first- or second-half stoppage time in regulation?,unclassified,0.47,0.50,,settled,0,0.2209,
+2026-07-11,22aafdae-57b1-41f8-a278-18901aed0460,NOR vs ENG,"Will Erling Haaland (Norway, #9) score a goal (excluding own goals) in regulation (90 minutes + stoppage time)?",player_goal,0.45,0.40,0.55,settled,0,0.2025,0.3025
+2026-07-11,23d4a4a6-66d9-465e-a1de-75b5ebf7212c,NOR vs ENG,"Will Harry Kane (England, #9) have 2 or more shots on target in regulation (90 minutes + stoppage time)?",player_sot,0.48,0.46,0.55,settled,0,0.2304,0.3025
+2026-07-11,fe6d89f4-eb39-4d4a-945a-3a1d2638c075,NOR vs ENG,Will England win in regulation (90 minutes + stoppage time)?,result,0.50,0.54,0.52,settled,0,0.2500,0.2704
+2026-07-11,d1ca444f-aec1-4132-bb31-8c7636878361,NOR vs ENG,"Will Jude Bellingham (England, #10) have 2 or more shots on target in regulation (90 minutes + stoppage time)?",player_sot,0.34,0.17,0.42,settled,0,0.1156,0.1764
+2026-07-11,b3d5e9ea-8467-4b3d-ac9f-65eaa4c86359,NOR vs ENG,Will the match have 3 or more total goals in regulation (90 minutes + stoppage time)?,total_goals,0.54,0.62,0.58,settled,0,0.2916,0.3364
+2026-07-11,5398817e-81c6-47f8-9c46-52f8d0552fed,NOR vs ENG,Will the match be tied at halftime?,ht_tied,0.39,0.37,0.44,settled,1,0.3721,0.3136
+2026-07-11,1c591c57-d961-4f5f-bbb0-c821e1fb4906,NOR vs ENG,Will both teams score in regulation (90 minutes + stoppage time)?,btts,0.56,0.61,0.63,settled,1,0.1936,0.1369
+2026-07-11,bd04d7a7-4b2c-4fc0-9ed0-139647ad1ab2,NOR vs ENG,Will England have 6 or more corner kicks in regulation (90 minutes + stoppage time)?,corners_count,0.42,0.38,0.51,settled,0,0.1764,0.2601
+2026-07-11,8af63054-57ad-4c54-b587-31a0c4cddc52,NOR vs ENG,Will Norway have 4 or more corner kicks in regulation (90 minutes + stoppage time)?,corners_count,0.59,0.73,0.56,settled,1,0.1681,0.1936
+2026-07-11,0c5e7d07-c407-4760-8e24-4c3b81b1c996,NOR vs ENG,Will a substitute score or assist a goal (excluding own goals) in regulation (90 minutes + stoppage time)?,player_ga,0.38,0.32,0.39,settled,0,0.1444,0.1521
+2026-07-11,0d00bdb2-cc0c-4bea-a333-cd09f4566173,NOR vs ENG,Will a penalty kick be awarded OR a red card be shown in regulation (90 minutes + stoppage time)?,pen_or_red,0.37,0.37,0.35,settled,0,0.1369,0.1225
+2026-07-11,697c57e1-c430-4840-9275-62e3e24659aa,NOR vs ENG,Will at least one card be shown in each half of regulation (90 minutes + stoppage time)?,cards_each_half,0.44,0.43,0.51,settled,0,0.1936,0.2601
+2026-07-11,c5de9cb6-90e1-47b3-b86e-7662fb0a9cfe,NOR vs ENG,Will there be 24 or more total shots (on and off target) in regulation (90 minutes + stoppage time)?,shots_count,0.53,0.61,0.56,settled,0,0.2809,0.3136
+2026-07-11,19ddf7eb-ae72-43d6-80ea-90c124d5a2b9,NOR vs ENG,Will the second half produce more goals than the first half in regulation (90 minutes + stoppage time)?,h2_gt_h1,0.46,0.47,0.53,settled,0,0.2116,0.2809
+2026-07-11,ff923dde-c7d4-4d58-b783-02eb30a7138e,NOR vs ENG,Will England have more corner kicks AND more total shots than Norway in regulation (90 minutes + stoppage time)?,corners_h2h,0.46,0.44,0.53,settled,0,0.2116,0.2809
+2026-07-10,00d625f6-1be3-419d-907c-204920399eeb,ESP vs BEL,Will Spain advance to the semifinals?,advance,0.65,0.77,0.52,settled,1,0.1225,0.2304
+2026-07-10,7dd8a63b-88ca-473d-a94d-939fadcd1de8,ESP vs BEL,Will the match be tied at halftime?,ht_tied,0.35,0.33,,settled,1,0.4225,
+2026-07-10,c10a88a6-f915-44e7-a7cd-8cf17d2a2a26,ESP vs BEL,"Will Belgium hold a lead at any point in regulation (90 minutes + stoppage time, excluding penalty shootout)?",et_penalties,0.28,0.08,0.49,settled,0,0.0784,0.2401
+2026-07-10,bf062c09-af08-4f13-8b33-69a009048dbe,ESP vs BEL,Will either team make a substitution at halftime?,unclassified,0.46,0.50,0.49,settled,0,0.2116,0.2401
+2026-07-10,282943c0-e33e-4914-80f1-7934fbd0e095,ESP vs BEL,Will a goal be scored before the first hydration break?,unclassified,0.47,0.50,0.51,settled,0,0.2209,0.2601
+2026-07-10,459e24e0-8c82-40a5-850b-3f8b1d5bf559,ESP vs BEL,Will a goal be scored after the second hydration break but before the end of regulation?,unclassified,0.47,0.50,0.51,settled,1,0.2809,0.2401
+2026-07-10,52cdaaf7-cdef-4784-a488-7cbf7d32eb45,ESP vs BEL,Will both teams score in regulation (90 minutes + stoppage time)?,btts,0.55,0.65,0.51,settled,1,0.2025,0.2401
+2026-07-10,48c69f61-3761-4cb9-aa73-602c4f238576,ESP vs BEL,"Will Lamine Yamal (Spain, #19) score or assist a goal (excluding own goals) in regulation (90 minutes + stoppage time)?",player_ga,0.50,0.62,0.51,open,,,
+2026-07-10,fa70ca3e-68b4-4985-bacf-4b862bd2ca97,ESP vs BEL,"Will Kevin De Bruyne (Belgium, #7) have 1 or more shots on target in regulation (90 minutes + stoppage time)?",player_sot,0.45,0.39,0.51,settled,1,0.3025,0.2401
+2026-07-10,fe437409-8270-4c4b-be65-329d68a43da4,ESP vs BEL,"Will Romelu Lukaku (Belgium, #9) have 1 or more shots on target in regulation (90 minutes + stoppage time)?",player_sot,0.38,0.10,0.51,settled,0,0.1444,0.2601
+2026-07-10,4efded96-ea08-4bbd-bcf6-558547a90627,ESP vs BEL,Will Spain have 5 or more shots on target in regulation (90 minutes + stoppage time)?,sot_count,0.42,0.33,0.51,settled,1,0.3364,0.2401
+2026-07-10,5999bdbf-34d8-4f2c-a100-3dbd879867ff,ESP vs BEL,Will Belgium have 3 or more shots on target in regulation (90 minutes + stoppage time)?,sot_count,0.58,0.82,0.51,settled,0,0.3364,0.2601
+2026-07-10,7d855e3c-44ca-4134-95f8-7d9f542a35e4,ESP vs BEL,Will Spain have 6 or more corner kicks in regulation (90 minutes + stoppage time)?,corners_count,0.40,0.29,0.51,settled,0,0.1600,0.2601
+2026-07-10,7e65476b-18c5-4c20-91d9-a746b6598dd3,ESP vs BEL,Will there be 4 or more total cards in regulation (90 minutes + stoppage time)?,cards_count,0.36,0.14,0.49,settled,1,0.4096,0.2601
+2026-07-10,666b76a3-006b-4f12-a529-1d2b7242a71f,ESP vs BEL,Will a penalty kick be awarded OR a red card be shown in regulation (90 minutes + stoppage time)?,pen_or_red,0.40,0.37,0.51,settled,0,0.1600,0.2601
+2026-07-11,258494ea-c0fe-415c-be96-f1a82847e532,ARG vs SUI,Will Argentina advance to the semifinals?,advance,0.64,0.76,0.51,settled,1,0.1296,0.2401
+2026-07-11,8f6b3538-18d7-493e-ba8b-034eaf919372,ARG vs SUI,Will the match be 0-0 at halftime?,unclassified,0.46,0.50,0.49,settled,0,0.2116,0.2401
+2026-07-11,dcfe7dba-b40c-4083-93c5-a347d5b55ee9,ARG vs SUI,"Will Switzerland hold a lead at any point in regulation (90 minutes + stoppage time, excluding penalty shootout)?",et_penalties,0.29,0.09,0.51,settled,0,0.0841,0.2601
+2026-07-11,a474e3f2-e7d8-4b2f-9227-1b8c10ce2986,ARG vs SUI,Will the match have 2 or fewer total goals in regulation (90 minutes + stoppage time)?,total_goals,0.42,0.36,0.49,settled,1,0.3364,0.2601
+2026-07-11,0f541af6-eb8e-4f9c-bd80-2fa54dfa9c04,ARG vs SUI,Will a goal be scored after the second hydration break but before the end of regulation?,unclassified,0.47,0.50,0.51,settled,0,0.2209,0.2601
+2026-07-11,a6327b4d-9afe-49c4-9904-2b78b5eed5be,ARG vs SUI,Will Switzerland have 3 or more shots on target in regulation (90 minutes + stoppage time)?,sot_count,0.52,0.79,0.51,settled,1,0.2304,0.2401
+2026-07-11,ff884e2a-a5ac-40c6-a052-95ef264e0f72,ARG vs SUI,Will a substitute score or assist a goal (excluding own goals) in regulation (90 minutes + stoppage time)?,player_ga,0.44,0.33,0.51,settled,0,0.1936,0.2601
+2026-07-11,9b7aaf11-e3cd-4caf-a86f-e471b765b456,ARG vs SUI,"Will Lionel Messi (Argentina, #10) score a goal (excluding own goals) in regulation (90 minutes + stoppage time)?",player_goal,0.52,0.61,0.51,settled,0,0.2704,0.2601
+2026-07-11,2e31f35c-535f-4586-9517-22d6845f4259,ARG vs SUI,"Will Julián Álvarez (Argentina, #9) score or assist a goal (excluding own goals) in regulation (90 minutes + stoppage time)?",player_ga,0.46,0.44,0.51,settled,0,0.2116,0.2601
+2026-07-11,df06e360-cc08-4da8-bce6-c72bfbe9b891,ARG vs SUI,"Will Breel Embolo (Switzerland, #7) have 1 or more shots on target in regulation (90 minutes + stoppage time)?",player_sot,0.43,0.37,0.51,settled,1,0.3249,0.2401
+2026-07-11,2fec1bd4-3321-4a64-9a20-bad1222f1143,ARG vs SUI,Will Switzerland have 4 or more corner kicks in regulation (90 minutes + stoppage time)?,corners_count,0.57,0.69,0.49,settled,0,0.3249,0.2401
+2026-07-11,6fff5347-5a05-4112-a823-d6a72872755c,ARG vs SUI,Will Argentina have 5 or more shots on target in regulation (90 minutes + stoppage time)?,sot_count,0.45,0.37,0.51,settled,0,0.2025,0.2601
+2026-07-11,b2c0044a-5688-4b54-8ce6-7949fd543693,ARG vs SUI,Will Argentina have 7 or more corner kicks in regulation (90 minutes + stoppage time)?,corners_count,0.24,0.09,0.51,settled,0,0.0576,0.2601
+2026-07-11,8419869a-3b74-43a2-8c5d-65a9d045d088,ARG vs SUI,Will there be 4 or more total cards in regulation (90 minutes + stoppage time)?,cards_count,0.38,0.16,0.51,settled,0,0.1444,0.2601
+2026-07-11,ed6e3f2c-1b94-4a5e-82a2-9e62527c16cd,ARG vs SUI,Will a penalty kick be awarded OR a red card be shown in regulation (90 minutes + stoppage time)?,pen_or_red,0.39,0.37,0.51,settled,1,0.3721,0.2401
+2026-07-14,9bd5b987-8139-4810-911a-74f99e08ff40,FRA vs ESP,Will there be 4 or more offsides (both teams combined) in regulation (90 minutes + stoppage time)?,offsides_count,0.14,0.03,0.50,settled,1,0.7396,0.2500
+2026-07-14,e1628e4c-88be-49eb-89d8-d4458963bdec,FRA vs ESP,Will there be 4 or more total cards in regulation (90 minutes + stoppage time)?,cards_count,0.34,0.18,0.43,settled,0,0.1156,0.1849
+2026-07-14,dd629f5a-3c33-4d82-8182-f813849181e2,FRA vs ESP,"Will Lamine Yamal (Spain, #19) score or assist a goal (excluding own goals) in regulation (90 minutes + stoppage time)?",player_ga,0.39,0.33,0.42,settled,0,0.1521,0.1764
+2026-07-14,5fcd5ede-f8e5-4f09-be7f-dd1946fad05f,FRA vs ESP,Will the referee conduct an on-field review at the pitchside VAR monitor at any point in regulation (90 minutes + stoppage time) or extra time? Reviews during the penalty shootout do not count.,et_extra_time,0.36,0.31,0.42,settled,1,0.4096,0.3364
+2026-07-14,1a7ec330-f24d-4dd2-8b12-704faf8a5b2a,FRA vs ESP,Will the match have 3 or more total goals in regulation (90 minutes + stoppage time)?,total_goals,0.43,0.32,0.53,settled,0,0.1849,0.2809
+2026-07-14,f8ee9e26-2cdd-4251-a504-a0d8948ea1e6,FRA vs ESP,Will the match be tied at the end of regulation (90 minutes + stoppage time) and go to extra time?,et_extra_time,0.34,0.31,0.34,settled,0,0.1156,0.1156
+2026-07-14,bf9f1eee-9c5b-4b64-8b96-4cb1e7144013,FRA vs ESP,Will a goal be scored before the first hydration break?,unclassified,0.43,0.50,0.38,settled,1,0.3249,0.3844
+2026-07-14,2976d6ff-456c-4b9b-aed1-e92eba8f005d,FRA vs ESP,"Will the first goal of the match (including extra time, excluding penalty shootout) be scored by a player wearing a single-digit shirt number (1-9)? Resolves No if the score is 0-0 after extra time.",et_penalties,0.26,0.14,0.35,settled,0,0.0676,0.1225
+2026-07-14,3d756b04-93a9-4a0b-8e48-af337ff03abf,FRA vs ESP,Will Spain advance to the final?,advance,0.46,0.50,0.43,settled,1,0.2916,0.3249
+2026-07-14,8c7fab96-b9a1-4478-85fd-8ecb7662ef44,FRA vs ESP,"Will Kylian Mbappé (France, #10) score a goal (excluding own goals) in regulation (90 minutes + stoppage time)?",player_goal,0.38,0.29,0.52,settled,0,0.1444,0.2704
+2026-07-14,8f2cf309-769f-455e-ab52-63f1b439965d,FRA vs ESP,Will a goal be scored after the first hydration break but before the second hydration break?,unclassified,0.50,0.50,0.61,settled,1,0.2500,0.1521
+2026-07-14,94cd6f5b-bd8a-4a30-a79a-934ddac47c5f,FRA vs ESP,Will Spain have 5 or more shots on target in regulation (90 minutes + stoppage time)?,sot_count,0.44,0.36,0.50,settled,0,0.1936,0.2500
+2026-07-14,031279f8-c097-449a-a533-5b905abd9e25,FRA vs ESP,Will both teams score in regulation (90 minutes + stoppage time)?,btts,0.43,0.40,0.59,settled,0,0.1849,0.3481
+2026-07-14,de5277f7-2368-4ba5-ba24-84d1e69cb479,FRA vs ESP,"Will Spain make the first substitution of the match in regulation (90 minutes + stoppage time)? If both teams substitute simultaneously, resolves by whichever outgoing player exits the field first.",unclassified,0.48,0.50,0.54,settled,0,0.2304,0.2916
+2026-07-14,932222d6-7053-4a8c-a07b-e2e89553293c,FRA vs ESP,Will France have 4 or more shots on target in regulation (90 minutes + stoppage time)?,sot_count,0.59,0.67,0.66,settled,0,0.3481,0.4356
+2026-07-15,8ad3aaf1-991c-4399-81e0-0aae1d8f47e7,ENG vs ARG,Will there be 8 or more total shots on target (both teams combined) in regulation (90 minutes + stoppage time)?,sot_count,0.35,0.03,0.52,settled,0,0.1225,0.2704
+2026-07-15,4bb7166a-6583-449d-8a34-6fa25133c208,ENG vs ARG,Will a goal be scored during first- or second-half stoppage time in regulation?,unclassified,0.47,0.50,0.52,settled,1,0.2809,0.2304
+2026-07-15,6bd9655c-a7d0-4ddd-ab7f-0b4e6063a232,ENG vs ARG,"Will Julián Álvarez (Argentina, #9) have 1 or more shots on target in regulation (90 minutes + stoppage time)?",player_sot,0.47,0.51,,settled,1,0.2809,
+2026-07-15,f688b759-9858-4aed-917b-41dbbeb37bc3,ENG vs ARG,Will England advance to the final?,advance,0.43,0.45,0.51,settled,0,0.1849,0.2601
+2026-07-15,f1215e47-0655-4c0d-abf8-1f13c2291cd5,ENG vs ARG,Will a penalty kick be awarded in regulation (90 minutes + stoppage time)?,penalty,0.39,0.33,0.49,settled,0,0.1521,0.2401
+2026-07-15,63a39a07-a029-4401-a95f-8d242df12564,ENG vs ARG,"Will Lionel Messi (Argentina, #10) score a goal (excluding own goals) in regulation (90 minutes + stoppage time)?",player_goal,0.42,0.40,0.51,settled,0,0.1764,0.2601
+2026-07-15,126e1f9f-6bd8-4360-a4b8-f03ef26c326e,ENG vs ARG,Will at least one goal be scored in each half of regulation (90 minutes + stoppage time)?,goals_each_half,0.45,0.46,0.51,settled,0,0.2025,0.2601
+2026-07-15,c88de455-c7c2-4bb6-9174-fa8b2481bce7,ENG vs ARG,"Will Jude Bellingham (England, #10) score or assist a goal (excluding own goals) in regulation (90 minutes + stoppage time)?",player_ga,0.43,0.33,0.51,settled,0,0.1849,0.2601
+2026-07-15,9abc4aca-539d-452f-88b1-415d6cb78ab4,ENG vs ARG,Will both teams receive at least one card in regulation (90 minutes + stoppage time)?,cards_count,0.46,0.49,,settled,1,0.2916,
+2026-07-15,6d3646a9-614f-4b87-8599-67f9fc63016f,ENG vs ARG,Will Argentina have more corner kicks than England in regulation (90 minutes + stoppage time)?,corners_h2h,0.31,0.29,,settled,1,0.4761,
+2026-07-15,22c865f4-44a5-4ada-aa35-e849e11f610c,ENG vs ARG,"Will a card be shown before the first goal of the match in regulation (90 minutes + stoppage time)? If neither a card nor a goal occurs, resolves No.",unclassified,0.46,0.50,,settled,1,0.2916,
+2026-07-15,cc78d7c9-adbd-42e5-8b5e-2acdbeae2c90,ENG vs ARG,"Will Harry Kane (England, #9) score a goal (excluding own goals) in regulation (90 minutes + stoppage time)?",player_goal,0.43,0.45,,settled,0,0.1849,
+2026-07-15,09f79851-b8b2-4c68-bb69-ddf47a7d78e4,ENG vs ARG,Will there be 10 or more total corner kicks (both teams combined) in regulation (90 minutes + stoppage time)?,corners_count,0.03,0.03,,settled,0,0.0009,
+2026-07-15,ab8abad4-f095-46db-a639-20d7c2f7ef82,ENG vs ARG,Will England lead at halftime?,unclassified,0.46,0.50,,settled,0,0.2116,
+2026-07-15,6d7f5be4-a974-4cb4-bfe3-cdf3fbf7d332,ENG vs ARG,Will Argentina score 2 or more goals in regulation (90 minutes + stoppage time)?,team_goals,0.35,0.34,,settled,1,0.4225,
+2026-07-18,853c4ebf-8f09-4685-9e0c-4e5bc2c4fe6f,FRA vs ENG,Will there be 9 or more total corner kicks (both teams combined) in regulation (90 minutes + stoppage time)?,corners_count,0.21,0.03,0.49,settled,0,0.0441,0.2401
+2026-07-18,f39897c3-9325-4025-94e7-b8af9d036343,FRA vs ENG,"Will Harry Kane (England, #9) score a goal (excluding own goals) in regulation (90 minutes + stoppage time)?",player_goal,0.31,0.18,0.51,settled,0,0.0961,0.2601
+2026-07-18,efde60ba-3289-43ba-8e8c-064aabecaf55,FRA vs ENG,"Will Kylian Mbappé (France, #10) score a goal (excluding own goals) in regulation (90 minutes + stoppage time)?",player_goal,0.44,0.44,0.52,settled,1,0.3136,0.2304
+2026-07-18,7fd0a148-7489-452e-8cb5-a6dbb3cdb69b,FRA vs ENG,Will each team record 4 or more shots on target in regulation (90 minutes + stoppage time)?,player_sot,0.32,0.03,0.52,settled,1,0.4624,0.2304
+2026-07-18,049434b1-8ad5-4051-bfdb-49cea2889e9e,FRA vs ENG,Will France win the third-place match (Bronze Final)?,result,0.46,0.49,,settled,0,0.2116,
+2026-07-18,04c41292-4aff-4947-a150-7eceb101d276,FRA vs ENG,Will both teams score in regulation (90 minutes + stoppage time)?,btts,0.51,0.57,0.52,settled,1,0.2401,0.2304
+2026-07-18,dfd2d152-cbb8-4b99-969f-510f1bde09d5,FRA vs ENG,Will the second half produce more goals than the first half in regulation (90 minutes + stoppage time)?,h2_gt_h1,0.43,0.46,,settled,1,0.3249,
+2026-07-18,3b2302d4-bb96-42d1-a86c-d5fffb12c84e,FRA vs ENG,"Will Ousmane Dembélé (France, #7) score or assist a goal (excluding own goals) in regulation (90 minutes + stoppage time)?",player_ga,0.39,0.23,0.52,settled,1,0.3721,0.2304
+2026-07-18,fcde9802-5d19-4530-8377-f62b274bfb13,FRA vs ENG,Will any player score 2 or more goals (excluding own goals) in regulation (90 minutes + stoppage time)?,any_brace,0.38,0.31,0.49,settled,1,0.3844,0.2601
+2026-07-18,47a640db-cb93-4a07-82a3-f73a7a1148df,FRA vs ENG,Will the match have 4 or more total goals in regulation (90 minutes + stoppage time)?,total_goals,0.41,0.33,0.51,settled,1,0.3481,0.2401
+2026-07-18,9849c533-f171-49c8-be39-4bbe3a58087d,FRA vs ENG,Will France score the first goal of the match in regulation (90 minutes + stoppage time)?,first_goal,0.49,0.55,0.51,settled,0,0.2401,0.2601
+2026-07-18,a828fc43-7634-4e55-b78b-25fb9c267ac1,FRA vs ENG,Will a substitute score or assist a goal (excluding own goals) in regulation (90 minutes + stoppage time)?,player_ga,0.41,0.30,0.51,settled,1,0.3481,0.2401
+2026-07-18,e9f5d9cd-8e6e-4301-931b-719822c82239,FRA vs ENG,Will a goal be scored before the first hydration break?,unclassified,0.46,0.50,0.49,settled,1,0.2916,0.2601
+2026-07-18,64dc1552-5f53-4ada-a0dc-4a126773a594,FRA vs ENG,Will there be 20 or more total shots (on and off target) in regulation (90 minutes + stoppage time)?,shots_count,0.64,0.87,0.51,settled,1,0.1296,0.2401
+2026-07-18,563fbaf0-a922-4323-bd24-58e4890f7036,FRA vs ENG,Will the match be tied at halftime?,ht_tied,0.41,0.40,0.49,settled,0,0.1681,0.2401
+2026-07-19,f2ad487e-ca5f-4174-bff7-68a48be13083,ESP vs ARG,Will the first goal of the match be credited with an assist in regulation (90 minutes + stoppage time)? Settles No if the match is 0-0.,unclassified,0.51,0.50,0.66,settled,0,0.2601,0.4356
+2026-07-19,3868bc8c-2aa5-4571-ac15-2adab5003761,ESP vs ARG,Will either team score 2 or more goals in the same half of regulation (90 minutes + stoppage time)?,unclassified,0.45,0.50,0.44,settled,0,0.2025,0.1936
+2026-07-19,0d2ac17d-2647-4613-beca-ec4d3fb80522,ESP vs ARG,Will both teams score in regulation (90 minutes + stoppage time)?,btts,0.44,0.43,0.57,settled,0,0.1936,0.3249
+2026-07-19,f740245d-9485-442c-989e-a8b5428cbe6f,ESP vs ARG,Will a goal be scored before the first hydration break?,unclassified,0.43,0.50,0.38,settled,0,0.1849,0.1444
+2026-07-19,4cbec169-4a23-4bc0-82d1-2f89c3f4c4a9,ESP vs ARG,Will Spain have 5 or more shots on target in regulation (90 minutes + stoppage time)?,sot_count,0.43,0.36,0.54,settled,1,0.3249,0.2116
+2026-07-19,404f42f2-a82a-4c8a-a9dd-80f1b3ceeb26,ESP vs ARG,Will a goal be scored after the second hydration break in regulation (90 minutes + stoppage time)?,unclassified,0.49,0.50,0.57,settled,0,0.2401,0.3249
+2026-07-19,7bb54c7a-9831-4623-8777-829ffb4a6e65,ESP vs ARG,Will there be 5 or more total cards in regulation (90 minutes + stoppage time)?,cards_count,0.30,0.06,0.40,settled,0,0.0900,0.1600
+2026-07-19,7a153713-e938-4f76-b486-7cb3960072ec,ESP vs ARG,Will Argentina have 4 or more shots on target in regulation (90 minutes + stoppage time)?,sot_count,0.53,0.61,0.57,settled,0,0.2809,0.3249
+2026-07-19,9d4202c3-0df4-4b1f-954c-61082777d0ad,ESP vs ARG,Will a penalty kick be scored in regulation (90 minutes + stoppage time)?,unclassified,0.42,0.50,0.31,settled,0,0.1764,0.0961
+2026-07-19,b71bf79f-1a7a-40d8-9186-de05438d10a9,ESP vs ARG,Will the match be tied at the end of regulation (90 minutes + stoppage time) and go to extra time?,et_extra_time,0.34,0.29,0.36,settled,1,0.4356,0.4096
+2026-07-19,6c77ad5e-061f-412a-a290-bf0ffe97886b,ESP vs ARG,Will a substitute score or assist a goal (excluding own goals) in regulation (90 minutes + stoppage time)?,player_ga,0.38,0.23,0.41,settled,0,0.1444,0.1681
+2026-07-19,3c5f085c-7a8e-4d24-8eb8-783c88393d2e,ESP vs ARG,Will there be 5 or more offsides (both teams combined) in regulation (90 minutes + stoppage time)?,offsides_count,0.35,0.03,0.46,settled,0,0.1225,0.2116
+2026-07-19,7def9dbe-ba4d-4feb-b1a9-d04159fc4247,ESP vs ARG,"Will Lamine Yamal (Spain, #19) record more shots on target than Lionel Messi (Argentina, #10) in regulation (90 minutes + stoppage time)?",unclassified,0.44,0.50,0.39,settled,1,0.3136,0.3721
+2026-07-19,e746db74-84aa-4a76-9e6a-dc4b16a9cf6e,ESP vs ARG,Will Spain have more corner kicks than Argentina in regulation (90 minutes + stoppage time)?,corners_h2h,0.48,0.48,0.57,settled,1,0.2704,0.1849
+2026-07-19,4210db7c-4293-46be-b534-076fd7917441,ESP vs ARG,Will 5 or more different Spain players attempt a shot in regulation (90 minutes + stoppage time)?,unclassified,0.53,0.50,0.70,settled,1,0.2209,0.0900
+2026-07-19,cd570fc0-531b-40bc-8ba5-42fa029ad6d3,ESP vs ARG,Will there be 10 or more total corner kicks (both teams combined) in regulation (90 minutes + stoppage time)?,corners_count,0.17,0.03,0.46,settled,1,0.6889,0.2916
+2026-07-19,0baf6cae-4bf1-4240-a546-9d1782675639,ESP vs ARG,Will there be 22 or more total shots (on and off target) in regulation (90 minutes + stoppage time)?,shots_count,0.60,0.75,0.57,settled,0,0.3600,0.3249
+2026-07-19,15be35d5-3bf3-4dff-a98c-aa954d27f65a,ESP vs ARG,"Will Lamine Yamal (Spain, #19) score or assist a goal (excluding own goals) in regulation (90 minutes + stoppage time)?",player_ga,0.42,0.38,0.45,settled,0,0.1764,0.2025
+2026-07-19,10d90cdd-fe96-43a8-9479-171b87faee4d,ESP vs ARG,"Will Lionel Messi (Argentina, #10) score or assist a goal (excluding own goals) in regulation (90 minutes + stoppage time)?",player_ga,0.51,0.49,0.56,settled,0,0.2601,0.3136
+2026-07-19,d6ae17df-5e93-435a-83a1-612a2650d95f,ESP vs ARG,Will Argentina win the World Cup?,result,0.35,0.29,0.45,settled,0,0.1225,0.2025

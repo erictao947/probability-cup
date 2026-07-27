@@ -15,7 +15,14 @@
   "New Zealand",
   "Scotland",
   "South Korea",
-  "Iran"
+  "Iran",
+  "Morocco",
+  "Belgium",
+  "Norway",
+  "Switzerland",
+  "France",
+  "England",
+  "Argentina"
  ],
  "qualified": [
   "England",
@@ -52,5 +59,13 @@
   "Austria",
   "Algeria"
  ],
- "knockout_losers": []
+ "knockout_losers": [
+  "Morocco",
+  "Belgium",
+  "Norway",
+  "Switzerland",
+  "France",
+  "England",
+  "Argentina"
+ ]
 }

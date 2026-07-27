@@ -372,7 +372,7 @@
   "a_pg": 0.2,
   "sog_pg": 2.68,
   "games": 25,
-  "fetched": 1781638483.012038
+  "fetched": 1784231105.655487
  },
  "luka sucic": {
   "id": "306263",
@@ -795,5 +795,20 @@
   "sog_pg": 1.259,
   "games": 27,
   "fetched": 1783376451.4238029
+ },
+ "lamine yamal": {
+  "id": "362150",
+  "name": "Lamine Yamal",
+  "citizenship": "Spain",
+  "position": "Forward",
+  "g_pg": 0.615,
+  "a_pg": 0.423,
+  "sog_pg": 1.423,
+  "games": 26,
+  "fetched": 1783607409.4206562
+ },
+ "each team": {
+  "id": null,
+  "fetched": 1784219408.6265001
  }
 }

@@ -1,24 +1,24 @@
 {
  "sot_count": {
-  "crowd_w": 0.17,
-  "n": 20,
-  "raw_opt_w": 0.0,
-  "brier_at_opt": 0.1918,
-  "brier_model_only": 0.1918
+  "crowd_w": 0.57,
+  "n": 31,
+  "raw_opt_w": 0.65,
+  "brier_at_opt": 0.2265,
+  "brier_model_only": 0.2369
  },
  "offsides_count": {
-  "crowd_w": 0.18,
-  "n": 19,
-  "raw_opt_w": 0.0,
-  "brier_at_opt": 0.2495,
-  "brier_model_only": 0.2495
+  "crowd_w": 0.69,
+  "n": 21,
+  "raw_opt_w": 0.9,
+  "brier_at_opt": 0.252,
+  "brier_model_only": 0.2706
  },
  "cards_count": {
-  "crowd_w": 0.59,
-  "n": 7,
+  "crowd_w": 0.65,
+  "n": 11,
   "raw_opt_w": 1.0,
-  "brier_at_opt": 0.2982,
-  "brier_model_only": 0.3981
+  "brier_at_opt": 0.2684,
+  "brier_model_only": 0.3262
  },
  "btts_total": {
   "crowd_w": 0.56,
@@ -40,15 +40,15 @@
   "note": "prior (insufficient n)"
  },
  "player_sot": {
-  "crowd_w": 0.71,
-  "n": 25,
-  "raw_opt_w": 0.8,
-  "brier_at_opt": 0.2011,
-  "brier_model_only": 0.2223
+  "crowd_w": 0.75,
+  "n": 32,
+  "raw_opt_w": 0.85,
+  "brier_at_opt": 0.2106,
+  "brier_model_only": 0.2397
  },
  "first_goal": {
   "crowd_w": 0.3,
-  "n": 2,
+  "n": 3,
   "note": "prior (insufficient n)"
  },
  "goals_h2h": {
@@ -71,44 +71,46 @@
   "brier_model_only": 0.3227
  },
  "result": {
-  "crowd_w": 0.5,
-  "n": 17,
-  "raw_opt_w": 0.8,
-  "brier_at_opt": 0.3054,
-  "brier_model_only": 0.3111
+  "crowd_w": 0.12,
+  "n": 20,
+  "raw_opt_w": 0.1,
+  "brier_at_opt": 0.2855,
+  "brier_model_only": 0.2857
  },
  "corners_count": {
-  "crowd_w": 0.4,
-  "n": 3,
-  "note": "prior (insufficient n)"
+  "crowd_w": 0.47,
+  "n": 12,
+  "raw_opt_w": 0.55,
+  "brier_at_opt": 0.2092,
+  "brier_model_only": 0.2319
  },
  "ht_tied": {
-  "crowd_w": 0.22,
-  "n": 5,
+  "crowd_w": 0.2,
+  "n": 7,
   "raw_opt_w": 0.0,
-  "brier_at_opt": 0.2009,
-  "brier_model_only": 0.2009
+  "brier_at_opt": 0.223,
+  "brier_model_only": 0.223
  },
  "corners_h2h": {
   "crowd_w": 0.57,
-  "n": 9,
-  "raw_opt_w": 0.85,
-  "brier_at_opt": 0.1706,
-  "brier_model_only": 0.1862
+  "n": 11,
+  "raw_opt_w": 0.8,
+  "brier_at_opt": 0.1817,
+  "brier_model_only": 0.1946
  },
  "pen_or_red": {
-  "crowd_w": 0.24,
-  "n": 10,
-  "raw_opt_w": 0.0,
-  "brier_at_opt": 0.1889,
-  "brier_model_only": 0.1889
+  "crowd_w": 0.33,
+  "n": 13,
+  "raw_opt_w": 0.25,
+  "brier_at_opt": 0.1966,
+  "brier_model_only": 0.1969
  },
  "total_goals": {
-  "crowd_w": 0.52,
-  "n": 12,
-  "raw_opt_w": 0.8,
-  "brier_at_opt": 0.2166,
-  "brier_model_only": 0.2326
+  "crowd_w": 0.66,
+  "n": 16,
+  "raw_opt_w": 1.0,
+  "brier_at_opt": 0.2332,
+  "brier_model_only": 0.2585
  },
  "team_scores": {
   "crowd_w": 0.18,
@@ -119,15 +121,17 @@
  },
  "player_ga": {
   "crowd_w": 0.73,
-  "n": 10,
-  "raw_opt_w": 1.0,
-  "brier_at_opt": 0.169,
-  "brier_model_only": 0.27
+  "n": 22,
+  "raw_opt_w": 0.85,
+  "brier_at_opt": 0.2017,
+  "brier_model_only": 0.2236
  },
  "unclassified": {
-  "crowd_w": 0.8,
-  "n": 4,
-  "note": "prior (insufficient n)"
+  "crowd_w": 0.59,
+  "n": 23,
+  "raw_opt_w": 0.45,
+  "brier_at_opt": 0.2486,
+  "brier_model_only": 0.25
  },
  "combo": {
   "crowd_w": 0.4,
@@ -135,27 +139,73 @@
   "note": "prior (insufficient n)"
  },
  "player_goal": {
-  "crowd_w": 0.55,
-  "n": 3,
-  "note": "prior (insufficient n)"
+  "crowd_w": 0.32,
+  "n": 11,
+  "raw_opt_w": 0.0,
+  "brier_at_opt": 0.161,
+  "brier_model_only": 0.161
  },
  "penalty": {
   "crowd_w": 0.4,
-  "n": 1,
+  "n": 2,
   "note": "prior (insufficient n)"
  },
  "advance": {
-  "crowd_w": 0.15,
-  "n": 1,
-  "note": "prior (insufficient n)"
+  "crowd_w": 0.11,
+  "n": 6,
+  "raw_opt_w": 0.0,
+  "brier_at_opt": 0.1766,
+  "brier_model_only": 0.1766
  },
  "et_penalties": {
+  "crowd_w": 0.4,
+  "n": 4,
+  "note": "prior (insufficient n)"
+ },
+ "btts": {
+  "crowd_w": 0.21,
+  "n": 6,
+  "raw_opt_w": 0.0,
+  "brier_at_opt": 0.1635,
+  "brier_model_only": 0.1635
+ },
+ "goals_parity": {
   "crowd_w": 0.4,
   "n": 1,
   "note": "prior (insufficient n)"
  },
- "btts": {
+ "any_brace": {
+  "crowd_w": 0.4,
+  "n": 2,
+  "note": "prior (insufficient n)"
+ },
+ "clean_sheet": {
   "crowd_w": 0.3,
+  "n": 1,
+  "note": "prior (insufficient n)"
+ },
+ "cards_each_half": {
+  "crowd_w": 0.4,
+  "n": 1,
+  "note": "prior (insufficient n)"
+ },
+ "shots_count": {
+  "crowd_w": 0.4,
+  "n": 3,
+  "note": "prior (insufficient n)"
+ },
+ "h2_gt_h1": {
+  "crowd_w": 0.4,
+  "n": 1,
+  "note": "prior (insufficient n)"
+ },
+ "et_extra_time": {
+  "crowd_w": 0.4,
+  "n": 3,
+  "note": "prior (insufficient n)"
+ },
+ "goals_each_half": {
+  "crowd_w": 0.4,
   "n": 1,
   "note": "prior (insufficient n)"
  }
