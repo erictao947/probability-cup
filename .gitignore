@@ -32,3 +32,6 @@ data/cache/
 
 # Editor / duplicate artifacts
 * [0-9].json
+
+# Agent scratch state (internal, not part of the project)
+progress.json
