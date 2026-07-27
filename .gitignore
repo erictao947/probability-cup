@@ -26,3 +26,9 @@ research/*.json
 *.json.tmp
 *.html.tmp
 dashboard.html
+
+# Scraper response cache (regenerated on every run; 85MB of dead JSON)
+data/cache/
+
+# Editor / duplicate artifacts
+* [0-9].json

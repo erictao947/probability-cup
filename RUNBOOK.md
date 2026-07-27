@@ -16,11 +16,11 @@ unanswered. If unsure whether an action touches identity or submission, don't.
   `python3 main.py`. `StartInterval` was changed 7200 -> 1800 (30 min) so the
   bot catches confirmed lineups (~T-75m) and closing odds before close; applies
   on next launchd load. `com.erictao.pcup.keepawake.plist` keeps the Mac awake.
-- The plist runs `/Users/erict/probability_cup/main.py`, which is a SYMLINK to
-  the real `/Users/erict/Documents/claude/probability_cup`. If the bot stops
-  running, FIRST check that symlink exists (`ls -l /Users/erict/probability_cup`);
-  recreate with `ln -s /Users/erict/Documents/claude/probability_cup
-  /Users/erict/probability_cup` if missing.
+- The plist runs `/path/to/probability_cup/main.py`, which is a SYMLINK to
+  the real `/path/to/probability_cup`. If the bot stops
+  running, FIRST check that symlink exists (`ls -l /path/to/probability_cup`);
+  recreate with `ln -s /path/to/probability_cup
+  /path/to/probability_cup` if missing.
 - To apply a plist change immediately (else it waits for next login):
   `launchctl bootout gui/$(id -u)/com.erictao.pcup.daily && launchctl bootstrap
   gui/$(id -u) ~/Library/LaunchAgents/com.erictao.pcup.daily.plist` — only when

@@ -5,7 +5,7 @@
 Discovered the launchd job stopped firing: `logs/launchd.log` (only launchd
 writes there) froze at 15:13, the ~17:13 tick never came, and a manual keyed run
 posted "10 NEW" questions that had gone unsubmitted since 15:13 — proof the bot
-was not submitting autonomously. Root cause: the `/Users/erict/probability_cup`
+was not submitting autonomously. Root cause: the `/path/to/probability_cup`
 symlink went missing (fixed earlier this session), which appears to have lost
 the launchd registration; the plist is valid but the job needs a reload.
 
@@ -99,15 +99,15 @@ submission path and bot identity were not touched.
 ### CRITICAL: restored a broken scheduler path (submission was about to go dark)
 
 The launchd plists (`com.erictao.pcup.daily`, `...keepawake`) run
-`/Users/erict/probability_cup/main.py`, but that path no longer existed: the
-live code+data now lives at `/Users/erict/Documents/claude/probability_cup` (a
-real directory), and the `/Users/erict/probability_cup` symlink that bridged the
+`/path/to/probability_cup/main.py`, but that path no longer existed: the
+live code+data now lives at `/path/to/probability_cup` (a
+real directory), and the `/path/to/probability_cup` symlink that bridged the
 two was gone. The last successful scheduled run was 15:13; the next (~17:13,
 StartInterval 7200s) would have failed and every run after it, so the bot would
 have stopped submitting with matches closing tonight.
 
-Fix: recreated the symlink `/Users/erict/probability_cup ->
-/Users/erict/Documents/claude/probability_cup`. launchd resolves the program
+Fix: recreated the symlink `/path/to/probability_cup ->
+/path/to/probability_cup`. launchd resolves the program
 path fresh each interval, so it self-heals at the next run with no reload. No
 plist edit, no key handling, no identity change; fully reversible (`rm` the
 symlink). Verified the plist's `main.py` and `.venv/bin/python` paths resolve to

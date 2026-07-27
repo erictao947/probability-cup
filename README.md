@@ -22,7 +22,7 @@ python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
 
 # 2. Set 3 environment variables (add to ~/.zshrc / ~/.bashrc to persist)
-export PC_GMAIL_ADDRESS="erictao947@gmail.com"
+export PC_GMAIL_ADDRESS="you@example.com"
 export PC_GMAIL_APP_PASSWORD="xxxx xxxx xxxx xxxx"   # see below
 export PC_TIMEZONE="America/New_York"                # your IANA timezone
 
@@ -75,7 +75,7 @@ mutual-draw incentives, source failures) appear below the table.
 **Mac (cron):** `crontab -e` and add (one line, absolute paths):
 
 ```cron
-0 7,12,16 * * * cd /Users/erict/probability_cup && PC_GMAIL_ADDRESS="you@gmail.com" PC_GMAIL_APP_PASSWORD="xxxx xxxx xxxx xxxx" PC_TIMEZONE="America/New_York" .venv/bin/python main.py >> logs/cron.log 2>&1
+0 7,12,16 * * * cd /path/to/probability_cup && PC_GMAIL_ADDRESS="you@gmail.com" PC_GMAIL_APP_PASSWORD="xxxx xxxx xxxx xxxx" PC_TIMEZONE="America/New_York" .venv/bin/python main.py >> logs/cron.log 2>&1
 ```
 
 Only the first run of the day emails; later runs refresh the log and only
